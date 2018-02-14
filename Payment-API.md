@@ -30,10 +30,21 @@ The `FlowClient` provides general functions related to the flow, such as connect
    PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
 ```
 
-# API functions
+# FlowClient functions
+
+* [Querying for devices](#querying-for-devices)
+* [Querying for flow services](#querying-for-flow-services)
+* [Subscribe to event stream](#subscribe-to-event-stream)
+
+## Querying for devices
+
+## Querying for flow services
+
+## Subscribing to event stream
+
+# PaymentClient functions
 
 * [Querying payment services info](#querying-payment-services-info)
-* [Querying for devices](#querying-for-devices)
 * [Initiate payments](#initiate-payments)
 * [Subscribe to status updates](#subscribe-to-status-updates)
 * [Generate card token](#generate-card-token)

@@ -14,20 +14,20 @@ Please see [Payment API JavaDocs](javadocs/payment-api/index.html).
 
 # Getting started
 
-The main entry point to the API is to first obtain an instance of the `PaymentClient`.
-The `PaymentClient` exposes a range of functions for querying the system and initiating different actions.
+The main entry point to the API is via the `ApiManager` class. From here you can retrieve the various client objects that allows you to interact with different parts of the API.
 
-> To get an instance of the `PaymentClient` within your application
+The `FlowClient` provides general functions related to the flow, such as connected devices and flow services, whereas the `PaymentClient` exposes a range of functions related to initiating payments.
+
+> Get started with the API
 
 ```java
 
-  PaymentClient paymentClient = PaymentApi.createPaymentClient(context);
-
-  // You have to check that the processing service that implements the API is installed on the device
-  if (!paymentClient.isProcessingServiceInstalled()) {
-      // Show error message asking merchant to contact support   
-  }
-
+  // You must check that the processing service is installed, and if not, show message to merchant to contact support
+  if (!ApiManager.isProcessingServiceInstalled(context)) {
+       // Show error message and exit
+   }
+   FlowClient flowClient = ApiManager.getFlowClient(context);
+   PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
 ```
 
 # API functions

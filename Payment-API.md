@@ -8,6 +8,10 @@ This document describes how to use the Payment API, typically from a POS applica
 
 This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
+# Table of contents
+
+* [Getting started](#gettingstarted)
+
 ## JavaDocs
 
 Please see [Payment API JavaDocs](javadocs/payment-api/index.html).

@@ -37,4 +37,4 @@ Below is a _simplified_ view of how this all hangs together.
 
 [[https://github.com/Aevi-UK/pos-flow-sdk/blob/feature/import/docs/images/overview.png|alt=overview]]
 
-The actual payment flow is a bit more complex than this which is explained in more detail in the [Flow Service Documentation](flow-services.html).
+The actual payment flow is a bit more complex than this which is explained in more detail in the [Flow Service Documentation](Flow-Services).

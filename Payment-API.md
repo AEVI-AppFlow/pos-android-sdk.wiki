@@ -10,7 +10,7 @@ This API allows developers to initiate a payment in order to charge a customer f
 
 # Table of contents
 
-* [Getting started](#gettingstarted)
+* [Getting started](#getting-started)
 
 ## JavaDocs
 

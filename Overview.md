@@ -1,13 +1,17 @@
 # Overview
 
-The <name> consists of three API groups;
+Before you get started with development, it is important that you understand the different APIs that exist and what their purpose is.
+
+The SDK consists of three separate APIs;
 - Payment Initiation API
 - Flow Service API
 - Payment Service API
 
 ### Payment Initiation API
 
-The Payment Initiation API allows an application (typically a POS app) to query the system and services for details and initiate a new payment.
+The Payment Initiation API allows an application (typically a POS app) to initiate a payment. It also provides various functions to query the system for information.
+
+This is the API you should be looking at if you are building a POS application.
 
 Please see [Payment Initiation API Documentation](payment-initiation-api.html) for detailed information.
 
@@ -15,11 +19,15 @@ Please see [Payment Initiation API Documentation](payment-initiation-api.html) f
 
 The Flow Service API allows for applications to be called throughout the payment flow and provide capabilities.
 
+This is the API you should be looking at if you are building a "value added service", such as loyalty, charity, currency conversion, receipt generation, printing, etc, etc.
+
 Please see [Flow Service Documentation](flow-services.html) for detailed information.
 
 ### Payment Service API
 
 The Payment Service API allows a payment service/application to process payment requests and charge an amount to the customer, normally via a payment card.
+
+This is the API you should be looking at if you are building a payment application that can charge a customer via any supported payment method.
 
 Please see [Payment Service Documentation](payment-services.html) for detailed information.
 

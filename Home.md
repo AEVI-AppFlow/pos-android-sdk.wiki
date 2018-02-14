@@ -1,5 +1,7 @@
 # Introduction
 
+**DOCUMENTATION HEAVILY IN PROGRESS!**
+
 AEVI (https://www.aevi.com) works with merchant acquirers to provide merchants with maximum flexibility with regards to payment devices, value added services and payment solutions.
 
 This project is about the AEVI SDK that enables developers to build different types of applications to be used throughout the point of sale journey by merchants and their customers.

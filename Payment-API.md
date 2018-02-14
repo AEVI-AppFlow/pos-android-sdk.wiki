@@ -23,12 +23,21 @@ The `PaymentClient` exposes a range of functions for querying the system and ini
 
   PaymentClient paymentClient = PaymentApi.createPaymentClient(context);
 
+  // You have to check that the processing service that implements the API is installed on the device
+  if (!paymentClient.isProcessingServiceInstalled()) {
+      // Show error message asking merchant to contact support   
+  }
+
 ```
 
 # API functions
 
 * [Querying payment services info](#querying-payment-services-info)
+* [Querying for devices](#querying-for-devices)
 * [Initiate payments](#initiate-payments)
+* [Subscribe to status updates](#subscribe-to-status-updates)
+* [Generate card token](#generate-card-token)
+
 
 # Querying payment services info
 
@@ -44,32 +53,31 @@ In order to find out what payment capabilities the payment services on the devic
                         // Parse list
                     }
                 });
-
 ```
 
-This will help you determine what is and what isn't supported, such as currencies, transaction types, etc.
+This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. You can see a full list of the fields in the JavaDocs here (TODO!!!!!)
 
-It should be noted that there may be multiple payment services installed on a system. You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Request` from the relevant `PaymentServiceInfo` instance.
+It should be noted that there may be none to multiple payment services installed on a system. You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Request` from the relevant `PaymentServiceInfo` instance.
 
-Note that if you specify a payment service that does not support your request, it will fail. Also note that if you don't specify a payment service, and there are more than one that is eligible to handle the request, the merchant/customer will get to make the choice.
+Note that if you specify a payment service that does not support your request, it will fail. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
 
 # Initiate payments
 
 ## Building a request
 
+In order to initiate a payment, a `Request` object needs to be built. This is done via using the `Request.Builder` class. At a minimum a `Request` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set.
+
 ```java
 
-String type = "pay";
+String transactionType = "pay";
 Amounts amounts = new Amounts(1000, "GBP");
 
 Request request = new Request.Builder()
-        .withTransactionType(type)
+        .withTransactionType(transactionType)
         .withAmounts(amounts)
         .build();
 
 ```
-
-In order to initiate a payment, a `Request` object needs to be built. This is done via using the `Request.Builder` class. At a minimum a `Request` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a "pay" (sale) request would require that at least a base amount be set.
 
 The builder will allow you to specify things like,
 - Transaction type
@@ -77,13 +85,13 @@ The builder will allow you to specify things like,
 - Currency
 - Payment service to use
 - Enable/disable split
-- Etc... (see javadocs for full info)
+- Etc... (see javadocs for full info here TODO !!!!!!!)
 
 Note that the only validation that is done during Request construction is ensuring the transaction type is set. Any other logical validation will be  performed by the system and/or the payment service that processes the request.
 
 Payment amounts are added to the `Request` using the `Amounts` object. This allows you to add a base amount, tip, other amount and set the currency for those.
 
-As noted in the [Overview](index.html), the API types (such as transaction type) are generally String based to avoid restrictions. Please see [Reference Values](reference-values.html) for more information.
+As noted in the [Overview](overview), the API types (such as transaction type) are generally String based to avoid restrictions. Please see [Reference Values](reference-values) for more information.
 
 ## Sending requests
 
@@ -92,25 +100,19 @@ transactionService.processRequest(request).subscribe(new Consumer<Response>() {
 
       @Override
       public void accept(Response response) throws Exception {
-          // do something with the response here
+          // Parse the response
       }
   }, new Consumer<Throwable>() {
       @Override
       public void accept(@NonNull Throwable throwable) throws Exception {
-          if(throwable instanceof MessageException) {
-            // handle error here
-          } else {
-              Log.e(TAG, "Unknown error from transaction service", throwable);
-          }
+          // Handle exception   
       }
   });
 ```
 
-Once a request has been built it can be sent using the `TransactionService.processRequest()` method. This method returns an observable stream `Observable<Response>`. The request will be sent as soon as the stream is subscribed to and a `Response` object will be returned confirming the success of failure of the request.
+Once a request has been built it can be sent using the `processRequest()` method. This method returns a `Single<Response>`. The request will be sent as soon as the single is subscribed to and a `Response` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
 
-It is also possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
-
-
+It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 
 ## Request options
 

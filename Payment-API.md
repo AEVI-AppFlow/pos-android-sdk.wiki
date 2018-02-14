@@ -8,10 +8,6 @@ This document describes how to use the Payment API, typically from a POS applica
 
 This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
-# Table of contents
-
-* [Getting started](#getting-started)
-
 ## JavaDocs
 
 Please see [Payment API JavaDocs](javadocs/payment-api/index.html).
@@ -29,7 +25,12 @@ The `PaymentClient` exposes a range of functions for querying the system and ini
 
 ```
 
-# Payment capabilities
+# API functions
+
+* [Querying payment services info](#querying-payment-services-info)
+* [Initiate payments](#initiate-payments)
+
+# Querying payment services info
 
 > To query for installed payment services and their capabilities
 
@@ -61,7 +62,7 @@ It should be noted that there may be multiple payment services installed on a sy
 
 Note that if you specify a payment service that does not support your request, it will fail. Also note that if you don't specify a payment service, and there are more than one that is eligible to handle the request, the merchant/customer will get to make the choice.
 
-# Requests
+# Initiate payments
 
 ## Building a request
 

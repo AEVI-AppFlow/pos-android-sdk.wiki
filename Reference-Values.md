@@ -1,0 +1,129 @@
+# Reference values
+
+This is a list of reference keys and values as defined by Aevi. These are not defined in any code in the API to ensure that the latest information can always be found here without requiring updating APIs and apps.
+
+Although Aevi does not force nor restrict what keys or values are used by applications, developers _should_ always look to this for commonly used data to ensure consistency with other applications.
+
+There may be cases where a VAA and flow apps / payment services have a private agreement on what data to send and what format that is in, in which case it is entirley up to you how that is defined.
+
+If something you consider as common or general is missing here, please contact Aevi at TODO to suggest additions to the list.
+
+## Transaction types
+
+Transaction type | Description
+---------------- | -----------
+"pay" | A standard payment or sale/purchase transaction
+"refund" | A refund of a previous transaction performed via this payment service
+"reverse" | A reversal of a previous transaction performed via this payment service
+"authorize" | A request to authorise payment on a card
+"complete" | The completion of a previous request to pay on a card
+"deposit" | A request to deposit money into an account
+
+## Payment methods
+
+Payment method | Description
+---------------- | -----------
+"card" | Paid via payment card
+"cash" | Paid with cash
+"loyaltyPoints" | Used points from a loyalty scheme
+"rewards" | Used rewards
+"cheque" | Paid with cheque
+"bankTransfer" | Transferred money from bank account
+"paypal" | Paid via PayPal
+"amazonPay" | Paid with Amazon Pay
+
+## Card
+
+For additionalData
+
+Option key | Value type | Format / Example
+---------- | ---------- | ----------------
+"network" | String | "visa"
+"entryMethod" | String | "swiped" / "inserted" / "tapped"
+"accountType" | String | "savings" / "credit" etc
+"aid" | String | "A0000000031010"
+"serviceCode" | String | As per ISO 7813
+"cvv" | String | "123"
+"languages" | String[] | ISO 639-1 ["en", "sv"]
+
+## Token
+Source | Description
+---------------- | -----------
+"card" | Token generated from payment card
+
+Algorithm | Description
+---------------- | -----------
+"TBD" | "TBD
+
+## Request options
+
+Option key | Value type | Format / Example
+---------- | ---------- | ----------------
+"basket" | com.aevi.payment.model.Basket | See Basket section
+"customer" | TBD | See Customer section
+"merchantId" | String | alpha-numeric
+"cardEntryMethods" | String[] | ["chip", "magstripe", "contactless"]
+"cardNetworks" | String[] | ["visa", "mastercard", "jcb"]
+"accountTypes" | String[] | ["savings", "credit"]
+"accessibleMode" | Boolean | Whether or not PA should cater for visual impairment - true / false
+
+
+### Customer
+```java
+Customer customer = new Customer("12345");
+customer.getCustomerDetails().addOption("firstName", "John");
+customer.getTokens().add(new Token("asd-3435-s43534", "card");
+requestBuilder.withOption("customer", customer);
+```
+
+For customerDetails
+
+Option key | Value type | Format / Example
+---------- | ---------- | ----------------
+"firstName" | String | "John"
+"middleNames" | String[] | ["Bob", "Dorian"]
+"surname" | String | "Doe"
+"phone" | String | International "+44 123 456789"
+"email" | String | "john.doe@gmail.com"
+"address" | String | "123 Android Boulevard"
+"postcode" | String | "92060"
+"city" | String | "Los Angeles"
+"country" | String | "Puerto Rico"
+
+### Basket
+```java
+
+  Request.Builder requestBuilder = new Request.Builder();
+  Basket basket = new Basket();
+  basket.addItem(new BasketItem("2 Pineapples", new Amount(200, "GBP")));
+  basket.addItem(new BasketItem("10 Pens", new Amount(200, "GBP")));
+  basket.addItem(new BasketItem("1 Pineapple Apple Pen", new Amount(2000, "GBP")));
+  requestBuilder.withOption(OPTION_BASKET, basket);
+
+```
+`Basket` data is built up of `BasketItem` entries.
+
+Note that as this is all converted to JSON, you can extend `BasketItem`
+to provide additional data if required.
+
+## Payment service operating mode
+
+If this flag is not set, you should assume that the payment service can and will accept your requests.
+
+Payment method | Description
+---------------- | -----------
+TODO|TODO
+
+## Response references
+
+## Activity events
+
+Your application should make use of the `ObservableActivityHelper` class to start an activity
+from the service, and the activity should call `registerForEvents(Lifecycle)` on it to allow full
+integration with the framework.
+
+Here is a table of events that you may receive with associated action.
+
+Event | Action | Causes
+---------- | ---------- | ----------------
+"finish" | Finish the activity | Timed out, cancellation or error

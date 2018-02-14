@@ -32,29 +32,20 @@ The `PaymentClient` exposes a range of functions for querying the system and ini
 
 # Querying payment services info
 
+In order to find out what payment capabilities the payment services on the device offers, you can call `getPaymentServices()` as outlined in the sample below.
+
 > To query for installed payment services and their capabilities
 
 ```java
-// You can either subscribe and get a callback for each payment service
-transactionService.getPaymentServices().subscribe(new Consumer<PaymentServiceInfo>() {
-            @Override
-            public void accept(@NonNull PaymentServiceInfo paymentServiceInfo) throws Exception {
-                Log.d(TAG, "vendor: " + paymentServiceInfo.getVendor());
-                // Etc...
-            }
-        });
-
-// Or you can retrieve them all as a list, which would often be more convenient
-transactionService.getPaymentServices().toList().subscribe(new Consumer<List<PaymentServiceInfo>>() {
-            @Override
-            public void accept(@NonNull List<PaymentServiceInfo> paymentServiceInfos) throws Exception {
-                // Parse paymentServicesInfos list
-            }
-        });
+        paymentClient.getPaymentServices()
+                .subscribe(new Consumer<List<PaymentServiceInfo>>() {
+                    @Override
+                    public void accept(List<PaymentServiceInfo> paymentServiceInfos) throws Exception {
+                        // Parse list
+                    }
+                });
 
 ```
-
-In order to find out what payment capabilities the payment services on the device offers, you can call `getPaymentServices()` as outlined in the sample on the right.
 
 This will help you determine what is and what isn't supported, such as currencies, transaction types, etc.
 

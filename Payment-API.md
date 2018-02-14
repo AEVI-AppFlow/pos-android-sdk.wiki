@@ -25,14 +25,6 @@ The `PaymentClient` exposes a range of functions for querying the system and ini
 
 ```
 
-In order to bind to the transaction service your application must also request the permission `com.aevi.permission.PAYMENT_ACTION`
-
-> In your manifest
-
-```xml
-<uses-permission android:name="com.aevi.permission.PAYMENT_ACTION"/>
-```
-
 # Payment capabilities
 
 > To query for installed payment services and their capabilities

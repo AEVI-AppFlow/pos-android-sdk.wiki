@@ -1,12 +1,10 @@
-# Reference values
+As outlined elsewhere in the documentation, the API models intentionally use flexible data types (Strings, etc) rather than rigid ones (enums, etc). This is to avoid limitations and restrictions and to support cases where VAAs and flow apps / payment services have define a private/internal contract for proprietary data.
 
-This is a list of reference keys and values as defined by Aevi. These are not defined in any code in the API to ensure that the latest information can always be found here without requiring updating APIs and apps.
+This page contains a list of reference keys and values. These are not defined in any code in the API to ensure that the latest information can always be found online without requiring updates to APIs and apps.
 
-Although Aevi does not force nor restrict what keys or values are used by applications, developers _should_ always look to this for commonly used data to ensure consistency with other applications.
+Although AEVI does not force nor restrict what keys or values are used by applications, developers _should_ always look to this for commonly used values to ensure consistency with other applications.
 
-There may be cases where a VAA and flow apps / payment services have a private agreement on what data to send and what format that is in, in which case it is entirley up to you how that is defined.
-
-If something you consider as common or general is missing here, please contact Aevi at TODO to suggest additions to the list.
+If something you consider as common or general is missing here, please raise a ticket for it.
 
 ## Transaction types
 

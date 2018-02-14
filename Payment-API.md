@@ -1,10 +1,10 @@
 # Prerequisites
 
-Please read the [SDK Overview](index.html) first.
+Please read the [SDK Overview](Overview) first.
 
 # Introduction
 
-This document describes how to use the Payment API.
+This document describes how to use the Payment API, typically from a POS application.
 
 This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
@@ -14,21 +14,15 @@ Please see [Payment API JavaDocs](javadocs/payment-api/index.html).
 
 # Getting started
 
-The main entry point to the API is to first obtain an instance of the `TransactionService`.
-This object can then be used to perform transactions and other requests with payment services.
+The main entry point to the API is to first obtain an instance of the `PaymentClient`.
+The `PaymentClient` exposes a range of functions for querying the system and initiating different actions.
 
-> To get an instance of the TransactionService within your application
+> To get an instance of the `PaymentClient` within your application
 
 ```java
 
-  TransactionService transactionService = PaymentApi.createTransactionService(context);
+  PaymentClient paymentClient = PaymentApi.createPaymentClient(context);
 
-```
-
-```javascript
-const AeviSdk = require('aevisdk');
-
-let transactionService = AeviSdk.createTransactionService();
 ```
 
 In order to bind to the transaction service your application must also request the permission `com.aevi.permission.PAYMENT_ACTION`
@@ -38,7 +32,3 @@ In order to bind to the transaction service your application must also request t
 ```xml
 <uses-permission android:name="com.aevi.permission.PAYMENT_ACTION"/>
 ```
-
-<aside class="notice">
-Its is assumed that at this point the application has access to the Android `Context` this can be the `Application` or `Activity` `Context`. Ideally this code would be contained inside a suitable application scope object such as a Dagger `Module`.
-</aside>

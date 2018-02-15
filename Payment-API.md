@@ -67,33 +67,35 @@ flowClient.subscribeToEventStream().subscribe(new Consumer<Event>() {
 
 # PaymentClient functions
 
-* [Querying payment services info](#querying-payment-services-info)
+* [Querying for payment services](#querying-for-payment-services)
 * [Initiate payments](#initiate-payments)
 * [Subscribe to status updates](#subscribe-to-status-updates)
 * [Generate card token](#generate-card-token)
 
 
-# Querying payment services info
+# Querying for payment services
 
-In order to find out what payment capabilities the payment services on the device offers, you can call `getPaymentServices()` as outlined in the sample below.
+There may be zero to multiple payment services available to handle any given request. The system performs filtering against the payment services based on the request data. However, it is highly advisable that your application checks what is supported beforehand to ensure the best possible experience for the merchant and customers.
+
+For that purpose, each payment services exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can retrieve a list of these objects collected from all the available payment services as per below.
 
 > To query for installed payment services and their capabilities
 
 ```java
-        paymentClient.getPaymentServices()
-                .subscribe(new Consumer<List<PaymentServiceInfo>>() {
-                    @Override
-                    public void accept(List<PaymentServiceInfo> paymentServiceInfos) throws Exception {
-                        // Parse list
-                    }
-                });
+paymentClient.getPaymentServices()
+    .subscribe(new Consumer<List<PaymentServiceInfo>>() {
+        @Override
+         public void accept(List<PaymentServiceInfo> paymentServiceInfoList) throws Exception {
+             // Parse list
+         }
+});
 ```
 
 This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. You can see a full list of the fields in the JavaDocs here (TODO!!!!!)
 
-It should be noted that there may be none to multiple payment services installed on a system. You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Request` from the relevant `PaymentServiceInfo` instance.
+You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Request` from the relevant `PaymentServiceInfo` instance.
 
-Note that if you specify a payment service that does not support your request, it will fail. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
+Note that if you specify a payment service that does not support your request, the request will fail with an error. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
 
 # Initiate payments
 
@@ -130,7 +132,7 @@ As noted in the [Overview](overview), the API types (such as transaction type) a
 ## Sending requests
 
 ```java
-transactionService.processRequest(request).subscribe(new Consumer<Response>() {
+paymentClient.initiatePayment(request).subscribe(new Consumer<Response>() {
 
       @Override
       public void accept(Response response) throws Exception {
@@ -144,11 +146,13 @@ transactionService.processRequest(request).subscribe(new Consumer<Response>() {
   });
 ```
 
-Once a request has been built it can be sent using the `processRequest()` method. This method returns a `Single<Response>`. The request will be sent as soon as the single is subscribed to and a `Response` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
+Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<Response>`. The request will be sent as soon as the single is subscribed to and a `Response` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
 
 It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 
-## Request options
+## Custom data
+
+Custom, optionally typed, data can be added to any request in the form of key value pairs. The values can be of any type including complex objects, however during send and receipt of the objects the data is converted to and from JSON data internally. Therefore, if a complex object is used it must be capable of being serialised and de-serialised to and from JSON (we use GSON internally).
 
 > Examples of how to set simple custom data via options
 
@@ -160,7 +164,7 @@ It is however possible that an error can be thrown during this process if the tr
 
 ```
 
-Options can be added to any request in the form of key value pairs. The values can be of any type including complex objects, however during send and receipt of the objects the data is converted to and from JSON data internally. Therefore, if a complex object is used it must be capable of begin serialised and de-serialised to and from JSON (with GSON).
+
 
 These options allow a developer to add any number extra details to a `Request` object. The details may be used by both flow apps and payment services at any point during a transaction. For instance a developer may add basket details that are used by a receipt printing flow application after the actual monetary transaction has taken place.
 

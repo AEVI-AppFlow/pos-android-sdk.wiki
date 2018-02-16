@@ -4,18 +4,19 @@ Please read the [SDK Overview](Overview) first.
 
 # Introduction
 
-This document describes how to use the Payment API, typically from a POS application.
+This document describes how to use the Payment Initiation API, typically from a POS application.
 
 This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
 ## JavaDocs
 
-Please see [Payment API JavaDocs](javadocs/payment-api/index.html).
+Please see [Payment Initiation API JavaDocs](javadocs/payment-initiation-api/index.html).
 
 # Getting started
 
-The main entry point to the API is via the `ApiManager` class. From here you can retrieve the various client objects that allows you to interact with different parts of the API.
+The main entry point to the API is via the `PaymentApi` class. From here you can retrieve the various client objects that allows you to interact with different parts of the API.
 
+TODO Move this elsewhere.
 The `FlowClient` provides general functions related to the flow, such as connected devices and flow services, whereas the `PaymentClient` exposes a range of functions related to initiating payments.
 
 > Get started with the API

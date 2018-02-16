@@ -3,9 +3,9 @@
 Before you get started with development, it is important that you understand the different APIs that exist and what their purpose is.
 
 The SDK consists of three separate APIs;
-- Payment Initiation API
-- Flow Service API
-- Payment Service API
+- `Payment Initiation API`
+- `Flow Service API`
+- `Payment Service API`
 
 In addition, there is a fourth `Flow API` that is more generic and provides general functions related to device and flow management.
 

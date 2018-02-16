@@ -4,11 +4,11 @@
 
 AEVI (https://www.aevi.com) works with merchant acquirers to provide merchants with maximum flexibility with regards to payment devices, value added services and payment solutions.
 
-This project is about the AEVI SDK that enables developers to build different types of applications to be used throughout the point of sale journey by merchants and their customers.
+This project describes the AEVI POS Flow SDK that enables developers to build various types of applications to interact with merchants and customers throughout the point of sale journey.
 
 For those of you who have existing integrations with the AEVI v2 Payment API to initiate payments on a device, please see [Legacy API support](Legacy-APIs) for information on compatibility and migration.
 
-It is important to note that this is **not** an API for payment applications to interact with card readers, EMV kernels, etc for payment processing.
+Please continue with the [Overview](overview) for more information.
 
 ### Terminology
 

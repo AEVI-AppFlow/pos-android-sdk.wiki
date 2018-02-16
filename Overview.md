@@ -45,7 +45,7 @@ The Payment Initiation API allows an application (typically a POS app) to initia
 
 This is the API you should be looking at if you are building a POS application.
 
-Please see [Payment Initiation API Documentation](Payment-API) for detailed information.
+Please see [Payment Initiation API Documentation](Payment-Initiation-API) for detailed information.
 
 ### Flow Service API
 

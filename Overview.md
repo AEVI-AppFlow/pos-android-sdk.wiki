@@ -7,6 +7,8 @@ The SDK consists of three separate APIs;
 - Flow Service API
 - Payment Service API
 
+In addition, there is a fourth `Flow API` that is more generic and provides general functions related to device and flow management.
+
 **TODO this should probably be a detailed overview here of how it all works.**
 
 Before we get into the API definitions however, we need to cover some details around how it all hangs together. These APIs, and the applications they enable, form what we refer to as a "point of sale flow" or "POS flow" for short. The purpose of the overall solution is to provide merchants with flexible and powerful options for shaping their point of sale experience. This means using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to any payment services of their choice to charge the customer.
@@ -30,6 +32,12 @@ If you are developing a VAA/POS app, you don't necessarily care about these stag
 This is all explained in more detail in the [Flow Service Documentation](Flow-Services).
 
 Let's look at the the different APIs.
+
+### Flow API
+
+The `Flow API` is not part of the POS Flow SDK itself, but rather a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
+
+TODO link to something.
 
 ### Payment Initiation API
 

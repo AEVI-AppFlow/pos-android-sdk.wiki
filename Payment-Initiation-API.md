@@ -275,7 +275,7 @@ The `Token` model contains three fields;
 - source - The source of the token (such as "card")
 - algorithm - The algorithm used to generate the token (optional)
 
-## Using request tokens
+## Using card tokens
 
 ```java
 

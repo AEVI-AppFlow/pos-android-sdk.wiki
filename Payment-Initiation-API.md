@@ -47,7 +47,7 @@ paymentClient.getPaymentServices()
 
 This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. You can see a full list of the fields in the JavaDocs here (TODO!!!!!)
 
-You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Request` from the relevant `PaymentServiceInfo` instance.
+You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Payment` from the relevant `PaymentServiceInfo` instance.
 
 Note that if you specify a payment service that does not support your request, the request will fail with an error. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
 
@@ -112,7 +112,7 @@ Custom, optionally typed, data can be added to any request in the form of key va
 
 ```java
 
-  Request.Builder requestBuilder = new Request.Builder();
+  Payment.Builder requestBuilder = new Payment.Builder();
 
   requestBuilder.withOption("merchantId", "12345678");
 
@@ -120,17 +120,17 @@ Custom, optionally typed, data can be added to any request in the form of key va
 
 
 
-These options allow a developer to add any number extra details to a `Request` object. The details may be used by both flow apps and payment services at any point during a transaction. For instance a developer may add basket details that are used by a receipt printing flow application after the actual monetary transaction has taken place.
+These options allow a developer to add any number extra details to a `Payment` object. The details may be used by both flow apps and payment services at any point during a transaction. For instance a developer may add basket details that are used by a receipt printing flow application after the actual monetary transaction has taken place.
 
 Several "common" optional model object types are included in the Payment API including objects such as Basket and Card. Please see [Reference Values](reference-values.html) for a full list.
 
-`Request` options are also used to include previous transaction references into the request. Previous references are required in the case reversal, refund and completion types.
+`Payment` options are also used to include previous transaction references into the request. Previous references are required in the case reversal, refund and completion types.
 
 You can pass _any_ data here not defined in our docs, but of course, in order for a payment service (or flow app) to make use of this data, the data format / class must be known to them.
 
 ## Model objects
 
-> A basic Request object when serialised may appear like the JSON below:
+> A basic Payment object when serialised may appear like the JSON below:
 
 ```json
 {
@@ -149,7 +149,7 @@ You can pass _any_ data here not defined in our docs, but of course, in order fo
 
 ```
 
-All objects sent between your application, flow applications and payment services are sent as JSON. This feature can be used in your own applications if you require to serialise these objects. For instance you application can easily save all transaction `Response` objects to disk using the `toJson()` method that is implemented via the `Jsonable` interface.
+All objects sent between your application, flow applications and payment services are sent as JSON. This feature can be used in your own applications if you require to serialise these objects. For instance you application can easily save all transaction `PaymentResponse` objects to disk using the `toJson()` method that is implemented via the `Jsonable` interface.
 If you want to define your own models that you want to easily serialise and deserialise, you can follow the same pattern as is done internally in the system.
 
 > Serialise and deserialise models
@@ -187,12 +187,12 @@ transactionService.getRequestStatus(request.getId()).subscribe(new Consumer<Requ
 
 ```
 
-At any point during (or even before) a transaction is sent to payment service the status of the `Request` can be requested using the `getStatusRequest()` method. Again this method returns an observable stream of `RequestStatus` objects that will report the status of the request. If the request has not yet been sent to a payment service then the observable stream will not produce an event until the request is sent.
+At any point during (or even before) a transaction is sent to payment service the status of the `Payment` can be requested using the `getStatusRequest()` method. Again this method returns an observable stream of `RequestStatus` objects that will report the status of the request. If the request has not yet been sent to a payment service then the observable stream will not produce an event until the request is sent.
 
-## Response
-The response to a payment `Request` is returned in the form of a `Response` object.
+## PaymentResponse
+The response to a `Payment` is returned in the form of a `PaymentResponse` object.
 
-To investigate the outcome of the request, you can call `response.getOutcome()`. This will return a `Request.Outcome` value that can be;
+To investigate the outcome of the request, you can call `response.getOutcome()`. This will return a `PaymentRequest.Outcome` value that can be;
 - FULFILLED - This essentially means success - in that the amounts defined in the request has been charged successfully
 - PARTIALLY_FULFILLED - This means that parts of the amounts were successfully charged, but not all of it. See further down for more info.
 - FAILED - No money was charged. See the FailureReason for more info (below).
@@ -279,7 +279,7 @@ The `Token` model contains three fields;
 
 ```java
 
-  Request request = new Request.Builder()
+  Payment request = new Payment.Builder()
           .withTransactionType(type)
           .withAmounts(amounts)
           .withCardToken(token.getValue())
@@ -287,7 +287,7 @@ The `Token` model contains three fields;
 
 ```
 
-Once a token has been obtained it can be used for further requests for a customer by setting it during the build of the `Request` using the `withCardToken` method.
+Once a token has been obtained it can be used for further requests for a customer by setting it during the build of the `Payment` using the `withCardToken` method.
 
 # Errors
 

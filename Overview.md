@@ -32,7 +32,7 @@ Let's look at the the different APIs.
 
 The `Flow API` is a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
 
-TODO link to something.
+Please see [Flow API](flow-api) for detailed information.
 
 ### Payment Initiation API
 

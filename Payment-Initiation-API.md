@@ -10,6 +10,15 @@ Please see [Payment Initiation API JavaDocs](javadocs/payment-initiation-api/ind
 
 The main entry point to the API is via the `PaymentApi` class. From here you can retrieve the various client objects that allows you to interact with different parts of the API.
 
+```java
+
+  // You must check that the processing service is installed, and if not, show message to merchant to contact support
+  if (!ApiManager.isProcessingServiceInstalled(context)) {
+       // Show error message and exit
+   }
+   PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
+```
+
 # PaymentClient functions
 
 * [Querying for payment services](#querying-for-payment-services)

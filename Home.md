@@ -1,4 +1,4 @@
-# Introduction
+# AEVI POS Flow SDK
 
 **DOCUMENTATION HEAVILY IN PROGRESS!**
 
@@ -6,7 +6,7 @@ AEVI (https://www.aevi.com) works with merchant acquirers to provide merchants w
 
 AEVI does this via providing a `Marketplace` that allows acquirers and merchants to browse and install third party applications onto their payment devices that have been sourced from third party developers and are managed via AEVI's Device Management System. The acquirers typically build and provide one or multiple payment services/applications that go onto these devices to facilitate transaction processing.
 
-This project describes the AEVI POS Flow SDK that enables third party developers to build various types of applications that interact with merchants and customers at different stages of the point-of-sale flow.
+This project describes the SDK that enables third party developers to build various types of applications that interact with merchants and customers at different stages of the point-of-sale flow.
 
 For those of you who have existing integrations with the AEVI v2 Payment API to initiate payments on a device, please see [Legacy API support](Legacy-APIs) for information on compatibility and migration.
 
@@ -20,3 +20,4 @@ Below are some acronyms that will be used throughout the documentation.
 - VAA : Value Added Application (3rd party application)
 - VAS : Value Added Service (Essentially same as VAA)
 - DMS : Device Management Service
+- SDK : Software Development Kit

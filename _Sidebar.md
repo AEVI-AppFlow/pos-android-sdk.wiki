@@ -2,6 +2,7 @@
 #### [Overview](overview)
 
 
-#### [Flow Processing Service](Flow-Processing-Service)
+#### [Flow services](flow-services)
+#### [Flow Processing Service](flow-processing-service)
 #### [Legacy APIs](legacy-apis)
 #### [Application guidelines](application-guidelines)

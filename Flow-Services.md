@@ -1,9 +1,3 @@
-# Prerequisites
-
-Please read the [SDK Overview](index.html) first.
-
-# Introduction
-
 The *Flow Service API* allows third party applications to provide capabilities to the point of sale journey.
 
 Examples of such capabilities are split bill, loyalty, charity donations and currency conversion.

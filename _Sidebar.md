@@ -2,14 +2,14 @@
 #### [Overview](overview)
 
 #### Payments
-#### [Payment initiation API](payment-initiation-api)
-#### [Payment services](payment-services)
+* #### [Payment initiation API](payment-initiation-api)
+* #### [Payment services](payment-services)
 
 #### Flow
-#### [Flow services](flow-services)
-#### [Flow Processing Service](flow-processing-service)
+* #### [Flow services](flow-services)
+* #### [Flow Processing Service](flow-processing-service)
 
 #### [Reference values](reference-values)
-#### [Legacy APIs](legacy-apis)
-#### [Application guidelines](application-guidelines)
-#### [Technical details](technical-details)
+* #### [Legacy APIs](legacy-apis)
+* #### [Application guidelines](application-guidelines)
+* #### [Technical details](technical-details)

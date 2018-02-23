@@ -55,14 +55,14 @@ Note that if you specify a payment service that does not support your request, t
 
 ## Building a request
 
-In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `Payment.Builder` class. At a minimum a `Payment` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
+In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
 
 ```java
 
 String transactionType = "pay";
 Amounts amounts = new Amounts(1000, "GBP");
 
-Payment request = new Payment.Builder()
+Payment request = new PaymentBuilder()
         .withTransactionType(transactionType)
         .withAmounts(amounts)
         .build();
@@ -112,7 +112,7 @@ Custom, optionally typed, data can be added to any request in the form of key va
 
 ```java
 
-  Payment.Builder requestBuilder = new Payment.Builder();
+  PaymentBuilder requestBuilder = new PaymentBuilder();
 
   requestBuilder.withOption("merchantId", "12345678");
 
@@ -279,7 +279,7 @@ The `Token` model contains three fields;
 
 ```java
 
-  Payment request = new Payment.Builder()
+  Payment request = new PaymentBuilder()
           .withTransactionType(type)
           .withAmounts(amounts)
           .withCardToken(token.getValue())

@@ -1,7 +1,5 @@
 # Overview
 
-Before you get started with development, it is important that you understand the different APIs that exist and what their purpose is.
-
 The SDK consists of four separate APIs;
 - `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
 - `Flow API` - Provides information about general functions related to devices and the flow services installed

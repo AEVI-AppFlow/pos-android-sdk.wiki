@@ -8,7 +8,9 @@ If something you consider as common or general is missing here, please raise a t
 
 ## Transaction types
 
-Transaction type | Description
+### Payment types
+
+Type | Description
 ---------------- | -----------
 "pay" | A standard payment or sale/purchase transaction
 "refund" | A refund of a previous transaction performed via this payment service
@@ -16,6 +18,13 @@ Transaction type | Description
 "authorize" | A request to authorise payment on a card
 "complete" | The completion of a previous request to pay on a card
 "deposit" | A request to deposit money into an account
+
+### Other types
+
+Type | Description
+---------------- | -----------
+"receipt" | A request to reprint a receipt
+"batchClose" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
 
 ## Payment methods
 

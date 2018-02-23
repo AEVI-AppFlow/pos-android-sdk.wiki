@@ -1,9 +1,3 @@
-# Prerequisites
-
-Please read the [SDK Overview](Overview) first.
-
-# Introduction
-
 This document describes how to use the Payment Initiation API, typically from a POS application.
 
 This API allows developers to initiate a payment in order to charge a customer for provided goods or services.

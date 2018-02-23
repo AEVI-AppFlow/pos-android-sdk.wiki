@@ -2,7 +2,7 @@
 #### [Overview](overview)
 
 ### Payments
-#### [Payment initiation API](payment-initiation-api
+#### [Payment initiation API](payment-initiation-api)
 
 ### Flow
 #### [Flow services](flow-services)

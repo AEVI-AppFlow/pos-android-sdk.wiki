@@ -7,6 +7,7 @@
 
 #### Flow
 * [Flow services](flow-services)
+* [Flow client API](flow-client-api)
 * [Flow Processing Service](flow-processing-service)
 
 * [Reference values](reference-values)

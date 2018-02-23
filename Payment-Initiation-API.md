@@ -31,7 +31,7 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 
 There may be zero to multiple payment services available to handle any given request. The system performs filtering against the payment services based on the request data. However, it is highly advisable that your application checks what is supported beforehand to ensure the best possible experience for the merchant and customers.
 
-For that purpose, each payment services exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can retrieve a list of these objects collected from all the available payment services as per below.
+Each payment services exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can retrieve a list of these objects collected from all the available payment services as per below.
 
 > To query for installed payment services and their capabilities
 
@@ -55,14 +55,14 @@ Note that if you specify a payment service that does not support your request, t
 
 ## Building a request
 
-In order to initiate a payment, a `Request` object needs to be built. This is done via using the `Request.Builder` class. At a minimum a `Request` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set.
+In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `Payment.Builder` class. At a minimum a `Payment` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
 
 ```java
 
 String transactionType = "pay";
 Amounts amounts = new Amounts(1000, "GBP");
 
-Request request = new Request.Builder()
+Payment request = new Payment.Builder()
         .withTransactionType(transactionType)
         .withAmounts(amounts)
         .build();
@@ -77,19 +77,19 @@ The builder will allow you to specify things like,
 - Enable/disable split
 - Etc... (see javadocs for full info here TODO !!!!!!!)
 
-Note that the only validation that is done during Request construction is ensuring the transaction type is set. Any other logical validation will be  performed by the system and/or the payment service that processes the request.
+Note that the only validation that is done during request construction is ensuring that a transaction type is set. Any other logical validation will be performed by the system and/or the payment service that processes the request.
 
-Payment amounts are added to the `Request` using the `Amounts` object. This allows you to add a base amount, tip, other amount and set the currency for those.
+Payment amounts are added to the `Payment` using the `Amounts` object. This allows you to add a base amount, tip, other amount and set the currency for those.
 
 As noted in the [Overview](overview), the API types (such as transaction type) are generally String based to avoid restrictions. Please see [Reference Values](reference-values) for more information.
 
 ## Sending requests
 
 ```java
-paymentClient.initiatePayment(request).subscribe(new Consumer<Response>() {
+paymentClient.initiatePayment(request).subscribe(new Consumer<PaymentResponse>() {
 
       @Override
-      public void accept(Response response) throws Exception {
+      public void accept(PaymentResponse response) throws Exception {
           // Parse the response
       }
   }, new Consumer<Throwable>() {
@@ -100,7 +100,7 @@ paymentClient.initiatePayment(request).subscribe(new Consumer<Response>() {
   });
 ```
 
-Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<Response>`. The request will be sent as soon as the single is subscribed to and a `Response` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
+Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<PaymentResponse>`. The request will be sent as soon as the single is subscribed to and a `PaymentResponse` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
 
 It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 

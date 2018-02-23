@@ -14,7 +14,7 @@ Type | Description
 ---------------- | -----------
 "pay" | A standard payment or sale/purchase transaction
 "refund" | A refund of a previous transaction performed via this payment service
-"reverse" | A reversal of a previous transaction performed via this payment service
+"reverse" | A reversal (void) of a previous transaction performed via this payment service
 "authorize" | A request to authorise payment on a card
 "complete" | The completion of a previous request to pay on a card
 "deposit" | A request to deposit money into an account

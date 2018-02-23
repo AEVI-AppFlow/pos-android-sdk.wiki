@@ -1,9 +1,3 @@
-# Prerequisites
-
-Please read the [SDK Overview](overview) first.
-
-# Introduction
-
 The Payment Service API provides an interface for payment services to implement in order to be recognised by the system. Payment services differ to flow services in that they are responsible for the sensitive payment processing steps that often involve payment card reading, PIN entry, communication with a bank host or gateway, etc. Payment services are typically, but not necessarily, built by acquirers or acquirer partners.
 
 ## JavaDocs

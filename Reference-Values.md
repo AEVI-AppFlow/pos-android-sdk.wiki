@@ -27,10 +27,12 @@ Payment method | Description
 "rewards" | Used rewards
 "cheque" | Paid with cheque
 "bankTransfer" | Transferred money from bank account
-"paypal" | Paid via PayPal
-"amazonPay" | Paid with Amazon Pay
 "gift" | Paid using a prepaid stored-value money card
 "ebt" | Paid using a Electronic Benefit Transfer (EBT) card
+"paypal" | Paid via PayPal
+"amazonPay" | Paid with Amazon Pay
+"cryptocoin" | Paid using a crypto currency
+"alipay" | Paid using Alipay
 
 ## Card
 

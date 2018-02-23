@@ -13,10 +13,10 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 ```java
 
   // You must check that the processing service is installed, and if not, show message to merchant to contact support
-  if (!ApiManager.isProcessingServiceInstalled(context)) {
+  if(!ApiManager.isProcessingServiceInstalled(context)) {
        // Show error message and exit
-   }
-   PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
+  }
+  PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
 ```
 
 # PaymentClient functions

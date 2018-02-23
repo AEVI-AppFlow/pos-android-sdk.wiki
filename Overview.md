@@ -2,18 +2,17 @@
 
 Before you get started with development, it is important that you understand the different APIs that exist and what their purpose is.
 
-The SDK consists of three separate APIs;
-- `Payment Initiation API`
-- `Flow Service API`
-- `Payment Service API`
-
-In addition, there is a fourth `Flow API` that is more generic and provides general functions related to device and flow management.
+The SDK consists of four separate APIs;
+- `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
+- `Flow API` - Provides information about general functions related to devices and the flow services installed
+- `Flow Service API` - An API that should be implemented by a developer wishing to provide a flow application
+- `Payment Service API` - An API that should be implemented by a developer wishing to provide a payment application (usually implemented by acquirers/banks)
 
 **TODO this should probably be a detailed overview here of how it all works.**
 
-Before we get into the API definitions however, we need to cover some details around how it all hangs together. These APIs, and the applications they enable, form what we refer to as a "point of sale flow" or "POS flow" for short. The purpose of the overall solution is to provide merchants with flexible and powerful options for shaping their point of sale experience. This means using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to any payment services of their choice to charge the customer.
+These APIs, and the applications they enable, form a "point of sale flow" or "POS flow". The purpose of the solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
 
-Below is a _simplified_ view of how this all hangs together.
+Below is a _simplified_ view of this solution.
 
 [[https://github.com/Aevi-UK/pos-flow-sdk/blob/feature/import/docs/images/overview.png|alt=overview]]
 

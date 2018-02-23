@@ -1,15 +1,15 @@
 #### [Introduction](home)
 #### [Overview](overview)
 
-#### Payments
+#### Client APIs
+* [Flow API](flow-api)
 * [Payment initiation API](payment-initiation-api)
-* [Payment services](payment-services)
 * [Reference values](reference-values)
 
-#### Flow
-* [Flow API](flow-api)
-* [Flow services](flow-services)
+#### Service APIs
 * [Flow Processing Service](flow-processing-service)
+* [Payment services](payment-services)
+* [Flow services](flow-services)
 
 #### Support and guidelines
 * [Legacy APIs](legacy-apis)

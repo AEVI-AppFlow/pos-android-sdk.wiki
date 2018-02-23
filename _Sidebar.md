@@ -3,6 +3,7 @@
 
 ### Payments
 #### [Payment initiation API](payment-initiation-api)
+#### [Payment services](payment-services)
 
 ### Flow
 #### [Flow services](flow-services)

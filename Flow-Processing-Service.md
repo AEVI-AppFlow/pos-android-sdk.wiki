@@ -1,6 +1,4 @@
-# Payment Control Service
-
-Payment Control Service (PCS) is a service that runs on any AEVI enabled device to facilitate the payment flow.
+The Flow Processing Service (FPS) is a service that runs on any AEVI enabled device to facilitate the payment flow.
 
 ## Payment Services
 

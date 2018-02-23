@@ -34,7 +34,7 @@ Let's look at the the different APIs.
 
 ### Flow API
 
-The `Flow API` is not part of the POS Flow SDK itself, but rather a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
+The `Flow API` is a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
 
 TODO link to something.
 

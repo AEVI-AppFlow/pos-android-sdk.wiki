@@ -1,5 +1,3 @@
-# Overview
-
 The SDK consists of four separate APIs;
 - `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
 - `Flow API` - Provides information about general functions related to devices and the flow services installed

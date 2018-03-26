@@ -12,19 +12,21 @@ If something you consider as common or general is missing here, please raise a t
 
 Type | Description
 ---------------- | -----------
-"pay" | A standard payment or sale/purchase transaction
+"sale" | A standard payment or sale/purchase transaction
 "refund" | A refund of a previous transaction performed via this payment service
-"reverse" | A reversal (void) of a previous transaction performed via this payment service
-"authorize" | A request to authorise payment on a card
-"complete" | The completion of a previous request to pay on a card
+"preAuthorisation" | A request to authorise payment on a card
+"preAuthComplete" | The completion of a previous request to pay on a card
 "deposit" | A request to deposit money into an account
 
 ### Other types
 
 Type | Description
 ---------------- | -----------
-"receipt" | A request to reprint a receipt
-"batchClose" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
+"reverse" | A reversal (void) of a previous transaction performed via this payment service
+"tokenisation" | A request to tokenise a presented card
+"cashReceiptDelivery" | A request to print a receipt for a cash payment
+"receiptRedelivery" | A request to reprint a receipt
+"batchClosure" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
 
 ## Payment methods
 
@@ -32,8 +34,8 @@ Payment method | Description
 ---------------- | -----------
 "card" | Paid via payment card
 "cash" | Paid with cash
-"loyaltyPoints" | Used points from a loyalty scheme
-"rewards" | Used rewards
+"points" | Used points from a loyalty scheme
+"reward" | Used a reward or bonus obtained in a previous transaction
 "cheque" | Paid with cheque
 "bankTransfer" | Transferred money from bank account
 "gift" | Paid using a prepaid stored-value money card
@@ -41,7 +43,6 @@ Payment method | Description
 "paypal" | Paid via PayPal
 "amazonPay" | Paid with Amazon Pay
 "cryptocoin" | Paid using a crypto currency
-"alipay" | Paid using Alipay
 
 ## Card
 
@@ -56,6 +57,8 @@ Option key | Value type | Format / Example
 "serviceCode" | String | As per ISO 7813
 "cvv" | String | "123"
 "languages" | String[] | ISO 639-1 ["en", "sv"]
+"currencyChangeAllowed" | boolean | true/false
+"amountChangeAllowed" | boolean | true/false
 
 ## Token
 Source | Description

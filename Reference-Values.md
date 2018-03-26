@@ -100,7 +100,7 @@ Option key | Value type | Format / Example
 "phone" | String | International "+44 123 456789"
 "email" | String | "john.doe@gmail.com"
 "address" | String | "123 Android Boulevard"
-"postcode" | String | "92060"
+"postcode" | String | "92060", "W1 W1A"
 "city" | String | "Los Angeles"
 "country" | String | "Puerto Rico"
 

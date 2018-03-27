@@ -17,7 +17,7 @@ Please see [Flow Service API JavaDocs](javadocs/flow-service-api/index.html).
 
 See below for a detailed illustration of the payment flow.
 
-![alt text](images/payment-flow.png "Payment flow")
+![default sale flow](https://github.com/Aevi-UK/pos-flow-sdk/wiki//mages/sale-flow.png "Sale flow")
 
 As a developer, you can provide applications that target one or more of the grey boxes. The green boxes are fulfilled by the payment application that typically reads payment cards and processes the payments. Your application can be defined to be called at multiple stages of the flow. An example could be a loyalty points app, where you may want to offer a customer the option to use their points for a purchase before payment processing, and you may want to reward the customer with points after a successful purchase.
 

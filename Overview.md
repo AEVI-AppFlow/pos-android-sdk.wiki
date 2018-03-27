@@ -6,28 +6,22 @@ Below is a _simplified_ view of this solution.
 
 As you can see the Flow Processing Service (FPS) is the central application that handles all requests and moves each of them through a "flow". The FPS is an application developed and maintained by AEVI, it can be installed onto any AEVI enabled device. Once installed onto a device developers will be able to use all the APIs defined here to initiate requests and implement value added services and payment service applications. The Flow Processing Service (FPS) is a service that is capable of running a "request" through a "flow" and returning a "response". The FPS was created to fulfil the primary function of handling financial transactions but it is in fact generic and can be used for processing any kind of request that may need to be moved through a flow of other services and applications.
 
-The FPS is capable of supporting any number of different "flows" for every type of request. The flows and request types supported are configurable. Usually these flows will be defined by the bank, acquirer or payment processor.
+The FPS is capable of supporting any number of different "flows" for every type of request. Examples of request types are: sale, refund, pre-authorisation etc. The flows and request types supported by FPS are customisation and will usually be defined by the bank, acquirer or payment processor distributing AEVI enabled devices.
 
 * Each "flow" consists of a number of "stages" for each "type" of request that can be made.
 * Acquirers, banks and payment processors can define any number of request "types" that can each have there own "flow"
-* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be configured by the acquirer or merchant according to what apps are available on the device or installed on any other connected AEVI enabled device on the users network.
+* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 
 ## Value added services (Flow Services)
 
 Value added services are implemented by third party developers as applications that adhere to the `Flow Service API` (also known as Flow Services). The services themselves can perform many different tasks that may be useful to any point of sale transaction for payment or any other kind of merchant/customer/acquirer interaction. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; loyalty programs, ratings, advertising, multi-buy discounts, currency conversion, receipt printing/emailing. The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
 
-## Initiation
-
-
-
 This SDK consists of four separate APIs;
 - `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
 - `Flow API` - Provides information about general functions related to devices and the flow services installed
 - `Flow Service API` - An API that should be implemented by a developer wishing to provide a flow application
 - `Payment Service API` - An API that should be implemented by a developer wishing to provide a payment application (usually implemented by acquirers/banks)
-
-**TODO this should probably be a detailed overview here of how it all works.**
 
 ## Default Payment Flow
 

@@ -13,19 +13,13 @@ The FPS is capable of supporting any number of different "flows" for every type 
 * Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 
-## Value added services (Flow Services)
+## Default Sale Flow
 
-Value added services are implemented by third party developers as applications that adhere to the `Flow Service API` (also known as Flow Services). The services themselves can perform many different tasks that may be useful to any point of sale transaction for payment or any other kind of merchant/customer/acquirer interaction. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; loyalty programs, charity donations, split bill, ratings, advertising, multi-buy discounts, currency conversion, receipt printing/emailing and many, many others. The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
+_ **NOTE:** The default sale flow is defined here as an example, however, this flow may be overridden, changed or altered by an FPS configuration._
 
-This SDK consists of four separate APIs;
-- `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
-- `Flow API` - Provides information about general functions related to devices and the flow services installed
-- `Flow Service API` - An API that should be implemented by a developer wishing to provide a flow application
-- `Payment Service API` - An API that should be implemented by a developer wishing to provide a payment application (usually implemented by acquirers/banks)
+[[https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png|alt=default sale flow]]
 
-## Default Payment Flow
-
-There are a total of 8 different flow stages that a request goes through after being initiated by a VAA/POS app.
+During the processing of a sale request the FPS will move the request through a total of 8 different stages after being initiated by a VAA/POS app.
 - Pre-flow : Before the "per customer flow" is initiated
 - Split : Where a request may get split into multiple sub-requests, typically to split a bill across customers
 - Pre-transaction : Now in the "per customer flow", before any payment service has been called
@@ -35,25 +29,35 @@ There are a total of 8 different flow stages that a request goes through after b
 - Post-transaction : At this stage the "per customer flow" outcome is known and can be inspected
 - Post-flow : After all "pre customer flows" are finished, we can here inspect the final response
 
-If you are developing a VAA/POS app, you don't necessarily care about these stages, but if you are developing a flow service or a payment service these details matter.
+If you are developing a VAA/POS app, you don't necessarily care about these stages, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
 
-This is all explained in more detail in the [Flow Service Documentation](Flow-Services).
+This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 
-Let's look at the the different APIs.
+## Value added services (Flow Services)
+
+Value added services are implemented by third party developers as applications that adhere to the `Flow Service API` (also known as Flow Services). The services themselves can perform many different tasks that may be useful to any point of sale transaction for payment or any other kind of merchant/customer/acquirer interaction. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; loyalty programs, charity donations, split bill, ratings, advertising, multi-buy discounts, currency conversion, receipt printing/emailing and many, many others. The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
+
+## The SDK
+
+This SDK consists of four separate APIs;
+- `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
+- `Flow API` - Provides information about general functions related to devices and the flow services installed
+- `Flow Service API` - An API that should be implemented by a developer wishing to provide a flow application
+- `Payment Service API` - An API that should be implemented by a developer wishing to provide a payment application (usually implemented by acquirers/banks)
+
+### Payment Initiation API
+
+The Payment Initiation API allows an application (typically a POS app) to initiate a payment. It also provides various functions to query the system for information about the flow services and payment services available for use.
+
+This is the API you should be looking at if you are building a POS application.
+
+Please see [Payment Initiation API Documentation](Payment-Initiation-API) for detailed information.
 
 ### Flow API
 
 The `Flow API` is a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
 
 Please see [Flow API](flow-api) for detailed information.
-
-### Payment Initiation API
-
-The Payment Initiation API allows an application (typically a POS app) to initiate a payment. It also provides various functions to query the system for information.
-
-This is the API you should be looking at if you are building a POS application.
-
-Please see [Payment Initiation API Documentation](Payment-Initiation-API) for detailed information.
 
 ### Flow Service API
 

@@ -26,28 +26,26 @@ As a developer, you can provide flow service applications that target one or mor
 The applications that are called at the different stages of the payment flow is determined by a _flow configuration_. This is essentially just a list of the various apps mapped against
 certain stages. This list can be created by an acquirer, merchant or similar person or entity.
 
-# Flow stages
+# Default sale flow stages
 
 ### Pre-flow
 
 This stage is executed immediately after the source request has been received and processed. It is executed only once per _payment_, before any actual transactions take place.
 
-Only the source `Request` is available at this time.
+Only the source `Payment` is available at this time.
 
 _Note: Only one pre-flow application is supported at this time._
 
 ### Split
 
-If a split application is installed and the request has enabled split, the split stage will be executed where a split application can split the requested amount into one or more individual transactions.
-
-The most common use case of this is to allow a group of customers to split the bill, either based on amount or via basket items.
+If a split application is installed and the request has enabled split, the split stage will be executed where a split application can split the requested amount into one or more individual transactions. The most common use case of this is to allow a group of customers to split the bill, either based on amount or via basket items.
 
 Note that this is just a variant of pre-transaction with some additional requirements and constraints as detailed below.
 
-There are two important requirements that all split apps have to fulfill to be accepted;
+There are two important requirements that all split apps have to fulfil to be accepted;
 
 1. Split apps must allow the merchant to cancel the transaction via its UI. This is done via calling `FlowResponse.setCancelTransaction(true)`. Split apps are the only apps allowed to do this.
-2. Split apps must display information of the previous split transaction (if any) outcome incl any decline reason. This is to help merchants identify what happens to the last transaction, in particular for declined scenarios.
+2. Split apps must display information of the previous split transaction (if any) outcome including any decline reason. This is to help merchants identify what happened to the last transaction, this is particularly important for declined transactions.
 
 Split apps have a much longer timeout than other flow apps to allow for split selection/configuration, etc.
 

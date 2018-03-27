@@ -2,7 +2,7 @@ The APIs in this project, and the applications they enable, form a "point of sal
 
 Below is a _simplified_ view of this solution.
 
-[[https://github.com/Aevi-UK/pos-flow-sdk.wiki/blob/images/fps-overview.png|alt=overview]]
+[[https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/fps-overview.png|alt=overview]]
 
 As you can see the Flow Processing Service (FPS) is the central application that handles all requests and moves each of them through a "flow". The FPS is an application developed and maintained by AEVI, it can be installed onto any AEVI enabled device. Once installed onto a device developers will be able to use all the APIs defined here to initiate requests and implement value added services and payment service applications. The Flow Processing Service (FPS) is a service that is capable of running a "request" through a "flow" and returning a "response". The FPS was created to fulfil the primary function of handling financial transactions but it is in fact generic and can be used for processing any kind of request that may need to be moved through a flow of other services and applications.
 

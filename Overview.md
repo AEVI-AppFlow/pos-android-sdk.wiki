@@ -15,8 +15,6 @@ The FPS is capable of supporting any number of different "flows" for every type 
 
 ## Default Sale Flow
 
-_ **NOTE:** The default sale flow is defined here as an example, however, this flow may be overridden, changed or altered by an FPS configuration._
-
 [[https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png|alt=default sale flow]]
 
 During the processing of a sale request the FPS will move the request through a total of 8 different stages after being initiated by a VAA/POS app.
@@ -28,6 +26,8 @@ During the processing of a sale request the FPS will move the request through a 
 - Transaction-processing : This is where the payment service will process the request and charge the customer
 - Post-transaction : At this stage the "per customer flow" outcome is known and can be inspected
 - Post-flow : After all "pre customer flows" are finished, we can here inspect the final response
+
+_**NOTE:** The default sale flow is defined here as an example, however, this flow may be overridden, changed or altered by an FPS configuration._
 
 If you are developing a VAA/POS app, you don't necessarily care about these stages, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
 

@@ -1,3 +1,4 @@
+TO CONSIDER - for "resume" to be a useful feature, a guideline should be that flow apps should not send any response back to FPS in stopped state - what about destroyed? (user presses back)
 # Application guidelines
 
 Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks.

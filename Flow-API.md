@@ -1,17 +1,15 @@
+The Flow API is domain agnostic, meaning that it's not related to any particular domain (such as payments). It contains general purpose functions such as querying for connected devices and what flow services are available. 
 ## Getting started
-
-The `FlowClient` provides general functions related to the flow, such as connected devices and flow services, whereas the `PaymentClient` exposes a range of functions related to initiating payments.
 
 > Get started with the API
 
 ```java
 
   // You must check that the processing service is installed, and if not, show message to merchant to contact support
-  if (!ApiManager.isProcessingServiceInstalled(context)) {
+  if (!FlowApi.isProcessingServiceInstalled(context)) {
        // Show error message and exit
    }
-   FlowClient flowClient = ApiManager.getFlowClient(context);
-   PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
+   FlowClient flowClient = FlowApi.getFlowClient(context);
 ```
 
 # FlowClient functions

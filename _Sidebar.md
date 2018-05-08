@@ -8,8 +8,8 @@
 
 #### Service APIs
 * [Flow Processing Service](flow-processing-service)
-* [Payment services](payment-services)
-* [Flow services](flow-services)
+* [Payment service API](payment-services-api)
+* [Flow service API](flow-services-api)
 
 #### Support and guidelines
 * [Legacy APIs](legacy-apis)

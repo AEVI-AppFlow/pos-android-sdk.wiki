@@ -1,6 +1,6 @@
 This document describes how to use the Payment Initiation API, typically from a POS application.
 
-This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
+This API extends the Flow API with payment specific capabilities that allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
 ## JavaDocs
 
@@ -8,12 +8,12 @@ Please see [Payment Initiation API JavaDocs](javadocs/payment-initiation-api/ind
 
 # Getting started
 
-The main entry point to the API is via the `PaymentApi` class. From here you can retrieve the various client objects that allows you to interact with different parts of the API.
+The main entry point to the API is via the `PaymentApi` class. From here you can retrieve the client object that allows you to interact with different parts of the API.
 
 ```java
 
   // You must check that the processing service is installed, and if not, show message to merchant to contact support
-  if(!ApiManager.isProcessingServiceInstalled(context)) {
+  if(!PaymentApi.isProcessingServiceInstalled(context)) {
        // Show error message and exit
   }
   PaymentClient paymentClient = PaymentApi.getPaymentClient(context);
@@ -31,16 +31,16 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 
 There may be zero to multiple payment services available to handle any given request. The system performs filtering against the payment services based on the request data. However, it is highly advisable that your application checks what is supported beforehand to ensure the best possible experience for the merchant and customers.
 
-Each payment services exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can retrieve a list of these objects collected from all the available payment services as per below.
+Each payment service exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can query the system for all installed payment services and perform lookups against them as a whole, or as individual services.
 
 > To query for installed payment services and their capabilities
 
 ```java
 paymentClient.getPaymentServices()
-    .subscribe(new Consumer<List<PaymentServiceInfo>>() {
+    .subscribe(new Consumer<PaymentServices>() {
         @Override
-         public void accept(List<PaymentServiceInfo> paymentServiceInfoList) throws Exception {
-             // Parse list
+         public void accept(PaymentServices paymentServices) throws Exception {
+             // ...
          }
 });
 ```

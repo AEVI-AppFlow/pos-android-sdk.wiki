@@ -39,11 +39,15 @@ If you are developing a VAA/POS app, you don't necessarily care about these stag
 
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 
-## Value added services (Flow Services)
+## Applications
+
+### POS applications
+
+### Flow applications (VAAs)
 
 Value added services are implemented by third party developers as applications that adhere to the `Flow Service API` (also known as Flow Services). By implementing the flow service API the FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that may be useful to any point of sale transaction for payment or any other kind of merchant/customer/acquirer interaction. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; loyalty programs, charity donations, split bill, ratings, advertising, multi-buy discounts, currency conversion, receipt printing/emailing and many, many others. The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
 
-## Payment Services
+### Payment applications
 
 Payment services are usually implemented by the acquiring bank or by a development of payment application specialists on behalf of the bank/processor. These applications must implement the `Payment Service API`. This API allows the FPS to assess the capabilities of the payment service(s) installed on a device and present these capabilities back to users of the Payment Initiation API.
 

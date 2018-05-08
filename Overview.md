@@ -40,12 +40,25 @@ If you are developing a VAA/POS app, you don't necessarily care about these stag
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 
 ## Applications
+There are three groups of applications in POS Flow
+* POS applications - the application used by the merchant to take orders and manage payments
+* Flow applications - the VAAs that can be called throughout the POS journey to provide services
+* Payment applications - the apps typically developed by (or on behalf of) the acquirer that transacts with the acquirer host
 
 ### POS applications
 
 ### Flow applications (VAAs)
 
-Value added services are implemented by third party developers as applications that adhere to the `Flow Service API` (also known as Flow Services). By implementing the flow service API the FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that may be useful to any point of sale transaction for payment or any other kind of merchant/customer/acquirer interaction. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; loyalty programs, charity donations, split bill, ratings, advertising, multi-buy discounts, currency conversion, receipt printing/emailing and many, many others. The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
+Flow applications, also known as Value added services, are implemented by third party developers as applications that adhere to the `Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that will benefit the merchant and/or customer. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 
+* loyalty programs
+* charity donations
+* split bill
+* ratings
+* advertising and promos
+* currency conversion
+* receipt printing/emailing 
+
+The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
 
 ### Payment applications
 

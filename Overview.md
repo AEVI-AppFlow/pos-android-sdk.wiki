@@ -1,4 +1,6 @@
-The APIs in this project, and the applications they enable, form a "point of sale flow" or "POS flow". The purpose of the solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer. 
+The purpose of the POS Flow solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
+
+POS Flow enables applications to be called at different stages of the point of sale journey. What stages exist and what applications are called is down to the _flow_ applied to that particular request. The flow applied is determined by the type of the request, such as _sale_ or _reversal_.
 
 Below is a _simplified_ view of this solution.
 

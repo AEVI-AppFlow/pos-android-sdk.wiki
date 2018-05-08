@@ -1,6 +1,4 @@
-The Flow Processing Service (FPS) is a service that runs on any AEVI enabled device to facilitate the payment flow.
-
-## Payment Services
+# Payment Services
 
 Payment services process the payment on the device in one way or another, whether via payment cards or some other mechanism.
 

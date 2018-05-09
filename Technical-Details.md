@@ -23,5 +23,3 @@ Other languages (compatible with the JVM) can be supported but may require a tra
 These APIs make extensive use of reactive (Rx) based principles. Therefore in the case of the Java API it makes heavy use of the RxJava library.
 
 To read more about Rx principles and the RxJava library itself see [the documentation here](https://github.com/ReactiveX/RxJava). For the remainder of this documentation it is assumed that the reader is familiar with asynchronous and event-based programming using observable streams.
-
-The APIs are heavily focused around And

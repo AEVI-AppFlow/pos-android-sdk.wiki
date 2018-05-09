@@ -20,7 +20,7 @@
 
 [All APIs merged](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/1.0.0-SNAPSHOT/merged/index.html)
 
-## beta6
+## 1.0.0 beta6
 [Flow API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/1.0.0-beta6/flow-api/index.html)
 
 [Payment Initiation API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/1.0.0-beta6/payment-initiation-api/index.html)

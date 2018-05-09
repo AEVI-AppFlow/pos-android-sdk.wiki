@@ -2,9 +2,9 @@ This document describes how to use the Payment Initiation API, typically from a 
 
 This API extends the Flow API with payment specific capabilities that allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
-## JavaDocs
+## Javadocs
 
-Please see [Payment Initiation API JavaDocs](javadocs/payment-initiation-api/index.html).
+[Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-initiation-api/index.html)
 
 # Getting started
 
@@ -23,9 +23,8 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 
 * [Querying for payment services](#querying-for-payment-services)
 * [Initiate payments](#initiate-payments)
+* [Initiate other financial requests](#initiate-financial-requests)
 * [Subscribe to status updates](#subscribe-to-status-updates)
-* [Generate card token](#generate-card-token)
-
 
 # Querying for payment services
 

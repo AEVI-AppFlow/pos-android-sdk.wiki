@@ -103,20 +103,6 @@ If it is supported, the expectation is that a `CardResponse` object is sent back
 
 It should also be noted that it is expected that the payment service keeps track of any card session or similar internally in order to complete the transaction in the processing step later on. The payment services can match a previous card reading step during processing using the request id and/or provided card details.
 
-### Handling different presentation methods
-
-On a standard payment device, a card can be presented via inserting the card (contact), tapping the card (contactless) or swiping the card (magstripe).
-
-Depending on what method is used, and how the device/vendor specific SDK to read payment cards functions, it may or may not be possible to support this step.
-
-For magstripe, which is very rare now in large parts of the world, supporting this should generally be trivial.
-
-For contactless, the feasability of supporting this is very much down to EMV configuration and acquirer rules.
-
-For contact, this may also present a challenge as it normally requires a series of steps involving interaction with the card holder. Whether or not this step can be supported or not (with a pause in the middle of the contact EMV session) is most likely device and acquirer dependent.
-
-For this step to be useful for contact scenarios, we recommend that the session is "paused" after application selection, so that the relevant information about the chosen application can be provided back in the response.
-
 ### PaymentProcessingService
 
 This is the only mandatory service to implement as without it, a payment service would be meaningless. This service is responsible for the transaction processing, typically interacting with a host or gateway, and determine the outcome of the transaction.

@@ -13,6 +13,63 @@ The RTC defines the stages that a request will run through and the number of flo
 
 Each stage of the RTC can also define an inner-flow. This is a flow that should be called at the defined stage, effectively it is a loop within the outer-flow. It behaves in exactly the same way as the outer flow and provides the ability to call an inner-flow as many times as required. In the example of a `sale` request the inner-flow is used to handle a single payment transaction within an overall split transaction e.g. dividing the bill at a restaurant.
 
+The default `sale` RTC is shown as JSON below.
+
+```json
+
+{
+  "stages": [
+    {
+      "flowAppType": "NONE",
+      "name": "VALIDATE"
+    },
+    {
+      "flowAppType": "SINGLE",
+      "name": "PRE_FLOW"
+    },
+    {
+      "flowAppType": "SINGLE",
+      "innerFlow": {
+        "stages": [
+          {
+            "flowAppType": "MULTIPLE",
+            "name": "PRE_TRANSACTION"
+          },
+          {
+            "flowAppType": "NONE",
+            "name": "PAYMENT_CARD_READING"
+          },
+          {
+            "flowAppType": "MULTIPLE",
+            "name": "POST_CARD_READING"
+          },
+          {
+            "flowAppType": "NONE",
+            "name": "TRANSACTION_PROCESSING"
+          },
+          {
+            "flowAppType": "MULTIPLE",
+            "name": "POST_TRANSACTION"
+          }
+        ],
+        "type": "transaction"
+      },
+      "name": "SPLIT"
+    },
+    {
+      "flowAppType": "SINGLE",
+      "name": "POST_FLOW"
+    },
+    {
+      "flowAppType": "NONE",
+      "name": "RECORD"
+    }
+  ],
+  "type": "sale"
+}
+
+```
+
 ## Flow Configuration
 
 The flow configuration defines the actual/installed flow applications that should be called for a request type. The configuration contains a list of applications for each of the stages defined by the RTC.

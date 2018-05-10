@@ -1,8 +1,8 @@
-The Payment Service API provides an interface for payment services to implement in order to be recognised by the system. Payment services differ to flow services in that they are responsible for the sensitive payment processing steps that often involve payment card reading, PIN entry, communication with a bank host or gateway, etc. Payment services are typically, but not necessarily, built by acquirers or acquirer partners.
+The Payment Service API provides an interface for payment services to implement in order to process transactions. Payment services differ to flow services in that they are responsible for the sensitive payment processing steps that often involve payment card reading, PIN entry, communication with a bank host or gateway, etc. Payment services are typically, but not necessarily, built by acquirers or acquirer partners.
 
-## JavaDocs
+## Javadocs
 
-Please see [Payment Service API JavaDocs](javadocs/payment-service-api/index.html).
+Please see [Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-service-api/index.html)
 
 # Components
 
@@ -11,7 +11,7 @@ There are four relevant components for implementing a payment service.
 - PaymentServiceInfoProvider
 - PaymentCardReadingService
 - PaymentProcessingService
-- TokenizeService
+- GenericRequestService
 
 ## PaymentServiceInfoProvider
 

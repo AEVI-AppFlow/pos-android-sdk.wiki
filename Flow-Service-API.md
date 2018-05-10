@@ -93,6 +93,8 @@ public class SplitService extends BaseSplitService {
 }
 ```
 
+You might wonder what `launchActivity()` is. This is a convenience mechanism provided by POS Flow via RxMessenger (see [here](api-utilities)) that makes it easy to start an activity to handle a request and to pass back the response.
+
 This is then exposed in the manifest as follows
 
 ```xml

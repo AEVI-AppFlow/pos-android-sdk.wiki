@@ -261,23 +261,6 @@ The default timeout for split apps are 1200 seconds on both merchant and custome
 
 Note that the merchant can configure these values to be set in the range of 10 seconds - 600 seconds.
 
-## Permissions
-TBD
-
-## Flow stage data availability
-The table below outlines what data is available for each stage.
-
-
-|                       | sourceRequest | transaction  | cardResponse       | transactionResponse | finalResponse |
-| --------------------- | ------------- | ------------------- | ------------       | ------------------- | ------------- |
-| **Pre-flow**          |        Yes    |      No             |     No             |             No      |  No           |
-| **Split**             |        Yes    |      Yes            |     No             |             No      |  No           |
-| **Pre-transaction**   |        Yes    |      Yes            |     No             |             No      |  No           |
-| **Post-card-reading** |        Yes    |      Yes            |     Yes            |             No      |  No           |
-| **Post-transaction**  |        Yes    |      Yes            |     Yes            |             Yes     |  No           |
-| **Post-flow**         |        Yes    | Yes (No active txn) | Yes (no active txn)| Yes (no active txn) |  Yes          |
-
-
 ## Flow stage augmentation rules
 The table below outlines what can be modified in each stage.
 

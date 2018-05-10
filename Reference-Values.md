@@ -6,9 +6,19 @@ Although AEVI does not force nor restrict what keys or values are used by applic
 
 If something you consider as common or general is missing here, please raise a ticket for it.
 
-## Transaction types
+## Request types
 
-### Payment types
+Type | Description
+---------------- | -----------
+"payment" | A payment to initiate a transaction (via the `Payment` model)
+"reversal" | A reversal (void) of a previous transaction performed via this payment service
+"tokenisation" | A request to tokenise a presented card
+"cashReceiptDelivery" | A request to print a receipt for a cash payment
+"receiptRedelivery" | A request to reprint a receipt
+"responseRedelivery" | A request to redeliver the response from a previous request
+"batchClosure" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
+
+## Transaction types
 
 Type | Description
 ---------------- | -----------
@@ -17,17 +27,6 @@ Type | Description
 "preAuthorisation" | A request to authorise payment on a card
 "preAuthComplete" | The completion of a previous request to pay on a card
 "deposit" | A request to deposit money into an account
-
-### Other types
-
-Type | Description
----------------- | -----------
-"reversal" | A reversal (void) of a previous transaction performed via this payment service
-"tokenisation" | A request to tokenise a presented card
-"cashReceiptDelivery" | A request to print a receipt for a cash payment
-"receiptRedelivery" | A request to reprint a receipt
-"responseRedelivery" | A request to redeliver the response from a previous request
-"batchClosure" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
 
 ## Payment methods
 

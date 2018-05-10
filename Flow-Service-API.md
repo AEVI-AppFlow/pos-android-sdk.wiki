@@ -34,7 +34,7 @@ These services all deal with different input requests as per above. All flow ser
 ### Exposing services in the manifest
 
 ```xml
- <provider
+        <provider
             android:name=".FlowServiceInfoProvider"
             android:authorities="com.aevi.sdk.pos.flow.sample.provider"
             android:exported="true">
@@ -64,10 +64,6 @@ These services all deal with different input requests as per above. All flow ser
             <intent-filter>
                 <action android:name="com.aevi.sdk.pos.flow.action.PRE_PAYMENT_SERVICE"/>
             </intent-filter>
-
-            <!-- Pre-payment consists of two separate, but similar stages. Pre-transaction happens before any potential card reading takes place, -->
-            <!-- and post-card-reading happens after that optional card reading step takes place when customer card details may be available. Apps would -->
-            <!-- typically choose to be in one or the other of these depending on the use case, but you can choose to be called for both stages. -->
             <meta-data
                 android:name="pre-transaction"
                 android:value="false"/>

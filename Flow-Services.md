@@ -266,10 +266,10 @@ The table below outlines what can be modified in each stage.
 
 |                       | Update amount/currency             | Pay amounts + references  | Add/update Options| Enable/disable split | Cancelling    | Response references |
 | --------------------- | ---------------------------------- | ------------------------- | ----------------- | -------------------- | ------------- | ------------------- |
-| **Pre-flow**          |        Yes (Request)               |      No                   |     Yes           |             Yes      |  Yes          | No                  |
-| **Split**             |        Yes (TransactionRequest)    |      Yes                  |     Yes           |             No       |  Yes          | No                  |
-| **Pre-transaction**   |        Yes (TransactionRequest)    |      Yes                  |     Yes           |             No       |  No           | No                  |
-| **Post-card-reading** |        Yes (TransactionRequest)    |      Yes                  |     Yes           |             No       |  No           | No                  |
+| **Pre-flow**          |        Yes              |      No                   |     Yes           |             Yes      |  Yes          | No                  |
+| **Split**             |        Yes    |      Yes                  |     Yes           |             No       |  Yes          | No                  |
+| **Pre-transaction**   |        Yes  |      Yes                  |     Yes           |             No       |  No           | No                  |
+| **Post-card-reading** |        Yes    |      Yes                  |     Yes           |             No       |  No           | No                  |
 | **Post-transaction**  |        No                          |      No                   |     No            |             No       |  No           | Yes                 |
 | **Post-flow**         |        No                          |      No                   |     No            |             No       |  No           | No                  |
 

@@ -22,10 +22,11 @@ Type | Description
 
 Type | Description
 ---------------- | -----------
-"reverse" | A reversal (void) of a previous transaction performed via this payment service
+"reversal" | A reversal (void) of a previous transaction performed via this payment service
 "tokenisation" | A request to tokenise a presented card
 "cashReceiptDelivery" | A request to print a receipt for a cash payment
 "receiptRedelivery" | A request to reprint a receipt
+"responseRedelivery" | A request to redeliver the response from a previous request
 "batchClosure" | A request to close a batch of transactions (may or may not be required by the host acquirer/bank)
 
 ## Payment methods

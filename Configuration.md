@@ -11,6 +11,8 @@ The RTC defines the stages that a request will run through and the number of flo
 * SINGLE - a single flow application can be called at this stage
 * MULTIPLE - any number of flow applications can be called at this stage. They will be called sequentially according to the order defined in the flow configuration
 
+Each stage of the RTC can also define an inner-flow. This is a flow that should be called at the defined stage, effectively it is a loop within the outer-flow. It behaves in exactly the same way as the outer flow and provides the ability to call an inner-flow as many times as required. In the example of a `sale` request the inner-flow is used to handle a single payment transaction within an overall split transaction e.g. dividing the bill at a restaurant.
+
 ## Flow Configuration
 
 The flow configuration defines the actual/installed flow applications that should be called for a request type. The configuration contains a list of applications for each of the stages defined by the RTC.

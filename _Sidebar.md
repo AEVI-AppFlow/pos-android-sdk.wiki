@@ -3,7 +3,8 @@
 
 #### General information
 * [Javadocs](javadocs)
-* [Reference values](reference-values)
+* [Reference Values](reference-values)
+* [API Utilities](api-utilities)
 
 #### Client APIs
 * [Flow API](flow-api)
@@ -25,4 +26,4 @@
 * [Application Guidelines](application-guidelines)
 * [FAQ](faq)
 * [Contributions](contributions)
-* [Contact us](contact-us)
+* [Contact Us](contact-us)

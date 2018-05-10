@@ -64,7 +64,7 @@ This then needs to be exposed in the application manifest.
         </provider>
 ```
 
-### Adding the service
+### Adding the services
 
 There are five different base services that can be subclassed for the different stages of the payment flows.
 * BasePreFlowService - For the pre-flow stage
@@ -140,3 +140,46 @@ The way a pre-payment service can define what stage(s) it wants to be called for
 ```
 
 At least one of these have to be set to true for the service to be valid. Both can be set to true, in which case your application will get called for both stages. This is rarely useful and most likely not what you want.
+
+### Bespoke request handling
+
+In addition to being called as part of a payment flow, your application can also handle any form of bespoke/custom/generic request that applications can initiate via the client APIs.
+
+The possibilities are endless here. There is one example in the samples where the initiation sample calls into the flow service sample to show loyalty point balance.
+
+These kind of requests do not have any flow associated with them - it is a simple request/response mechanism from one app to another (via FPS).
+
+Below is the example from the samples
+
+```java
+public class GenericRequestService extends BaseRequestService {
+
+    public static final String SHOW_LOYALTY_POINTS_REQUEST = "showLoyaltyPointsBalance";
+
+    @Override
+    protected void processRequest(String clientMessageId, Request request) {
+        if (request.getRequestType().equals(SHOW_LOYALTY_POINTS_REQUEST)) {
+            launchActivity(LoyaltyBalanceActivity.class, clientMessageId, request);
+        } else {
+            finishWithResponse(clientMessageId, new Response(request, false, "Unsupported request type"));
+        }
+    }
+
+    @Override
+    protected void finish(String clientMessageId) {
+
+    }
+}
+```
+
+Which then is defined in the manifest as
+
+```xml
+        <service
+            android:name=".service.GenericRequestService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.PROCESS_REQUEST"/>
+            </intent-filter>
+        </service>
+```

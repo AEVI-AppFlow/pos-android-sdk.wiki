@@ -16,7 +16,7 @@ Summary
 
 * Each "flow" consists of a number of "stages" for each "type" of request that can be made.
 * Acquirers, banks and payment processors can define any number of request "types" that can each have there own "flow"
-* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
+* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The merchant can configure the applications called at each stage manually or they can be setup via a configuration file in advance by the acquirer. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 
 ### Default Sale Flow
@@ -35,7 +35,7 @@ During the processing of a sale request the FPS will move the request through a 
 
 _**NOTE:** The default sale flow is defined here as an example, however, this flow may be overridden, changed or altered by an FPS configuration._
 
-If you are developing a VAA/POS app, you don't necessarily care about these stages, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
+If you are developing a VAA/POS app, you don't necessarily need to worry about these stages, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
 
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 

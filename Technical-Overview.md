@@ -1,4 +1,4 @@
-## Technical details
+## Technical overview
 
 ### API philosophy
 

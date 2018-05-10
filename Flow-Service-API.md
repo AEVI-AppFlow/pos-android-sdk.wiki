@@ -20,11 +20,11 @@ Please see the `Flow Service Sample` for extensive examples of how to use this A
 
 Please see the [Flow Services](flow-services) page for an overview of how the flows work and what it means for a flow application.
 
-### Implementation
+## Implementation
 
 Based on the overview above, you have hopefully decided by now what stages you want your flow app to be called in. The next step is to implement the appropriate service(s) for those stages and expose them so that FPS can find them during application scanning.
 
-## Adding the info provider
+### Adding the info provider
 
 In order for other applications to know what your application supports and not, you need to implement a content provider that returns relevant information about your application.
 
@@ -64,7 +64,7 @@ This then needs to be exposed in the application manifest.
         </provider>
 ```
 
-## Adding the service
+### Adding the service
 
 There are five different base services that can be subclassed for the different stages of the payment flows.
 * BasePreFlowService - For the pre-flow stage

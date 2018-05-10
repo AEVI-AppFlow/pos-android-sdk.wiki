@@ -16,4 +16,6 @@ This is illustrated in the POS Flow Samples, but for a pure illustration of its 
 
 # JSON Utils
 
-[JsonUtils](https://github.com/Aevi-UK/json-utils) ... 
+[JsonUtils](https://github.com/Aevi-UK/json-utils) is a useful companion to RxMessenger and can be used to easily serialise and deserialise models to and from JSON. JSON is an excellent language and platform agnostic way to pass data between components. POS Flow uses JSON exclusively to represent data, configurations, etc.
+
+The main use case for POS Flow applications here is to use the `Jsonable` interface on any custom models, allowing them to easily be converted to and from JSON as part of `AdditionalData` values.

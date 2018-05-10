@@ -1,8 +1,8 @@
-The *Flow Service API* allows third party applications to provide capabilities to the point of sale journey.
+The *Flow Service API* allows third party applications to be called throughout different points in the point of sale journey where they can provide value added services.
 
-Examples of such capabilities are split bill, loyalty, charity donations and currency conversion.
+Examples of such services are split bill, loyalty, charity donations and currency conversion.
 
-Applications providing this are referred to as *flow apps* in order to distinguish them from the *VAAs* / *POS apps* that use the *Payment API* to initiate payments.
+Applications providing this are commonly referred to as _VAAs_, but in the context of this API they are referred to as _flow applications_ to distinguish them from _POS applications_.
 
 In order to develop a flow app, it is important to understand the various steps a payment goes through from initiation to completion and what data is passed between them at the various stages.
 

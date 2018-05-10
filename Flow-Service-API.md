@@ -20,16 +20,60 @@ Please see the `Flow Service Sample` for extensive examples of how to use this A
 
 Please see the [Flow Services](flow-services) page for an overview of how the flows work and what it means for a flow application.
 
-## Implementing the services
+### Implementation
+
+Based on the overview above, you have hopefully decided by now what stages you want your flow app to be called in. The next step is to implement the appropriate service(s) for those stages and expose them so that FPS can find them during application scanning.
+
+## Adding the info provider
+
+In order for other applications to know what your application supports and not, you need to implement a content provider that returns relevant information about your application.
+
+This is done by extending `BaseFlowServiceInfoProvider` as per below.
+
+```java
+
+public class FlowServiceInfoProvider extends BaseFlowServiceInfoProvider {
+
+    @Override
+    protected FlowServiceInfo getFlowServiceInfo() {
+        return new FlowServiceInfoBuilder()
+                .withVendor("AEVI")
+                .withDisplayName("Flow Service Sample")
+                .withStages(PRE_FLOW.name(), PRE_TRANSACTION.name(), POST_FLOW.name())
+                .withCapabilities("sample")
+                .withCanAdjustAmounts(true)
+                .withCanPayAmounts(true, PaymentMethods.LOYALTY_POINTS, PaymentMethods.GIFT_CARD, PaymentMethods.CASH)
+                .withSupportedTransactionTypes(TransactionTypes.SALE)
+                .withSupportedRequestTypes(FinancialRequestTypes.PAYMENT, GenericRequestService.SHOW_LOYALTY_POINTS_REQUEST)
+                .build(getContext());
+    }
+}
+
+```
+
+This then needs to be exposed in the application manifest.
+
+```xml
+        <provider
+            android:name=".FlowServiceInfoProvider"
+            android:authorities="com.aevi.sdk.pos.flow.sample.provider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.FlowServiceInfoProvider"/>
+            </intent-filter>
+        </provider>
+```
+
+## Adding the service
 
 There are five different base services that can be subclassed for the different stages of the payment flows.
-* BasePreFlowService - For pre-flow hook. Request: `Payment`
-* BaseSplitService - For split hook. Request: `SplitRequest`
-* BasePrePaymentService - For pre-transaction and post-card-reading hooks. Request: `TransactionRequest`
-* BasePostPaymentService - For post-transaction hook. Request: `TransactionSummary`
-* BasePostFlowService - For post-flow hook. Request: `PaymentResponse`
+* BasePreFlowService - For the pre-flow stage
+* BaseSplitService - For the split stage
+* BasePrePaymentService - For pre-transaction and post-card-reading stages
+* BasePostPaymentService - For the post-transaction stage
+* BasePostFlowService - For the post-flow stage
 
-These services all deal with different input requests as per above. All flow services will however respond with a `FlowResponse`, which provides the necessary controls to augment the transaction at any stage.
+These services all deal with different input request but are all required to respond with a `FlowResponse`, which provides the necessary controls to augment the transaction as suitable for any stage.
 
 Here is an example of an implementation of a split service. Please see the `Flow Service Sample` for a complete example of all services.
 

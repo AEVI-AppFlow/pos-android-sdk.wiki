@@ -1,5 +1,7 @@
 The Flow API is domain agnostic "base" API, meaning that it's not related to any particular domain (such as payments). It contains general purpose functions such as querying for connected devices and what flow services are available. 
 
+**TODO We should probably hide this API altogether from clients and proxy through via Payment Initiation API!?**
+
 ## Javadocs
 [Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/flow-api/index.html)
 

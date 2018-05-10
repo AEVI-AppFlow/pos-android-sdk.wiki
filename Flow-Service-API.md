@@ -185,3 +185,76 @@ Which then is defined in the manifest as
 ```
 
 Note that the only way FPS can map a specific request type to your service is for your `FlowServiceInfoProvider` to pass back the relevant request types via the `withSupportedRequestTypes()` call.
+
+## Response
+
+After your application has finished processing, you must pass back a response via your flow service (unless you are called in background only). Note that even if you do not with to augment the transaction, you still _must_ call the relevant method below to progress the flow.
+
+All the flow services provides three methods that allows you to easily respond back,
+- `finishWithNoResponse()` - Used when you do not want to augment any data
+- `finishWithResponse(FlowResponse response)` - Used when you want to augment the payment data
+
+The `FlowResponse` allows you to augment the transaction in a few ways;
+- Update the request amounts and add/override additional data
+- Mark some amount as paid via some non-payment card method, such as loyalty points
+- Enable or disable split
+- Cancel the transaction
+- Adding transaction references
+
+It should be noted that the crucial difference between updating the amounts and marking some amount as paid is that the former simply shifts the remaining balance forward for future transactions (remaining amount does not change), whereas the latter reduces the remaining amounts to charge.
+These two _can_ both be set and would need to be in cases such as a split transaction paid by cash for instance.
+
+#### Update request amount/options
+> Example of how the amounts can be augmented
+
+At any stage before the payment processing, the request amounts and options can be augmented. Some typical use cases for this would be;
+- Split bill / transaction - Sets the amount to reflect the current split txn amount
+- Charity, surcharge, etc - Adds some extra amount on top of the purchase
+
+The `AmountsModifier` helper class should be used to ensure modifications are done correctly.
+
+```java
+AmountsModifier amountsModifier = new AmountsModifier(request.getAmounts());
+amountsModifier.updateBaseAmount(1000);
+amountsModifier.setAdditionalAmount("tip", 500);
+flowResponse.updateRequestAmounts(amountsModifier.build());
+```
+
+Note that this should *NOT* be used for any scenarios to _pay_ off the whole or portions of the amount. This simply shifts the balance forward to future transactions. See the next section for paying amounts.
+
+#### Set amounts as paid
+
+During pre-transaction and post-card-reading stages, a flow app can accept payment for all or parts of the amounts via non-payment card means.
+
+The most common use case for this is loyalty points or rewards, where a customer can choose to "pay" a portion or all of the debt with their points/rewards. In this case, the flow app needs to notify the system that this has happened and the customer should not be charged for that portion.
+
+> Setting amounts paid
+
+```java
+Amounts paid = new Amounts(1000, "GBP");
+flowResponse.setAmountsPaid(paid, "loyaltyPoints");
+```
+
+As noted before, this can be combined with updating the request amounts for cases such as split txn paid by cash.
+
+#### Enable/disable split
+This is only relevant in the pre-flow stage where a flow application can choose to enable split where it wasn't enabled by the source application, or override the request and disable split.
+
+#### Cancel transaction
+In order to provide merchants with better control in the flow, some stages allow for apps to cancelling the overall transaction.
+
+This is limited to the Pre-flow and Split stages only. Setting the cancellation flag will be ignored for all other stages.
+
+If the transaction is cancelled, the response outcome will be *FAILED* for cases where no money has been charged, or *PARTIALLY_FULFILLED* for when part of the amount has been charged.
+
+#### Sending response
+> The response can be sent from any activity that was started via `launchActivity()` as follows,
+
+```java
+ObservableActivityHelper<FlowResponse> helper = ObservableActivityHelper.getInstance(this, getIntent());
+FlowResponse response = new FlowResponse();
+// Set some stuff in the response
+helper.publishResponse(response);
+finish();
+```
+

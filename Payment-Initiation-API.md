@@ -44,9 +44,9 @@ paymentClient.getPaymentServices()
 });
 ```
 
-This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. You can see a full list of the fields in the JavaDocs here (TODO!!!!!)
+This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. Please look at the Javadocs for full list of available information.
 
-You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Payment` from the relevant `PaymentServiceInfo` instance.
+You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Payment` using the `id` from the relevant `PaymentServiceInfo` instance.
 
 Note that if you specify a payment service that does not support your request, the request will fail with an error. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
 
@@ -54,7 +54,7 @@ Note that if you specify a payment service that does not support your request, t
 
 ## Building a request
 
-In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a transaction type set. Depending on the request type a number of other parameters may also be required. For instance it makes sense that a request for payment would require that at least a base amount be set. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
+In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a transaction type and amounts set. Depending on the transaction type, a number of other parameters may also be required. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
 
 ```java
 
@@ -74,11 +74,11 @@ The builder will allow you to specify things like,
 - Currency
 - Payment service to use
 - Enable/disable split
-- Etc... (see javadocs for full info here TODO !!!!!!!)
+- Etc... (see javadocs for full info)
 
 Note that the only validation that is done during request construction is ensuring that a transaction type is set. Any other logical validation will be performed by the system and/or the payment service that processes the request.
 
-Payment amounts are added to the `Payment` using the `Amounts` object. This allows you to add a base amount, tip, other amount and set the currency for those.
+Payment amounts are added to the `Payment` using the `Amounts` object. This allows you to add a base amount, any additional amounts (such as tip) and an associated currency.
 
 As noted in the [Overview](overview), the API types (such as transaction type) are generally String based to avoid restrictions. Please see [Reference Values](reference-values) for more information.
 
@@ -101,7 +101,7 @@ paymentClient.initiatePayment(request).subscribe(new Consumer<PaymentResponse>()
 
 Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<PaymentResponse>`. The request will be sent as soon as the single is subscribed to and a `PaymentResponse` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
 
-It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
+It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will generally be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 
 ## Custom data
 
@@ -113,19 +113,20 @@ Custom, optionally typed, data can be added to any request in the form of key va
 
   PaymentBuilder requestBuilder = new PaymentBuilder();
 
-  requestBuilder.withOption("merchantId", "12345678");
+  requestBuilder.addAdditionalData("merchantId", "12345678");
+  Customer customer = new Customer("12345");
+  customer.setFullName("John Doe");
+  requestBuilder.addAdditionalData("customer", customer);
 
 ```
 
-
-
-These options allow a developer to add any number extra details to a `Payment` object. The details may be used by both flow apps and payment services at any point during a transaction. For instance a developer may add basket details that are used by a receipt printing flow application after the actual monetary transaction has taken place.
+This additional data allows a developer to add any number extra details to a `Payment` object. The details may be used by both flow apps and payment services at any point during a transaction. For instance a developer may add basket details that are used by a receipt printing flow application after the actual monetary transaction has taken place.
 
 Several "common" optional model object types are included in the Payment API including objects such as Basket and Card. Please see [Reference Values](reference-values.html) for a full list.
 
-`Payment` options are also used to include previous transaction references into the request. Previous references are required in the case reversal, refund and completion types.
+`Payment` data are also used to include previous transaction references into the request. Previous references are required in the case reversal, refund and completion types.
 
-You can pass _any_ data here not defined in our docs, but of course, in order for a payment service (or flow app) to make use of this data, the data format / class must be known to them.
+You can pass _any_ data here not defined in our docs, but of course, in order for a payment service (or flow app) to make use of this data, the data format / class must be known to them. It is possible for applications (such as a POS app and a payment app) to define their own models and pass around as additional data.
 
 ## Model objects
 

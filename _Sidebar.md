@@ -17,6 +17,7 @@
 * [Technical Overview](technical-overview)
 * [Legacy API Support](legacy-apis)
 * [Application Filtering](app-filtering)
+* [Flow Services](flow-services)
 * [Payment Services](payment-services)
 * [Configuration](configuration)
 

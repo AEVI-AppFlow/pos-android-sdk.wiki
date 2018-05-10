@@ -69,9 +69,9 @@ Algorithm | Description
 ---------------- | -----------
 "TBD" | "TBD
 
-## Request options
+## Additional data
 
-Option key | Value type | Format / Example
+Data key | Value type | Format / Example
 ---------- | ---------- | ----------------
 "basket" | com.aevi.payment.model.Basket | See Basket section
 "customer" | TBD | See Customer section
@@ -85,14 +85,13 @@ Option key | Value type | Format / Example
 ### Customer
 ```java
 Customer customer = new Customer("12345");
-customer.getCustomerDetails().addOption("firstName", "John");
-customer.getTokens().add(new Token("asd-3435-s43534", "card");
-requestBuilder.withOption("customer", customer);
+customer.addCustomerDetails("firstName", "John");
+customer.addToken(new Token("asd-3435-s43534", "card");
 ```
 
 For customerDetails
 
-Option key | Value type | Format / Example
+Data key | Value type | Format / Example
 ---------- | ---------- | ----------------
 "firstName" | String | "John"
 "middleNames" | String[] | ["Bob", "Dorian"]
@@ -107,12 +106,10 @@ Option key | Value type | Format / Example
 ### Basket
 ```java
 
-  Request.Builder requestBuilder = new Request.Builder();
   Basket basket = new Basket();
   basket.addItem(new BasketItem("2 Pineapples", new Amount(200, "GBP")));
   basket.addItem(new BasketItem("10 Pens", new Amount(200, "GBP")));
   basket.addItem(new BasketItem("1 Pineapple Apple Pen", new Amount(2000, "GBP")));
-  requestBuilder.withOption(OPTION_BASKET, basket);
 
 ```
 `Basket` data is built up of `BasketItem` entries.

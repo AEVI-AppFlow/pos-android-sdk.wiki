@@ -14,6 +14,7 @@
 * [Flow Service API](flow-service-api)
 
 #### Technical Details
+* [API Overview](technical-details)
 * [Application Filtering](app-filtering)
 * [Payment Services](payment-services)
 * [Configuration](configuration)
@@ -21,4 +22,3 @@
 #### Support and guidelines
 * [Legacy APIs](legacy-apis)
 * [Application Guidelines](application-guidelines)
-* [Technical Details](technical-details)

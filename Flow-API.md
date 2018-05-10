@@ -20,6 +20,7 @@ The Flow API is domain agnostic, meaning that it's not related to any particular
 
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)
+* [Process requests](#process-requests)
 * [Subscribe to event stream](#subscribe-to-event-stream)
 
 ## Querying for devices

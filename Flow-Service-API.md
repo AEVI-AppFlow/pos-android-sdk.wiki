@@ -31,6 +31,24 @@ There are five different base services that can be subclassed for the different 
 
 These services all deal with different input requests as per above. All flow services will however respond with a `FlowResponse`, which provides the necessary controls to augment the transaction at any stage.
 
+Here is an example of an implementation of a split service. Please see the `Flow Service Sample` for a complete example of all services.
+
+```java
+public class SplitService extends BaseSplitService {
+
+    @Override
+    protected void processRequest(String clientMessageId, SplitRequest splitRequest) {
+        launchActivity(SplitActivity.class, clientMessageId, splitRequest);
+    }
+
+    @Override
+    protected void finish(String clientMessageId) {
+        finishLaunchedActivity(clientMessageId);
+        finishWithNoResponse(clientMessageId);
+    }
+}
+```
+
 ### Exposing services in the manifest
 
 ```xml

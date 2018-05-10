@@ -117,3 +117,26 @@ Depending on what service you are exposing, you will need to add the appropriate
 | PostPayment | com.aevi.sdk.pos.flow.action.POST_PAYMENT_SERVICE |
 | PostFlow | com.aevi.sdk.pos.flow.action.POST_FLOW_SERVICE |
 
+#### Pre Payment
+The pre payment service is unique in that it maps to two stages - pre-transaction and post-card-reading.
+
+This is due to the fact that these two stages deal with the exact same input and output models, and in many cases, identical data.
+
+The payment card reading step is optional for payment apps to support, meaning there is no guarantee that card data will be available in post-card-reading.
+
+However, most applications that want to get called pre payment would fit into the post-card-reading stage rather than pre-transaction, as at that stage all the information is available to the application to identify customer, etc.
+
+The main use case for pre-transaction will be applications that perform changes that impact the payment card reading in some way. For EMV transactions, this can be currency, amount, etc.
+
+The way a pre-payment service can define what stage(s) it wants to be called for is via meta-data as below.
+
+```xml
+            <meta-data
+                android:name="pre-transaction"
+                android:value="false"/>
+            <meta-data
+                android:name="post-card-reading"
+                android:value="true"/>
+```
+
+At least one of these have to be set to true for the service to be valid. Both can be set to true, in which case your application will get called for both stages. This is rarely useful and most likely not what you want.

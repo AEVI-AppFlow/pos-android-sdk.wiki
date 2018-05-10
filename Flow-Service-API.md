@@ -30,3 +30,73 @@ There are five different base services that can be subclassed for the different 
 * BasePostFlowService - For post-flow hook. Request: `PaymentResponse`
 
 These services all deal with different input requests as per above. All flow services will however respond with a `FlowResponse`, which provides the necessary controls to augment the transaction at any stage.
+
+### Exposing services in the manifest
+
+```xml
+ <provider
+            android:name=".FlowServiceInfoProvider"
+            android:authorities="com.aevi.sdk.pos.flow.sample.provider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.FlowServiceInfoProvider"/>
+            </intent-filter>
+        </provider>
+
+        <service
+            android:name=".service.GenericRequestService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.PROCESS_REQUEST"/>
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.SplitService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.SPLIT_SERVICE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.PrePaymentService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.PRE_PAYMENT_SERVICE"/>
+            </intent-filter>
+
+            <!-- Pre-payment consists of two separate, but similar stages. Pre-transaction happens before any potential card reading takes place, -->
+            <!-- and post-card-reading happens after that optional card reading step takes place when customer card details may be available. Apps would -->
+            <!-- typically choose to be in one or the other of these depending on the use case, but you can choose to be called for both stages. -->
+            <meta-data
+                android:name="pre-transaction"
+                android:value="false"/>
+            <meta-data
+                android:name="post-card-reading"
+                android:value="true"/>
+        </service>
+        <service
+            android:name=".service.PostPaymentService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.POST_PAYMENT_SERVICE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.PreFlowService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.PRE_FLOW_SERVICE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.PostFlowService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.pos.flow.action.POST_FLOW_SERVICE"/>
+            </intent-filter>
+        </service>
+```

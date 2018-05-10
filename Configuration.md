@@ -1,1 +1,17 @@
-# TODO
+The Flow Processing Service (FPS) can be configured to handle a request and make it "flow" through a number of stages calling other applications at specified times. The stages and the applications that are called are completely configurable either automatically via a configuration file or setup manually by the user (merchant).
+
+Each request sent to the FPS includes a type parameter. This parameter is used to determine which "flow" is selected for the request which then determines the stages the request will move through. The configuration of the flow stages for a request is known as a Request Type Configuration (RTC).
+
+At each stage of the flow zero or many flow applications can be called. The applications that are called and the order in which they are called is know as a Flow Configuration. This flow configuration is maintained locally as a file and can be manually adjusted at any time by the user. Adding and removing flow applications or ordering them as required.
+
+## Request Type Configuration
+
+The RTC defines the stages that a request will run through and the number of flow applications that can be called at each stage. Each stage consists of a `name` and a `flowAppType`. The `flowAppType` defines one of three options:
+* NONE - no flow apps should be called at this stage it is purely internal to the FPS
+* SINGLE - a single flow application can be called at this stage
+* MULTIPLE - any number of flow applications can be called at this stage. They will be called sequentially according to the order defined in the flow configuration
+
+## Flow Configuration
+
+The flow configuration defines the actual/installed flow applications that should be called for a request type. The configuration contains a list of applications for each of the stages defined by the RTC.
+

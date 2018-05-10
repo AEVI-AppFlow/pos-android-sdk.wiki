@@ -23,10 +23,10 @@ Please see the [Flow Services](flow-services) page for an overview of how the fl
 ## Implementing the services
 
 There are five different base services that can be subclassed for the different stages of the payment flows.
-* BasePreFlowService - For pre-flow hook: `Payment` -> `FlowResponse`
-* BaseSplitService - For split hook
-* BasePrePaymentService - For pre-transaction and post-card-reading hooks
-* BasePostPaymentService - For post-transaction hook
-* BasePostFlowService - For post-flow hook
+* BasePreFlowService - For pre-flow hook. Request: `Payment`
+* BaseSplitService - For split hook. Request: `SplitRequest`
+* BasePrePaymentService - For pre-transaction and post-card-reading hooks. Request: `TransactionRequest`
+* BasePostPaymentService - For post-transaction hook. Request: `TransactionSummary`
+* BasePostFlowService - For post-flow hook. Request: `PaymentResponse`
 
 These services all deal with different input requests as per above. All flow services will however respond with a `FlowResponse`, which provides the necessary controls to augment the transaction at any stage.

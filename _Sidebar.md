@@ -16,6 +16,7 @@
 #### Technical Details
 * [Application Filtering](app-filtering)
 * [Payment Services](payment-services)
+* [Configuration](configuration)
 
 #### Support and guidelines
 * [Legacy APIs](legacy-apis)

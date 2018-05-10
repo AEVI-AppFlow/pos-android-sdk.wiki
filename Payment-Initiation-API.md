@@ -175,9 +175,11 @@ public class SomeModel implements Jsonable {
 
 ## Request status information
 
+At any point during payment processing, the status of the `Payment` can be queried synchronously using the `getCurrentPaymentStatus()` method. It is however generally more useful to subscribe to status updates for a particular payment as per below.
+
 ```java
 
-transactionService.getRequestStatus(request.getId()).subscribe(new Consumer<RequestStatus>() {
+paymentClient.subscribeToStatusUpdates(request.getId()).subscribe(new Consumer<RequestStatus>() {
     @Override
     public void accept(@NonNull RequestStatus requestStatus) throws Exception {
         Log.d(TAG, String.format("Got status %s for request %s",
@@ -186,8 +188,6 @@ transactionService.getRequestStatus(request.getId()).subscribe(new Consumer<Requ
 });
 
 ```
-
-At any point during (or even before) a transaction is sent to payment service the status of the `Payment` can be requested using the `getStatusRequest()` method. Again this method returns an observable stream of `RequestStatus` objects that will report the status of the request. If the request has not yet been sent to a payment service then the observable stream will not produce an event until the request is sent.
 
 ## PaymentResponse
 The response to a `Payment` is returned in the form of a `PaymentResponse` object.
@@ -239,7 +239,10 @@ You can get this information as follows;
 - `response.getExecutedPostFlowApp()`
 - `transactionResponse.getExecutedFlowApps()`
 
-# Tokenisation
+# Initiate financial requests
+bla bla bla
+
+## Tokenisation
 
 ```java
 

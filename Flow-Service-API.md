@@ -183,3 +183,5 @@ Which then is defined in the manifest as
             </intent-filter>
         </service>
 ```
+
+Note that the only way FPS can map a specific request type to your service is for your `FlowServiceInfoProvider` to pass back the relevant request types via the `withSupportedRequestTypes()` call.

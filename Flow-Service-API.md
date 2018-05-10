@@ -56,7 +56,7 @@ This then needs to be exposed in the application manifest.
 ```xml
         <provider
             android:name=".FlowServiceInfoProvider"
-            android:authorities="com.aevi.sdk.pos.flow.sample.provider"
+            android:authorities="<your_custom_authority>"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.aevi.sdk.pos.flow.action.FlowServiceInfoProvider"/>
@@ -93,68 +93,14 @@ public class SplitService extends BaseSplitService {
 }
 ```
 
-### Exposing services in the manifest
+This is then exposed in the manifest as follows
 
 ```xml
-        <provider
-            android:name=".FlowServiceInfoProvider"
-            android:authorities="com.aevi.sdk.pos.flow.sample.provider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.FlowServiceInfoProvider"/>
-            </intent-filter>
-        </provider>
-
-        <service
-            android:name=".service.GenericRequestService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.PROCESS_REQUEST"/>
-            </intent-filter>
-        </service>
-
         <service
             android:name=".service.SplitService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.aevi.sdk.pos.flow.action.SPLIT_SERVICE"/>
-            </intent-filter>
-        </service>
-        <service
-            android:name=".service.PrePaymentService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.PRE_PAYMENT_SERVICE"/>
-            </intent-filter>
-            <meta-data
-                android:name="pre-transaction"
-                android:value="false"/>
-            <meta-data
-                android:name="post-card-reading"
-                android:value="true"/>
-        </service>
-        <service
-            android:name=".service.PostPaymentService"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.POST_PAYMENT_SERVICE"/>
-            </intent-filter>
-        </service>
-        <service
-            android:name=".service.PreFlowService"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.PRE_FLOW_SERVICE"/>
-            </intent-filter>
-        </service>
-        <service
-            android:name=".service.PostFlowService"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.aevi.sdk.pos.flow.action.POST_FLOW_SERVICE"/>
             </intent-filter>
         </service>
 ```

@@ -22,3 +22,6 @@
 #### Support and guidelines
 * [Legacy APIs](legacy-apis)
 * [Application Guidelines](application-guidelines)
+* [FAQ](faq)
+* [Contributions](contributions)
+* [Contact us](contact-us)

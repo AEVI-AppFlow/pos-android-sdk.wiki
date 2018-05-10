@@ -114,69 +114,6 @@ There are various helper classes and methods that can be used to launch an activ
 1. Call your activity with the flow request passed in
 2. Allow you to send the response back directly from the activity without any additional service code (see response section further down)
 
-## Data models
-
-There is a single input model, `FlowRequest`, that is populated and provided to a flow application regardless of what stage we are in.
-As per above, this gets passed into the `process()` method in your flow service.
-
-### Payment stage
-> To check what stage the payment is in,
-
-```java
-PaymentStage stage = flowRequest.getPaymentStage();
-switch (stage) {
-    case PRE_FLOW:
-        break;
-    case SPLIT:
-        break;
-    case PRE_TRANSACTION:
-        break;
-    case POST_CARD_READING:
-        break;
-    case POST_TRANSACTION:
-        break;
-    case POST_FLOW:
-        break;
- }
-}
-```
-
-Your application can target one or more of the payment stages with a single flow service. In order to check what stage the payment is in, your application can use call `FlowRequest.getPaymentStage()`
-
-What stage the payment is in goes hand in hand with what data is available in the request, which is detailed below.
-
-### Device audience
-> To check the audience of the device,
-
-```java
-DeviceAudience audience = flowRequest.getDeviceAudience();
-if (audience == MERCHANT) {
-    // Interacting with the merchant
-} else if (audience == CUSTOMER) {
-    // Interacting with the customer
-}
-```
-
-
-The Aevi Payment solution supports multi-device setups, where applications can be executed on merchant or customer facing devices.
-
-This means you can tweak or customise your application to make the most sense for the audience using your app. It is also vital information for when your application supports being run on both types of devices simultaneously.
-
-
-### Payment data
-There are three main methods in the `FlowRequest` that you will use to fetch relevant data;
-
-- `getSourceRequest()` - This is the request created by the developer application calling the Payment API
-- `getTransactions()` - This is a list of transaction request/response pairs of completed and active transactions
-- `getFinalResponse()` - This is the response generated that will be provided back to the original application
-
-In addition, there are a few convenience methods to make your life easier;
-
-- `getActiveTransaction()` - This returns the current, active transaction (if any). It is guaranteed to have a `TransactionRequest` set.
-- `getRemainingBaseAmount()` - This returns the remaining base amount to be charged (useful for split apps and similar apps)
-
-You will always have access to read all the data that is available at any given point, but what data can be changed and augmented by your flow application is restricted via permissions and configurations.
-
 ### Response
 After your application has finished processing, you must pass back a response via your flow service.
 
@@ -205,7 +142,7 @@ At any stage before the payment processing, the request amounts and options can 
 - Split bill / transaction - Sets the amount to reflect the current split txn amount
 - Charity, surcharge, etc - Adds some extra amount on top of the purchase
 
-The `FlowAmountsBuilder` class can be used to augment the amounts in various ways. See example on the right and Javadocs for more details.
+The `AmountsModifier` class can be used to augment the amounts in various ways.
 
 Note that this should *NOT* be used for cases like loyalty points/rewards as that will reduce the balance - see next section for that.
 

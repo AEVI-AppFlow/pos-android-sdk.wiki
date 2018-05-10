@@ -100,7 +100,7 @@ The Flow Service API allows for applications to be called throughout the payment
 
 This is the API you should be looking at if you are building a "value added service", such as loyalty, charity, currency conversion, receipt generation, printing, etc, etc.
 
-Please see [Flow Service Documentation](Flow-Services) for detailed information.
+Please see [Flow Service API Documentation](Flow-Services-api) for detailed information.
 
 ### Payment Service API
 
@@ -108,4 +108,4 @@ The Payment Service API allows a payment service/application to process payment 
 
 This is the API you should be looking at if you are building a payment application that can charge a customer via any supported payment method.
 
-Please see [Payment Service Documentation](Payment-Services) for detailed information.
+Please see [Payment Service API Documentation](Payment-Services-api) for detailed information.

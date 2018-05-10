@@ -8,7 +8,11 @@ Please see [Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/
 
 Please see the `Payment Service Sample` as an example of how to use this API.
 
-# Components
+## Overview
+
+Please see [Payment Services](payment-services) for an overview of payment service support before continuing here.
+
+## Components
 
 There are four relevant components for implementing a payment service.
 
@@ -17,7 +21,7 @@ There are four relevant components for implementing a payment service.
 - PaymentProcessingService
 - GenericRequestService
 
-## PaymentServiceInfoProvider
+### PaymentServiceInfoProvider
 
 In order to let the system and other applications know what your payment service supports, you need to implement and register a subclass of `BasePaymentServiceInfoProvider`. This is a content provider base class that will require you to implement the `getPaymentServiceInfo()` method. This method is called by the system to retrieve essential information about your payment service that is used to determine whether it can handle any particular request.
 
@@ -42,20 +46,22 @@ public class PaymentServiceInfoProvider extends BasePaymentServiceInfoProvider {
 
 ```
 
+You then need to expose this provider in the manifest. The main service further down will define how to find this provider.
+
 > Expose the provider in the manifest
 
 ```xml
 
 <provider
     android:name=".PaymentServiceInfoProvider"
-    android:authorities="com.aevi.payment.example.pa.config"
+    android:authorities="<your_custom_authority>"
     android:exported="true"/>
 
 ```
 
-The information passed here is typically, but not necessarily, sourced from some form of acquirer terminal/device management system. In order to allow your service to invalidate outdated information, you can call `notifyPaymentServiceChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
+The information passed here is typically, but not necessarily, sourced from some form of acquirer terminal/device management system. In order to allow your service to invalidate outdated information, you can call `notifyPaymentServiceInfoChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
 
-## PaymentCardReadingService
+### PaymentCardReadingService
 
 In order to allow flow services to provide certain capabilities such as currency conversion, scheme surcharges, etc based on card information, the API and system separates card reading from transaction processing. To support this, the payment service itself must be split into two main parts, one for reading the payment card and one for processing the payment.
 
@@ -111,7 +117,7 @@ For contact, this may also present a challenge as it normally requires a series 
 
 For this step to be useful for contact scenarios, we recommend that the session is "paused" after application selection, so that the relevant information about the chosen application can be provided back in the response.
 
-## PaymentProcessingService
+### PaymentProcessingService
 
 This is the only mandatory service to implement as without it, a payment service would be meaningless. This service is responsible for the transaction processing, typically interacting with a host or gateway, and determine the outcome of the transaction.
 
@@ -152,7 +158,7 @@ public class PaymentProcessingService extends BasePaymentProcessingService {
 
 ```
 
-# Guidelines
+## Guidelines
 
 First please see the overall app guidelines here...link
 
@@ -161,7 +167,7 @@ First please see the overall app guidelines here...link
 - Back/home buttons
 - Timeouts
 
-# Request validation
+## Request validation
 
 Requests are validated in two stages;
 - First, by the Aevi payment system itself when it receives the request. This will perform some basic sanity checks to ensure the request is well-formed and adheres to the rules.
@@ -169,6 +175,6 @@ Requests are validated in two stages;
 
 It is essential that you do perform these checks first thing when you have received a request and reject it as soon as possible if it can't be handled.
 
-# Architecture
+## Architecture
 
 It should be noted that there is no limitation on how many payment services a single apk can provide.

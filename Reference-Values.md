@@ -120,6 +120,15 @@ Option key | Value type | Format / Example
 Note that as this is all converted to JSON, you can extend `BasketItem`
 to provide additional data if required.
 
+## Generic requests
+
+### Tokenisation
+
+
+### Reversal
+
+### 
+
 ## Payment service operating mode
 
 If this flag is not set, you should assume that the payment service can and will accept your requests.

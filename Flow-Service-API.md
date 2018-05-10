@@ -106,3 +106,14 @@ This is then exposed in the manifest as follows
             </intent-filter>
         </service>
 ```
+
+Depending on what service you are exposing, you will need to add the appropriate intent filter in the manifest.
+
+| Service | Intent Action |
+| ------- | ------------- |
+| PreFlow | com.aevi.sdk.pos.flow.action.PRE_FLOW_SERVICE |
+| Split | com.aevi.sdk.pos.flow.action.SPLIT_SERVICE |
+| PrePayment | com.aevi.sdk.pos.flow.action.PRE_PAYMENT_SERVICE |
+| PostPayment | com.aevi.sdk.pos.flow.action.POST_PAYMENT_SERVICE |
+| PostFlow | com.aevi.sdk.pos.flow.action.POST_FLOW_SERVICE |
+

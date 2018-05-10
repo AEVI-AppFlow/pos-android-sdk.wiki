@@ -19,15 +19,13 @@ certain stages. This list can be created by an acquirer, merchant or similar per
 
 This stage is executed immediately after the source request has been received and processed. It is executed only once per _payment_, before any actual transactions take place.
 
-Only the source `Payment` is available at this time.
+The input request to pre-flow is a `Payment` model as built by the POS app.
 
 _Note: Only one pre-flow application is supported at this time._
 
 ### Split
 
 If a split application is installed and the request has enabled split, the split stage will be executed where a split application can split the requested amount into one or more individual transactions. The most common use case of this is to allow a group of customers to split the bill, either based on amount or via basket items.
-
-Note that this is just a variant of pre-transaction with some additional requirements and constraints as detailed below.
 
 There are two important requirements that all split apps have to fulfil to be accepted;
 
@@ -36,159 +34,59 @@ There are two important requirements that all split apps have to fulfil to be ac
 
 Split apps have a much longer timeout than other flow apps to allow for split selection/configuration, etc.
 
+The input request to the split stage is `SplitRequest`.
+
 ### Pre-transaction
 
-This stage allows an application to modify request data before any payment card is read.
+This stage allows an application to modify request data _before_ any payment card is read.
 
-A `TransactionRequest` is now available for reading.
+In most cases, post-card-reading will be more useful for applications to be called in. The exception would be for applications that provide input to the actual payment card reading.
+
+The input model here is `TransactionRequest`.
 
 ### Payment card reading
 
-This is an optional stage that a payment service may or may not support (a payment service may not even support payment cards at all).
+This is an optional stage that a payment service may or may not support (a payment service may not even support reading payment cards at all).
 
-If it is supported and the card reading is successful, a `CardResponse` will be sent back with associated card data.
+If it is supported and the card reading is successful, card data will be available for the remaining stages.
 
 ### Post-card-reading
 
 This stage is executed after the optional payment card reading step, meaning there may or may not be valid card data available.
 
-Applications need to investigate the `CardResponse` object to check whether card data is available or not, and if so, what card data has been set.
+The input model here is `TransactionRequest`. If card data was passed from the payment app in the previous step, this will be available via the `getCard()` method. Be aware that this may be null - so do guard it with a null check.
 
 ### Payment processing
 
 At this stage, the payment service will process the payment based on the data provided (which may or may not have been augmented in previous stages).
 
-At the end of this stage, a `TransactionResponse` will be sent back.
+At the end of this stage, a `TransactionResponse` will be sent back dictating the outcome of the transaction.
 
 ### Post-transaction
 
-At this point, the `TransactionResponse` containing the outcome will be available. This can be used to determine if the transaction succeeded or failed and how much money was charged, etc.
+A `TransactionSummary` model will be passed to applications in this stage, which contains a breakdown of the input transaction data and a list of transaction responses for that transaction. It will also contain the card data if any was set by the payment application at either payment app stage.
+
+Note that the only thing an application can augment at this point is adding transaction references.
 
 ### Post-flow
 
-This stage is executed after all transactions are completed and a final `Response` object has been created.
+This stage is executed after all transactions are completed and a final `PaymentResponse` object has been created which is available for applications here to read.
+
+At this stage, no response is required or possible as nothing can be changed at this point.
 
 _Note: Only one post-flow application is supported at this stage._
 
-# Asynchronous apps
+# Asynchronous request handling
 
-All flow apps can be executed asynchronously in a fire-and-forget fashion where the system does not wait for any response. This is mainly useful for the post-transaction and post-flow stages where there may be apps that are interested in the outcome of things (such as analytics), but do not want to provide any input back and delay the processing completion.
+A flow application can be executed asynchronously in a fire-and-forget fashion where the system does not wait for any response. This is mainly useful for the post-transaction and post-flow stages where there may be apps that are interested in the outcome of things (such as for analytics), but do not want to provide any input back and delay the processing completion.
 
-Whether or not an app is called in this manner is determined by the flow app configuration. The application will be notified via the `FlowRequest.isBackgroundProcessingOnly()` flag. If this flag is set, the app _must not_ start any activity but handle the request in the service.
+Whether or not an app is called in this manner is determined by the flow service info, set via the `withBackgroundOnly(true)` method.
+
+Be aware that responses from apps that are executed in background is _ignored_.
 
 # Technical details
 
-## Entry point
 
-> Your implementation will look something like this
-
-```java
-public class YourFlowService extends BaseFlowService {
-
-    @Override
-    protected void process(FlowRequest flowRequest) {
-        // Handle flowRequest
-    }
-}
-
-```
-
-> Your manifest needs to contain something like this
-
-```xml
-
-        <service
-            android:name=".YourFlowService"
-            android:exported="true"
-            android:permission="com.aevi.permission.PAYMENT_CONTROL_SERVICE">
-            <intent-filter>
-                <action android:name="com.aevi.payment.<TBD>"/>
-            </intent-filter>
-        </service>
-
-```
-
-Your application is required to extend BaseFlowService and expose this service in the AndroidManifest with the correct intent filter.
-
-There are various helper classes and methods that can be used to launch an activity from the service and then return the response back. You simply call `launchActivity(Class<Activity< activity, FlowRequest request)` from your service which will
-1. Call your activity with the flow request passed in
-2. Allow you to send the response back directly from the activity without any additional service code (see response section further down)
-
-### Response
-After your application has finished processing, you must pass back a response via your flow service.
-
-The `FlowResponse` allows you to augment the transaction in a few ways;
-- Update the request amounts and add/override options
-- Mark some amount as paid via some non-payment card method, such as loyalty points
-- Enable or disable split
-- Cancel the transaction
-
-It should be noted that the crucial difference between updating the amounts and marking some amount as paid is that the former simply shifts the remaining balance forward for future transactions (remaining amount does not change), whereas the latter reduces the remaining amounts to charge.
-These two _can_ both be set and would need to be in cases such as a split transaction paid by cash for instance.
-
-#### Update request amount/options
-> Example of how the amounts can be augmented
-
-```java
-FlowAmounts flowAmounts = new FlowAmountsBuilder()
-                .updateBaseAmount(currentAmount - 1000)
-                .setTipAmount(2000)
-                .changeCurrency("EUR")
-                .buildAmounts();
-flowResponse.updateRequestAmounts(flowAmounts);
-```
-
-At any stage before the payment processing, the request amounts and options can be augmented. Some typical use cases for this would be;
-- Split bill / transaction - Sets the amount to reflect the current split txn amount
-- Charity, surcharge, etc - Adds some extra amount on top of the purchase
-
-The `AmountsModifier` class can be used to augment the amounts in various ways.
-
-Note that this should *NOT* be used for cases like loyalty points/rewards as that will reduce the balance - see next section for that.
-
-#### Mark amount as paid
-> Setting amounts paid
-
-```java
-Amounts paid = new Amounts(1000, "GBP");
-flowResponse.setAmountsPaid(paid, "loyalty_points");
-```
-
-During pre-transaction and post-card-reading stages, a flow app can accept payment for all or parts of the amounts via non-payment card means.
-
-The most common use case for this is loyalty points or rewards, where a customer can choose to "pay" a portion or all of the debt with their points/rewards. In this case, the flow app needs to notify the system that this has happened and the customer should not be charged for that portion.
-
-As noted in the above section, this can be combined with updating the request amounts for cases such as split txn paid by cash.
-
-#### Enable/disable split
-This is only relevant in the pre-flow stage where a flow application can choose to enable split where it wasn't enabled by the source application, or override the request and disable split.
-
-#### Cancel transaction
-In order to provide merchants with better control in the flow, some stages allow for apps to cancelling the overall transaction.
-
-This is limited to the Pre-flow and Split stages only. Setting the cancellation flag will be ignored for all other stages.
-
-If the transaction is cancelled, the response outcome will be *FAILED* for cases where no money has been charged, or *PARTIALLY_FULFILLED* for when part of the amount has been charged.
-
-#### Sending response
-> The response can be sent from the activity as follows,
-
-```java
-ObservableActivityHelper<FlowResponse> helper = ObservableActivityHelper.getInstance(this, getIntent());
-FlowResponse response = new FlowResponse();
-
-// Set some stuff in the response optional
-helper.publishResponse(response);
-finish();
-
-```
-
-The `BaseFlowService` provides three methods that allows you to easily respond back,
-- `finishWithNoResponse()` - Only relevant for asynchronous post-flow scenarios - see details below TODO
-- `finishWithNoAugmentation()` - Can be used when you don't want or need to augment any payment data
-- `finishWithAugmentedData(FlowResponse response)` - Used when you want to augment the payment data
-
-Note that in the likely case that you are using an activity to interact with the merchant and/or customer, you can use this approach to pass back the response straight from the activity.
 
 ## Timeouts
 

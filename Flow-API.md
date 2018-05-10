@@ -51,7 +51,7 @@ flowClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
 
 ```
 
-## Process request
+## Process requests
 
 You can send off generic requests (`Request`) for processing via this API. These requests are identified via a request type which in turn defines what request data can and should be set. Equally, the `Response` you will get back contains generic data as defined by the request type. Please see [Reference values](reference-values) for more information.
 

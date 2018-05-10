@@ -1,5 +1,6 @@
 #### [Introduction](home)
 #### [Overview](overview)
+#### [Getting Started](getting-started)
 
 #### General information
 * [Javadocs](javadocs)

@@ -144,23 +144,9 @@ public class PaymentProcessingService extends BasePaymentProcessingService {
 
 ```
 
-## Guidelines
-
-First please see the overall app guidelines here...link
-
-- Offering cancellation options
-- Handle resume requests gracefully
-- Back/home buttons
-- Timeouts
-
 ## Request validation
 
 Requests are validated in two stages;
-- First, by the Aevi payment system itself when it receives the request. This will perform some basic sanity checks to ensure the request is well-formed and adheres to the rules.
-- Second, by the payment service that processes the request. Here your payment service will ensure that it can handle this particular request based on its parameters (such as transaction type and currency).
-
-It is essential that you do perform these checks first thing when you have received a request and reject it as soon as possible if it can't be handled.
-
-## Architecture
-
-It should be noted that there is no limitation on how many payment services a single apk can provide.
+- First, by FPS when it receives the request. This will perform some basic sanity checks to ensure the request is well-formed and adheres to the rules.
+- Second, FPS will filter out payment services that can not handle the request based on the request data and information provided by the payment service from its info provider.
+- Third, payment services should perform basic validation to ensure the request can be handled, and otherwise reject it as soon as possible.

@@ -16,10 +16,10 @@ Please see [Payment Services](payment-services) for an overview of payment servi
 
 There are four relevant components for implementing a payment service.
 
-- PaymentServiceInfoProvider
-- PaymentCardReadingService
-- PaymentProcessingService
-- GenericRequestService
+- PaymentServiceInfoProvider (mandatory)
+- PaymentCardReadingService (optional)
+- PaymentProcessingService (mandatory)
+- GenericRequestService (optional)
 
 ### PaymentServiceInfoProvider
 

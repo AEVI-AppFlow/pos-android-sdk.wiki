@@ -1,6 +1,10 @@
 This page outlines the details around the flows, their stages and what it means for flow services.
 
-Below is a diagram of the default sale flow.
+A _flow_ is simply a configuration that defines one to many _stages_ and for each stage, defines what applications can be called and what data should be passed to and from them.
+
+The most important flow is the _sale_ flow, which is used for all standard transactions where a customer is charged for some goods or services.
+
+Below is a diagram illustrating the sale flow.
 
 ![default sale flow](https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png "Sale flow")
 

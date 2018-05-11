@@ -1,7 +1,5 @@
 This page outlines the details around the flows, their stages and what it means for flow services.
 
-## Overview
-
 Below is a diagram of the default sale flow.
 
 ![default sale flow](https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png "Sale flow")

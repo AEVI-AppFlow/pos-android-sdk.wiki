@@ -1,4 +1,3 @@
-# Payment Services
 
 Payment services are responsible for processing the payment and determining the outcome of it, whether via payment cards or some other mechanism such as cryptocurrencies.
 

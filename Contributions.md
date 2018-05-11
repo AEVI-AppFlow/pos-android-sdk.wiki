@@ -1,1 +1,1 @@
-Open source shniz - accepting PRs and all that.
+Open source shniz - accepting PRs and all that. -- wouldn't that be nice

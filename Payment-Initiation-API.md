@@ -252,7 +252,7 @@ For these types of requests to be useful, all applications must know what data t
 ```java
 Request request = new Request("type");
 request.addAdditionalData("dataKey", "dataValue");
-paymentClient.processFinancialRequest(request).subscribe(new Consumer<Response>() {
+paymentClient.processRequest(request).subscribe(new Consumer<Response>() {
      @Override
      public void accept(Response response) throws Exception {
          // Parse response
@@ -301,7 +301,6 @@ As well as payment specific functions the PaymentClient API can be used to obtai
 
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)
-* [Process requests](#process-requests)
 * [Subscribe to event stream](#subscribe-to-event-stream)
 
 ## Querying for devices
@@ -327,22 +326,6 @@ flowClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
      @Override
      public void accept(FlowServices flowServices) throws Exception {
          // Parse data
-     }
-});
-
-```
-
-## Process requests
-
-You can send off generic requests (`Request`) for processing via this API. These requests are identified via a request type which in turn defines what request data can and should be set. Equally, the `Response` you will get back contains generic data as defined by the request type. Please see [Reference values](reference-values) for more information.
-
-```java
-Request request = new Request("type");
-request.addAdditionalData("dataKey", "dataValue");
-flowClient.processRequest(request).subscribe(new Consumer<Response>() {
-     @Override
-     public void accept(Response response) throws Exception {
-         // Parse response
      }
 });
 

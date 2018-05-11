@@ -8,7 +8,6 @@
 * [API Utilities](api-utilities)
 
 #### Client APIs
-* [Flow API](flow-api)
 * [Payment Initiation API](payment-initiation-api)
 
 #### Service APIs

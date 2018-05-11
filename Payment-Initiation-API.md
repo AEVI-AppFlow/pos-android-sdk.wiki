@@ -1,6 +1,6 @@
-This document describes how to use the Payment Initiation API, typically from a POS application.
+This document describes how to use the Payment Initiation API, typically from a POS application. This API allows developers to initiate a payment in order to charge a customer for provided goods or services.
 
-This API extends the [Flow API](flow-api) with payment specific capabilities that allows developers to initiate a payment in order to charge a customer for provided goods or services. Please read through the Flow API page first.
+The API also provides access to a number of [flow client functions](Payment-Initiation-API#flowclient-functions) that provide developers with information about the flow services available, devices present in the environment as well as allowing developers to initiate a generic request which may not necessarily be payment related.
 
 ## Javadocs
 

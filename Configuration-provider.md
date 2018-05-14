@@ -2,4 +2,10 @@ Configurations of the Request Type Config (RTC) and flow configurations can be p
 
 As well as the flow configurations the application can also provide the FPS with some other general purpose configuration parameters and some basic styling attributes that can be used to match an acquirers preferences or match styling of payment applications etc.
 
+Currently the "keys" that will be read by the FPS are:
+
+* `requestTypeConfigs` - An array of String where each string is a JSON representation of a RTC
+* `flowConfigs` - An array of Strings where each string is a JSON representation of a flow configuration
+* `styleConfig` - A single String which is a JSON representation of a `ConfigStyle` object
+* `fpsSettings` - A single String which is a JSON representation of an `FpsSettings` object
 

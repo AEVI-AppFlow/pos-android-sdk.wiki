@@ -21,6 +21,7 @@
 * [Flow Services](flow-services)
 * [Payment Services](payment-services)
 * [Configuration](configuration)
+* [Configuration Provider](configuration-provider)
 
 #### Support and guidelines
 * [Application Guidelines](application-guidelines)

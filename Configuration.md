@@ -75,3 +75,26 @@ The default `sale` RTC is shown as JSON below.
 
 The flow configuration defines the actual/installed flow applications that should be called for a request type. The configuration contains a list of applications for each of the stages defined by the RTC.
 
+An example flow configuration is shown below. This configuration adds a single application to the `SPLIT` stage of a sale flow. In this case the application added is an application called "Part Pay" that is capable of splitting a transaction according to basket items passed in a request.
+
+```json
+{
+  "flowApps": {
+    "SPLIT": [
+      {
+        "capabilities": [
+          "splitBasket"
+        ],
+        "deviceId": "local",
+        "executeInBackground": false,
+        "id": "com.aevi.partpayapp",
+        "launchUri": "com.aevi.partpayapp/com.aevi.partpayapp.PartPayService",
+        "name": "Part Pay"
+      }
+    ]
+  },
+  "type": "sale"
+}
+```
+
+The example above shows only a single application to be called for a stage, however of course a flow configuration can contain any number of flow applications according to the rules defined by the RTC for the request type. For example SPLIT is usually defined as having a `flowAppType` of `SINGLE`. Therefore, only a single flow application can be defined in the flow configuration at that stage. For a `MULTIPLE` `flowAppType` any number of flow applications can be defined as a list in the order they are to be called.

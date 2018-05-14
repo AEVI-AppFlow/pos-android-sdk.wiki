@@ -7,9 +7,10 @@ At each stage of the flow zero or many flow applications can be called. The appl
 ## Request Type Configuration
 
 The RTC defines the stages that a request will run through and the number of flow applications that can be called at each stage. Each stage consists of a `name` and a `flowAppType`. The `flowAppType` defines one of three options:
-* NONE - no flow apps should be called at this stage it is purely internal to the FPS
-* SINGLE - a single flow application can be called at this stage
-* MULTIPLE - any number of flow applications can be called at this stage. They will be called sequentially according to the order defined in the flow configuration
+* ***NONE*** - no flow apps should be called at this stage it is purely internal to the FPS
+* ***SINGLE*** - a single flow application can be called at this stage
+* TBC _***SINGLE_SELECT*** - a single flow application can be called at this stage but is specifically chosen from a list by the user_ TBC - Do we want this type here?
+* ***MULTIPLE*** - any number of flow applications can be called at this stage. They will be called sequentially according to the order defined in the flow configuration
 
 Each stage of the RTC can also define an inner-flow. This is a flow that should be called at the defined stage, effectively it is a loop within the outer-flow. It behaves in exactly the same way as the outer flow and provides the ability to call an inner-flow as many times as required. In the example of a `sale` request the inner-flow is used to handle a single payment transaction within an overall split transaction e.g. dividing the bill at a restaurant.
 

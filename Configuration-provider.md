@@ -9,3 +9,4 @@ Currently the "keys" that will be read by the FPS are:
 * `styleConfig` - A single String which is a JSON representation of a `ConfigStyle` object
 * `fpsSettings` - A single String which is a JSON representation of an `FpsSettings` object
 
+TODO - describe these objects in more detail here once fps-config-constants is moved into this repo

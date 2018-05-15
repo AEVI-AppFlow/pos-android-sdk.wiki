@@ -10,12 +10,7 @@ Below is a diagram illustrating the sale flow.
 
 As a developer, you can provide flow service applications that target one or more stage(s) of the flow. The FPS will ensure that (if added to the flow configuration) your application is called at the correct stage and you are passed all the request details gathered for the transaction so far. Typically the flow will also ensure the request is fulfilled by the payment application that typically reads payment cards and processes the payments. Your application can be defined to be called at multiple stages of the flow. An example could be a loyalty points app, where you may want to offer a customer the option to use their points for a purchase before payment processing, and you may want to reward the customer with points after a successful purchase.
 
-# Configuration
-
-The applications that are called at the different stages of the payment flow is determined by a _flow configuration_. This is essentially just a list of the various apps mapped against
-certain stages. This list can be created by an acquirer, merchant or similar person or entity.
-
-# Default sale flow stages
+What stages a flow has and what data is being passed is determined by a configuration. You can read more about this [here](configuration).
 
 ### Pre-flow
 

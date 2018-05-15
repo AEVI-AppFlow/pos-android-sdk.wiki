@@ -1,4 +1,4 @@
-As outlined elsewhere in the documentation, the API models intentionally use flexible data types (Strings, etc) rather than rigid ones (enums, etc). This is to avoid limitations and restrictions and to support cases where VAAs and flow apps / payment services have define a private/internal contract for proprietary data.
+As outlined elsewhere in the documentation, the API models intentionally use flexible data types (Strings, etc) rather than rigid ones (such as enums). This is to avoid limitations and restrictions and to support cases where third party applications have define a private/internal API/contract for proprietary data.
 
 This page contains a list of reference keys and values. These are not defined in any code in the API to ensure that the latest information can always be found online without requiring updates to APIs and apps.
 

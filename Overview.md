@@ -54,12 +54,6 @@ Payment services are usually implemented by the acquiring bank or by a developme
 
 There is no limit on the number of payment service applications that can be installed on a device although in practice it is often the case that there will be only one. If more than one payment service is installed and a request sent to the FPS is capable of being processed by more than one of the services the FPS will present a selection dialog to the user/merchant allowing them to specify which payment service to use. Developers using the Payment Initiation API can force the use of a particular payment service by specifying the payment service ID when making the initial request. The payment service IDs are available via the Payment Initiation API.
 
-## Flow configuration
-
-As well as different flows for each request type the FPS also maintains a "Flow Configuration" for each request type. This configuration allows a user to specify exactly which flow services are called and in what order. Flow services can be added to the "Flow Configuration" either automatically from configurations setup by the acquirer or, if enabled by the acquirer, they can be manually configured by the user/merchant.
-
-If a flow service is added to the configuration the FPS will ensure (at flow-execute-time) that the flow service application is capable of supporting the request type. If the application is not able to support the request (for instance because it does not support the currency of the request) then the flow service application is automatically filtered from the list of applications that will be called during flow execution. If the same flow service is available on more than one device then a selection dialog will be presented to the user so they can manually select where the application is to be run.
-
 ## The SDK
 
 This SDK consists of four separate APIs;

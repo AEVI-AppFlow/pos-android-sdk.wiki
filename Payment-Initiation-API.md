@@ -308,7 +308,7 @@ As well as payment specific functions the PaymentClient API can be used to obtai
 In a multi-device (sometimes referred to as integrated) scenario, it is possible for the client to specify which device it wants to target for the request. This is useful when there are multiple customer facing devices and you want the request directed to the device the customer is closest to. You can get the id from the `Device` object and then set that in the `Request` model, presumably from the merchant making a choice via device name.
 
 ```java
-flowClient.getDevices().subscribe(new Consumer<List<Device>>() {
+paymentClient.getDevices().subscribe(new Consumer<List<Device>>() {
      @Override
      public void accept(List<Device> devices) throws Exception {
          // Parse list     
@@ -322,7 +322,7 @@ flowClient.getDevices().subscribe(new Consumer<List<Device>>() {
 You can query for all the flow services installed on this and any connected devices. This will return a `FlowServices` model which contains a list of all the flow services, and allows you to query them as a whole or individually.
 
 ```java
-flowClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
+paymentClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
      @Override
      public void accept(FlowServices flowServices) throws Exception {
          // Parse data
@@ -336,7 +336,7 @@ flowClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
 You can subscribe to a general event stream to receive notifications when the system state has changed in some way. Examples can be that a new device was added, a payment or flow service was added or removed, etc. The different types of events are defined in the `Event` object. The `Event` contains the type and a generic data field that will represent the entity that has changed in JSON format. As an example, if a device was added, it would be a `Device` model serialised to JSON, which you can then deserialise via `Device.fromJson(json)` and inspect the model.
 
 ```java
-flowClient.subscribeToEventStream().subscribe(new Consumer<Event>() {
+paymentClient.subscribeToEventStream().subscribe(new Consumer<Event>() {
     @Override
     public void accept(Event event) throws Exception {
         // Check event     

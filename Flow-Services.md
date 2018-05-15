@@ -4,8 +4,6 @@ A _flow_ is simply a configuration that defines one to many _stages_ and for eac
 
 The most important flow is the _sale_ flow, which is used for all standard transactions where a customer is charged for some goods or services.
 
-**TODO fair bit of overlap between here and overview!!!**
-
 Below is a diagram illustrating the sale flow.
 
 ![default sale flow](https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png "Sale flow")

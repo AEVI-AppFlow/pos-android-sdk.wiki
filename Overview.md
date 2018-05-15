@@ -19,23 +19,7 @@ Summary
 * Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The merchant can configure the applications called at each stage manually or they can be setup via a configuration file in advance by the acquirer. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 
-### Default Sale Flow
-
-[[https://github.com/Aevi-UK/pos-flow-sdk/wiki/images/sale-flow.png|alt=default sale flow]]
-
-During the processing of a sale request the FPS will move the request through a total of 8 different stages after being initiated by a VAA/POS app.
-- Pre-flow : Before the "per customer flow" is initiated
-- Split : Where a request may get split into multiple sub-requests, typically to split a bill across customers
-- Pre-transaction : Now in the "per customer flow", before any payment service has been called
-- Payment-card-reading : Optional step for a payment service to read a payment card separate to processing
-- Post-card-reading : After a payment service may have read a payment card and card details may be available
-- Transaction-processing : This is where the payment service will process the request and charge the customer
-- Post-transaction : At this stage the "per customer flow" outcome is known and can be inspected
-- Post-flow : After all "pre customer flows" are finished, we can here inspect the final response
-
-_**NOTE:** The default sale flow is defined here as an example, however, this flow may be overridden, changed or altered by an FPS configuration._
-
-If you are developing a VAA/POS app, you don't necessarily need to worry about these stages, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
+If you are developing a VAA/POS app, you don't necessarily need to worry about these details, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
 
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 

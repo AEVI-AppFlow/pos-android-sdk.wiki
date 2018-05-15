@@ -31,6 +31,10 @@ There are three groups of applications in POS Flow
 
 ### POS applications
 
+POS applications are what the merchant/operator uses to input the details of a transaction, such as choosing items for a customer order or scanning item barcodes. In POS Flow, these applications use the `Payment Initiation API` to create payment requests for processing and receiving the result of that processing.
+
+POS applications have some influence over the flow itself, in that they can choose to enable or disable split, force a particular payment service to be used, pass token details, etc.
+
 ### Flow applications (VAAs)
 
 Flow applications, also known as Value added services, are implemented by third party developers as applications that adhere to the `Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that will benefit the merchant and/or customer. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 

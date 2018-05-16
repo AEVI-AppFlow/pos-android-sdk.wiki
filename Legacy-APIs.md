@@ -51,3 +51,21 @@ For payment apps that do not wish to support the separate card reading step, the
 2. Replace the activity that implements the intent action `com.aevi.payment.REQUEST` with the `PaymentProcessingService` and update manifest accordingly. This service handles what corresponds to the following in the v2 API: PAYMENT, MOTO_PAYMENT, REFUND, MOTO_REFUND, PRE_AUTHORISATION, COMPLETION, DEPOSIT
 3. Add the `GenericRequestService` to handle what in v2 is known as REVERSAL, TOKEN and RECEIPT requests
 4. You can now wire up these services to the same activity/fragment UI that were used previously for v2
+
+### VAAs / POS apps
+
+The complexity of migration for VAAs / POS apps depend on whether they want to support split scenarios via POS Flow. For non-split scenarios, the migration to POS Flow is _fairly_ straightforward. To add support for split as well does however make the process fairly complex.
+
+For non-split scenarios, the main differences from a POS app point of view are,
+* Unbound request/transaction types - POS Flow supports custom request and transaction types
+* Monetary representation is in subunit form via a `long` instead of `BigDecimal`
+* Native basket support
+* Native customer details support
+* Support for arbitrary data models being passed
+* A request (of type `Payment`) can result in multiple transaction responses
+* A request (of type `Payment`) can be _partially fulfilled_, leaving it to the POS app to decide what to do
+
+The last point has the biggest impact, as there can be scenarios where a portion of the request is paid via loyalty points in a flow application, followed by the payment service declining the remainder. This must be handled by the POS application in a sensible way.
+
+For split-scenarios,
+TODO

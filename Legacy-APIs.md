@@ -68,4 +68,4 @@ For non-split scenarios, the main differences from a POS app point of view are,
 The last point has the biggest impact, as there can be scenarios where a portion of the request is paid via loyalty points in a flow application, followed by the payment service declining the remainder. This must be handled by the POS application in a sensible way.
 
 For split-scenarios,
-TODO
+**TODO**

@@ -10,3 +10,9 @@ Currently the "keys" that will be read by the FPS are:
 * `fpsSettings` - A single String which is a JSON representation of an `FpsSettings` object
 
 TODO - describe these objects in more detail here once fps-config-constants is moved into this repo
+
+## Configuration rules
+
+All applications sent to the FPS in a Flow Configuration are setup in a locked state. This means the user cannot manually remove or override them in the flow configuration UI.
+
+Locked apps can only be removed (or unlocked) by changes from a configuration application. For instance if a configuration application adds a certain flow app and then later removes it then it will be unlocked force removed from the flow configuration. The configuration application can also choose to remove all configurations all together (or be uninstalled). In this case the configured applications will be left as they are but will all become unlocked.

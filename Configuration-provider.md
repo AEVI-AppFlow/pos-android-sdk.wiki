@@ -13,7 +13,7 @@ TODO - describe these objects in more detail here once fps-config-constants is m
 
 ## Configuration rules
 
-All applications sent to the FPS in a Flow Configuration are setup in a locked state. This means the user cannot manually remove or override them in the flow configuration UI.
+All applications given to the FPS in a Flow Configuration via a configuration provider are setup in a locked state. This means the user cannot manually remove or override them in the flow configuration UI.
 
 Locked apps can only be removed (or unlocked) by changes from a configuration application. For instance if a configuration application adds a certain flow app and then later removes it then it will be unlocked and then force removed from the flow configuration. The configuration application can also choose to remove all configurations all together (or the config application can be uninstalled). In this case the configured applications will be left as they are in all flow(s) but will all become unlocked so they can be manually adjusted.
 

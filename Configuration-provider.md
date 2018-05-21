@@ -19,4 +19,6 @@ All applications given to the FPS in a Flow Configuration via a configuration pr
 
 Locked apps can only be removed (or unlocked) by changes from a configuration application. For instance if a configuration application adds a certain flow app and then later removes it then it will be unlocked and then force removed from the flow configuration. The configuration application can also choose to remove all configurations all together (or the config application can be uninstalled). In this case the configured applications will be left as they are in all flow(s) but will all become unlocked so they can be manually adjusted.
 
+Any flow applications added to a flow configuration will be updated if/when the flow application itself is installed, updated or deleted. This means that a flow application will be automatically assigned to correct stages in the flow configuration if they are changed by the flow application via an update. Uninstalling an unlocked flow application will cause it to be automatically removed from the configuration (this is ***NOT*** the case for locked flow applications, see above)
+
 

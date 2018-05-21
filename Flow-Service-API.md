@@ -124,9 +124,9 @@ The payment card reading step is optional for payment apps to support, meaning t
 
 However, most applications that want to get called pre payment would fit into the post-card-reading stage rather than pre-transaction, as at that stage all the information is available to the application to identify customer, etc.
 
-#### Pre Payment
+#### Pre Transaction
 
-Pre-payment is similar to post card reading and these two stages deal with the exact same input and output models, and in many cases, identical data.
+Pre-transaction is similar to post card reading and these two stages deal with the exact same input and output models, and in many cases, identical data.
 
 The main use case for pre-transaction will be applications that perform changes that impact the payment card reading in some way. For EMV transactions, this can be currency, amount, etc.
 

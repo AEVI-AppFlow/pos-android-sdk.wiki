@@ -69,7 +69,7 @@ This then needs to be exposed in the application manifest.
 There are five different base services that can be subclassed for the different stages of the payment flows.
 * BasePreFlowService - For the pre-flow stage
 * BaseSplitService - For the split stage
-* BasePrePaymentService - For pre-transaction and post-card-reading stages
+* BasePrePaymentService - For pre-transaction and post-card-reading stages (services at this stage use the same input and output data models hence share this base class)
 * BasePostPaymentService - For the post-transaction stage
 * BasePostFlowService - For the post-flow stage
 
@@ -114,32 +114,21 @@ Depending on what service you are exposing, you will need to add the appropriate
 | PreFlow | com.aevi.sdk.pos.flow.action.PRE_FLOW_SERVICE |
 | Split | com.aevi.sdk.pos.flow.action.SPLIT_SERVICE |
 | PrePayment | com.aevi.sdk.pos.flow.action.PRE_PAYMENT_SERVICE |
+| PostCardReading | com.aevi.sdk.pos.flow.action.POST_CARD_SERVICE |
 | PostPayment | com.aevi.sdk.pos.flow.action.POST_PAYMENT_SERVICE |
 | PostFlow | com.aevi.sdk.pos.flow.action.POST_FLOW_SERVICE |
 
-#### Pre Payment
-The pre payment service is unique in that it maps to two stages - pre-transaction and post-card-reading.
+#### Post card reading
 
-This is due to the fact that these two stages deal with the exact same input and output models, and in many cases, identical data.
-
-The payment card reading step is optional for payment apps to support, meaning there is no guarantee that card data will be available in post-card-reading.
+The payment card reading step is optional for payment apps to support, meaning there is no guarantee that this stage will be called and no guarantee that card data will be available in post-card-reading data.
 
 However, most applications that want to get called pre payment would fit into the post-card-reading stage rather than pre-transaction, as at that stage all the information is available to the application to identify customer, etc.
 
+#### Pre Payment
+
+Pre-payment is similar to post card reading and these two stages deal with the exact same input and output models, and in many cases, identical data.
+
 The main use case for pre-transaction will be applications that perform changes that impact the payment card reading in some way. For EMV transactions, this can be currency, amount, etc.
-
-The way a pre-payment service can define what stage(s) it wants to be called for is via meta-data as below.
-
-```xml
-            <meta-data
-                android:name="pre-transaction"
-                android:value="false"/>
-            <meta-data
-                android:name="post-card-reading"
-                android:value="true"/>
-```
-
-At least one of these have to be set to true for the service to be valid. Both can be set to true, in which case your application will get called for both stages. This is rarely useful and most likely not what you want.
 
 ### Bespoke request handling
 

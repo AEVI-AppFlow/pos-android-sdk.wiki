@@ -37,7 +37,6 @@ public class PaymentServiceInfoProvider extends BasePaymentServiceInfoProvider {
     protected PaymentServiceInfo getPaymentServiceInfo() {
         return new PaymentServiceInfoBuilder()
              .withVendor("myVendor")
-             .withVersion("myVersion")
              .withDisplayName("myPaymentApp")
              .....(etc)
              .build();

@@ -142,6 +142,9 @@ public class PaymentProcessingService extends BasePaymentProcessingService {
 </service>
 
 ```
+When your payment app has finished processing the payment (approve or decline) you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder`. This object should contain all transaction references that may be required for a future follow-on transaction. The `TransactionResponse` should then be returned to the FPS using the `finishWithResponse` method.
+
+> Your payment application should ensure that a `TransactionResponse` object is ***ALWAYS*** returned to the FPS.
 
 ## Request validation
 

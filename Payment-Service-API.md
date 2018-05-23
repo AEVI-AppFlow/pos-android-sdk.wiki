@@ -132,7 +132,7 @@ public class PaymentProcessingService extends BasePaymentProcessingService {
     android:name=".PaymentProcessingService"
     android:exported="true">
     <intent-filter>
-        <action android:name="com.aevi.payment.PROCESS_PAYMENT"/>
+        <action android:name="com.aevi.sdk.pos.flow.action.PROCESS_PAYMENT"/>
     </intent-filter>
 
     <meta-data

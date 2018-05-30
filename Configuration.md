@@ -79,14 +79,12 @@ An example flow configuration is shown below. This configuration adds a single a
 
 ```json
 {
+  "type": "sale",
   "flowApps": {
     "SPLIT": [
-      {
-        "id": "com.aevi.partpayapp"
-      }
+      { "id": "com.aevi.partpayapp" }
     ]
-  },
-  "type": "sale"
+  }
 }
 ```
 
@@ -99,38 +97,25 @@ The example below shows another more complex example of a flow config.
   "type": "sale",
   "flowApps": {
     "PRE_FLOW": [
-      {
-        "id": "com.aevi.sdk.fps.preflow"
-      }
+      { "id": "com.aevi.sdk.fps.preflow" }
     ],
     "POST_FLOW": [
-      {
-        "id": "com.aevi.sdk.fps.postflow"
-      }
+      { "id": "com.aevi.sdk.fps.postflow" }
     ],
     "SPLIT": [
-      {
-        "id": "com.aevi.sdk.fps.splitapp"
-      }
+      { "id": "com.aevi.sdk.fps.splitapp" }
     ],
     "PRE_TRANSACTION": [
-      {
-
-        "id": "com.aevi.sdk.fps.pretx"
-      }
+      { "id": "com.aevi.sdk.fps.pretx" }
     ],
     "POST_CARD_READING": [
-      {
-        "id": "com.aevi.sdk.fps.postcard"
-      }
+      { "id": "com.aevi.sdk.fps.postcard1" },
+      { "id": "com.aevi.sdk.fps.postcard2" },
+      { "id": "com.aevi.sdk.fps.postcard3" }
     ],
     "POST_TRANSACTION": [
-      {
-        "id": "com.aevi.sdk.fps.posttx"
-      },
-      {
-        "id": "com.aevi.sdk.fps.anotherposttx"
-      }
+      { "id": "com.aevi.sdk.fps.posttx" },
+      { "id": "com.aevi.sdk.fps.anotherposttx" }
     ]
   }
 }

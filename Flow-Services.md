@@ -77,13 +77,11 @@ _Note: Only one post-flow application is supported at this stage._
 
 A flow application can be executed asynchronously in a fire-and-forget fashion where the system does not wait for any response. This is mainly useful for the post-transaction and post-flow stages where there may be apps that are interested in the outcome of things (such as for analytics), but do not want to provide any input back and delay the processing completion.
 
-Whether or not an app is called in this manner is determined by the flow service info, set via the `withBackgroundOnly(true)` method.
+As POS Flow is service driven, this is simply done via the service notifying FPS that it wants to do this, upon which FPS will carry on with the flow and your service can keep executing things in parallel in the background.
 
-Be aware that responses from apps that are executed in background is _ignored_.
+To notify FPS, call `notifyBackgroundProcessing(clientMessageId)` first thing in your service, and then carry on with processing.
 
 # Technical details
-
-
 
 ## Timeouts
 

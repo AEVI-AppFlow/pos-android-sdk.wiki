@@ -69,7 +69,8 @@ This then needs to be exposed in the application manifest.
 There are five different base services that can be subclassed for the different stages of the payment flows.
 * BasePreFlowService - For the pre-flow stage
 * BaseSplitService - For the split stage
-* BasePrePaymentService - For pre-transaction and post-card-reading stages (services at this stage use the same input and output data models hence share this base class)
+* BasePrePaymentService - For pre-transaction stage
+* BasePostCardService - For post-card-reading stage
 * BasePostPaymentService - For the post-transaction stage
 * BasePostFlowService - For the post-flow stage
 

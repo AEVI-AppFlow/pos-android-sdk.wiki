@@ -92,6 +92,8 @@ An example flow configuration is shown below. This configuration adds a single a
 
 The example above shows only a single application to be called for a stage, however, a flow configuration can optionally contain any number of flow applications according to the rules defined by the RTC for the request type. For example SPLIT is usually defined as having a `flowAppType` of `SINGLE`. Therefore, only a single flow application can be defined in the flow configuration at that stage. For a `MULTIPLE` `flowAppType` any number of flow applications can be defined as a list in the order they are to be called.
 
+The example below shows another more complex example of a flow config.
+
 ```json
 {
   "type": "sale",

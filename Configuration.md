@@ -33,7 +33,7 @@ The default `sale` RTC is shown as JSON below.
             "name": "PRE_TRANSACTION"
           },
           {
-            "flowAppType": "NONE",
+            "flowAppType": "SINGLE_SELECT",
             "name": "PAYMENT_CARD_READING"
           },
           {
@@ -41,7 +41,7 @@ The default `sale` RTC is shown as JSON below.
             "name": "POST_CARD_READING"
           },
           {
-            "flowAppType": "NONE",
+            "flowAppType": "SINGLE_SELECT",
             "name": "TRANSACTION_PROCESSING"
           },
           {

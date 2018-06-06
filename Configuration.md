@@ -21,10 +21,6 @@ The default `sale` RTC is shown as JSON below.
 {
   "stages": [
     {
-      "flowAppType": "NONE",
-      "name": "VALIDATE"
-    },
-    {
       "flowAppType": "SINGLE",
       "name": "PRE_FLOW"
     },
@@ -60,10 +56,6 @@ The default `sale` RTC is shown as JSON below.
     {
       "flowAppType": "SINGLE",
       "name": "POST_FLOW"
-    },
-    {
-      "flowAppType": "NONE",
-      "name": "RECORD"
     }
   ],
   "type": "sale"

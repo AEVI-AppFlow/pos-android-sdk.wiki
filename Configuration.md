@@ -62,6 +62,7 @@ The default `sale` RTC is shown as JSON below.
 }
 
 ```
+> Payment application stages are normally given the type of SINGLE or SINGLE_SELECT.
 
 ## Flow Configuration
 

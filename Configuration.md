@@ -101,10 +101,16 @@ The example below shows another more complex example of a flow config.
     "PRE_TRANSACTION": [
       { "id": "com.aevi.sdk.fps.pretx" }
     ],
+    "PAYMENT_CARD_READING": [
+      { "id": "com.aevi.sdk.fps.myamazingpaymentapp" }
+    ],
     "POST_CARD_READING": [
       { "id": "com.aevi.sdk.fps.postcard1" },
       { "id": "com.aevi.sdk.fps.postcard2" },
       { "id": "com.aevi.sdk.fps.postcard3" }
+    ],
+    "TRANSACTION_PROCESSING": [
+      { "id": "com.aevi.sdk.fps.myamazingpaymentapp" }
     ],
     "POST_TRANSACTION": [
       { "id": "com.aevi.sdk.fps.posttx" },

@@ -2,6 +2,8 @@ POS Flow is a fairly extensive SDK, targeting three different groups of applicat
 
 Please ensure you have read the [Introduction](home) and [Overview](overview) before progressing here.
 
+**Important** - If you are proguarding your application, please make sure you read [Proguard advice](proguard).
+
 ## POS applications
 
 If you are developing a POS application, you don't necessarily need to understand the details of how flow services and payment services works. The key is to understand how to initiate payments and requests, and how to deal with the responses from that.

@@ -1,12 +1,6 @@
-## Latest official release (NONE YET - USE SNAPSHOT OR BETA!)
+## Latest release
 
-[Payment Initiation API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-initiation-api/index.html)
-
-[Flow Service API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/flow-service-api/index.html)
-
-[Payment Service API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-service-api/index.html)
-
-[All APIs merged](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/merged/index.html)
+Please use the Snapshot or Beta release, the documentation for which is available below
 
 ## Latest 1.0.0 snapshot
 

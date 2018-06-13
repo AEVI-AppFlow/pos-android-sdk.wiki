@@ -309,6 +309,8 @@ If required, your application can subscribe to status updates for a particular r
 
 ```
 
+At the moment, the statuses being sent through map to the stages a flow goes through for a request. In the future, this may be expanded to more fine-grained statuses.
+
 # FlowClient functions
 
 As well as payment specific functions the PaymentClient API can be used to obtain some generic information about the flow apps and devices installed.
@@ -316,6 +318,7 @@ As well as payment specific functions the PaymentClient API can be used to obtai
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)
 * [Subscribing to event stream](#subscribing-to-event-stream)
+* [Retrieving system settings](#retrieving-system-settings)
 
 ## Querying for devices
 
@@ -347,13 +350,26 @@ paymentClient.getFlowServices().subscribe(new Consumer<FlowServices>() {
 
 ## Subscribing to event stream
 
-You can subscribe to a general event stream to receive notifications when the system state has changed in some way. Examples can be that a new device was added, a payment or flow service was added or removed, etc. The different types of events are defined in the `Event` object. The `Event` contains the type and a generic data field that will represent the entity that has changed in JSON format. As an example, if a device was added, it would be a `Device` model serialised to JSON, which you can then deserialise via `Device.fromJson(json)` and inspect the model.
+You can subscribe to a general event stream to receive notifications when the system state has changed in some way. Examples can be that a new device was added, a payment or flow service was added or removed, etc. The different types of events are defined in the `FlowEvent` object. The `FlowEvent` contains the type and a generic data field that will represent the data that has been changed. See the `SystemEventHandler` and `SystemEventFragment` in the `PaymentInitiationSample` for examples.
 
 ```java
-paymentClient.subscribeToEventStream().subscribe(new Consumer<Event>() {
+paymentClient.subscribeToSystemEvents().subscribe(new Consumer<FlowEvent>() {
     @Override
-    public void accept(Event event) throws Exception {
+    public void accept(FlowEvent event) throws Exception {
         // Check event     
     }
 });
+```
+
+## Retrieving system settings
+
+The POS Flow system is highly configurable and these settings impact the processing and result of any transaction. It is therefore relevant for a POS application to be able to retrieve this information for debugging or troubleshooting purposes. Please see the `PaymentInitiationSample` for details on how to parse this information.
+
+```java
+    paymentClient.getSystemSettings().subscribe(new Consumer<AdditionalData>() {
+        @Override
+        public void accept(AdditionalData additionalData) throws Exception {
+            // See PaymentInitiationSample SystemSettingsFragment for details
+        }
+    });
 ```

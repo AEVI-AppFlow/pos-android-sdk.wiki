@@ -16,6 +16,9 @@ As mentioned above, FPS does give merchants the option to resume or skip an appl
 If your application is performing sensitive and crucial processing of some form, it is recommended that you take the following approach;
 - Override `onBackPressed()` in the activity and show a message if merchant tries to press it during this processing
 - Ensure the processing itself is carried out _independent of the activity_ - i.e in a service separate from the API service (which may be created for each request). Use the activity only as a way to interact with the merchant, not to process anything important.
+- For any incoming request, ensure that you sync with any ongoing processing and return the final response to the latest service request only!
+
+If your application does not perform any form of processing but only reacts to user input, the simplest approach is to not do anything as part of being stopped or destroyed, and let your app be restarted if merchant chooses to.
 
 ### Manifest flags
 

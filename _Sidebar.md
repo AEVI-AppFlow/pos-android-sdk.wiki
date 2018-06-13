@@ -17,6 +17,7 @@
 #### Technical Details
 * [Technical Overview](technical-overview)
 * [Legacy API Support](legacy-apis)
+* [Legacy Conversion](legacy-conversion)
 * [Application Filtering](app-filtering)
 * [Flow Services](flow-services)
 * [Payment Services](payment-services)

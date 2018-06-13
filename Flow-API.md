@@ -3,7 +3,7 @@ The Flow API is domain agnostic "base" API, meaning that it's not related to any
 **TODO We should probably hide this API altogether from clients and proxy through via Payment Initiation API!?**
 
 ## Javadocs
-[Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/flow-api/index.html)
+[Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Getting started
 

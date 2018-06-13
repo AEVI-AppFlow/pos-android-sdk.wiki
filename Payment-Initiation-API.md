@@ -295,7 +295,19 @@ Any provided token generated from a card can then be used when initiating a paym
 
 ```
 # Subscribe to status updates
-TBD
+
+If required, your application can subscribe to status updates for a particular request as per below.
+
+```java
+
+    paymentClient.subscribeToStatusUpdates(payment.getId()).subscribe(new Consumer<RequestStatus>() {
+        @Override
+        public void accept(RequestStatus requestStatus) throws Exception {
+            // View status
+        }
+    });
+
+```
 
 # FlowClient functions
 

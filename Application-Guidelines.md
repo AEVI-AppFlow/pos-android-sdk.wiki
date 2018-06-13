@@ -1,5 +1,3 @@
-TO CONSIDER - for "resume" to be a useful feature, a guideline should be that flow apps should not send any response back to FPS in stopped state - what about destroyed? (user presses back)
-
 # Application guidelines
 
 This page covers some guidelines for how to implement your application to play well with how POS Flow is designed and provide a seamless experience for the merchant.
@@ -14,6 +12,10 @@ FPS does provide certain controls to the merchant to resume/skip/cancel applicat
 It is up to you how to manage user interactions (back / home) and lifecycle events like `onStop()` and `onDestroy()` based on what suits your application use case best. There are however a few things to consider.
 
 As mentioned above, FPS does give merchants the option to resume or skip an application via notification controls. This means that if the user presses back or home from your application, and you don't send back an API response due to this, your app may be restarted with the same request again if the merchant chooses to do so.
+
+If your application is performing sensitive and crucial processing of some form, it is recommended that you take the following approach;
+- Override `onBackPressed()` in the activity and show a message if merchant tries to press it during this processing
+- Ensure the processing itself is carried out _independent of the activity_ - i.e in a service separate from the API service (which may be created for each request). Use the activity only as a way to interact with the merchant, not to process anything important.
 
 ### Manifest flags
 
@@ -94,6 +96,18 @@ This will send an event to your activity to finish. It is still up to your activ
 This is making use of the [Android lifecycle components](https://developer.android.com/topic/libraries/architecture/lifecycle) and no reference is kept to your activity.
 
 You can also send any custom event to your activity from the service via the same mechanism.
+
+### Reacting to activity lifecycle events
+
+If you used `launchActivity()` to start your activity, you can also easily subscribe to lifecycle events from that activity simply by overriding a method as per below.
+
+```
+@Override
+    protected void onActivityLifecycleEvent(Lifecycle.Event event) {
+        // Handle lifecycle event
+    }
+```
+From here, you can choose to send a response, finish the activity, etc.
 
 - Finish requests
 - onStop / onDestroy

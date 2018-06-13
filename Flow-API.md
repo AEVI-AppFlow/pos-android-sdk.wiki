@@ -23,7 +23,7 @@ The Flow API is domain agnostic "base" API, meaning that it's not related to any
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)
 * [Process requests](#process-requests)
-* [Subscribe to event stream](#subscribe-to-event-stream)
+* [Subscribing to event stream](#subscribing-to-event-stream)
 
 ## Querying for devices
 
@@ -69,7 +69,7 @@ flowClient.processRequest(request).subscribe(new Consumer<Response>() {
 
 ```
 
-## Subscribe to event stream
+## Subscribing to event stream
 
 You can subscribe to a general event stream to receive notifications when the system state has changed in some way. Examples can be that a new device was added, a payment or flow service was added or removed, etc. The different types of events are defined in the `Event` object. The `Event` contains the type and a generic data field that will represent the entity that has changed in JSON format. As an example, if a device was added, it would be a `Device` model serialised to JSON, which you can then deserialise via `Device.fromJson(json)` and inspect the model.
 

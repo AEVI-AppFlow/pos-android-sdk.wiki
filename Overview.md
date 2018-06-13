@@ -70,12 +70,6 @@ This is the API you should be looking at if you are building a POS application.
 
 Please see [Payment Initiation API Documentation](Payment-Initiation-API) for detailed information.
 
-### Flow API
-
-The `Flow API` is a general base for any form of flow driven SDK. It contains functions related to devices and flow services in general.
-
-Please see [Flow API](flow-api) for detailed information.
-
 ### Flow Service API
 
 The Flow Service API allows for applications to be called throughout the payment flow and provide capabilities.

@@ -1,5 +1,3 @@
-## ProGuard
-
 If you are using proguard to obfuscate your application you will need to ensure that the AEVI classes are not included as this library makes use of JSON serialisation and deserialisation but class names. Therefore, you must ensure that the AEVI classes are not obfuscated.
 
 This can be done simply by including the following in your ProGuard file

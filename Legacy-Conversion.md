@@ -23,7 +23,6 @@ POS Flow `preAuthCompletions` also require the amount to be specifically set. If
 
 ```java
 
-
     static Amounts getCompletionAmounts(TransactionResult result) throws LegacyConversionException {
         TransactionReferences references = result.getTransactionReferences();
         String currency = null;

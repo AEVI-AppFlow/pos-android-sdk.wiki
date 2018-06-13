@@ -25,6 +25,4 @@
 
 #### Support and guidelines
 * [Application Guidelines](application-guidelines)
-* [FAQ](faq)
-* [Contributions](contributions)
-* [Contact Us](contact-us)
+* [Support](support)

@@ -330,7 +330,7 @@ At the moment, the statuses being sent through map to the stages a flow goes thr
 
 # General functions
 
-As well as payment specific functions the PaymentClient API can be used to obtain some generic information about the flow apps and devices installed.
+As well as payment specific functions the PaymentClient API can be used (due to extending a generic base API) to obtain some generic information about the flow apps and devices installed.
 
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)

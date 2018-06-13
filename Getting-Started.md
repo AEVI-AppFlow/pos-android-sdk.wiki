@@ -2,6 +2,11 @@ POS Flow is a fairly extensive SDK, targeting three different groups of applicat
 
 ## POS applications
 
+If you are developing a POS application, you don't necessarily need to understand the details of how flow services and payment services works. The key is to understand how to initiate payments and requests, and how to deal with the responses from that.
+
+Recommended reading;
+- [Payment Initiation API](payment-initiation-api)
+
 ## Flow applications
 
 ## Payment applications

@@ -56,11 +56,10 @@ There is no limit on the number of payment service applications that can be inst
 
 ## The SDK
 
-This SDK consists of four separate APIs;
-- `Payment Initiation API` - Provides developers with the ability to initiate financial exchanges
-- `Flow API` - Provides information about general functions related to devices and the flow services installed
-- `Flow Service API` - An API that should be implemented by a developer wishing to provide a flow application
-- `Payment Service API` - An API that should be implemented by a developer wishing to provide a payment application (usually implemented by acquirers/banks)
+This SDK consists of three separate APIs;
+- `Payment Initiation API` - Provides general flow and system information and allows apps to initiate financial requests
+- `Flow Service API` - Provides an integration point for flow applications to be called throughout the POS journey
+- `Payment Service API` - Provides an integration point for payment processing services (usually implemented by acquirers/banks)
 
 ### Payment Initiation API
 

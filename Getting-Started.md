@@ -13,6 +13,10 @@ Recommended reading, in order;
 - [Javadocs](javadocs)
 - [Reference Values](reference-values)
 
+If you are migrating from the AEVI v2 Simple Payment API, please see the below guides.
+- [Legacy API Support](legacy-apis)
+- [Legacy Conversion](legacy-conversion)
+
 ## Flow services
 
 If you are developing a flow service, it is key you understand how the flows are defined, configured and executed.

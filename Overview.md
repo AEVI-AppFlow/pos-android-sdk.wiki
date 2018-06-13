@@ -56,7 +56,7 @@ There is no limit on the number of payment service applications that can be inst
 
 ## The SDK
 
-This SDK consists of three separate APIs;
+This SDK consists of three separate APIs, each with an associated sample app;
 - `Payment Initiation API` - Provides general flow and system information and allows apps to initiate financial requests
 - `Flow Service API` - Provides an integration point for flow applications to be called throughout the POS journey
 - `Payment Service API` - Provides an integration point for payment processing services (usually implemented by acquirers/banks)
@@ -69,6 +69,8 @@ This is the API you should be looking at if you are building a POS application.
 
 Please see [Payment Initiation API Documentation](Payment-Initiation-API) for detailed information.
 
+See the `PaymentInitiationSample` for a sample application using this API.
+
 ### Flow Service API
 
 The Flow Service API allows for applications to be called throughout the payment flow and provide capabilities.
@@ -77,6 +79,8 @@ This is the API you should be looking at if you are building a "value added serv
 
 Please see [Flow Service API Documentation](Flow-Service-api) for detailed information.
 
+See the `FlowServiceSample` for a sample application using this API.
+
 ### Payment Service API
 
 The Payment Service API allows a payment service/application to process payment requests and charge an amount to the customer, normally via a payment card.
@@ -84,3 +88,5 @@ The Payment Service API allows a payment service/application to process payment 
 This is the API you should be looking at if you are building a payment application that can charge a customer via any supported payment method.
 
 Please see [Payment Service API Documentation](Payment-Service-api) for detailed information.
+
+See the `PaymentServiceSample` for a sample application using this API.

@@ -2,13 +2,14 @@ TO CONSIDER - for "resume" to be a useful feature, a guideline should be that fl
 
 # Application guidelines
 
+This page covers some guidelines for how to implement your application to play well with how POS Flow is designed and provide a seamless experience for the merchant.
+
+## Application lifecycle
 Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks.
 
 This means there is no way of leaving a transaction "stack" and coming back to it later in a traditional Android sense.
 
 FPS does provide certain controls to the merchant to resume/skip/cancel applications and it is important that you implement your applications in a way that plays well with these controls.
-
-## Application lifecycle
 
 It is up to you how to manage user interactions (back / home) and lifecycle events like `onStop()` and `onDestroy()` based on what suits your application use case best. There are however a few things to consider.
 
@@ -55,12 +56,44 @@ private void sendResponseAndFinish(FlowResponse response) {
     }
 ```
 
-### Handling time outs
+### Handling time outs and cancellations
 
-If your application does not respond within the time out limit, your service will receive a call to the `finish` method.
+If your application does not respond within the time out limit or the merchant decides to skip your application or cancel the transaction, your service will receive a call to the `finish()` method.
 
-At this point, you **must** send an apppropriate response and finish any activity running. The
+At this point, you **must** send an appropriate response and finish any activity that has been launched.
 
+As is the case with launching activities, the API provides a mechanism to easily manage this.
+
+From your service `finish()` implementation, call `finishLaunchedActivity()` as per below.
+```@Override
+    protected void finish(String clientMessageId) {
+        finishLaunchedActivity(clientMessageId);
+        finishWithNoResponse(clientMessageId);
+    }
+```
+
+This will send an event to your activity to finish. It is still up to your activity to handle this. To do this, it needs to register for events in its `onCreate()` method.
+
+```
+    private void registerForActivityEvents() {
+        try {
+            ObservableActivityHelper<?> helper = ObservableActivityHelper.getInstance(getIntent());
+            helper.registerForEvents(getLifecycle()).subscribe(event -> {
+                switch (event) {
+                    case ActivityEvents.FINISH:
+                        finish();
+                        break;
+                }
+            });
+        } catch (NoSuchInstanceException e) {
+            Log.e(getClass().getSimpleName(), "No ObservableActivityHelper found - finishing activity");
+            finish();
+        }
+    }
+```
+This is making use of the [Android lifecycle components](https://developer.android.com/topic/libraries/architecture/lifecycle) and no reference is kept to your activity.
+
+You can also send any custom event to your activity from the service via the same mechanism.
 
 - Finish requests
 - onStop / onDestroy

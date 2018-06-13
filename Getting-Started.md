@@ -30,3 +30,13 @@ In addition, it is useful, but not mandatory, to understand how the flows are co
 - [Configuration Providers](configuration-provider)
 
 ## Payment applications
+
+If you are developing payment applications, you can generally focus on the payment service steps only and not worry too much about how the flows work.
+
+Recommended reading, in order;
+- [Technical Overview](technical-overview)
+- [Payment Services](payment-services)
+- [Payment Service API](payment-service-api)
+- [Application Guidelines](application-guidelines)
+- [Javadocs](javadocs)
+- [Reference Values](reference-values)

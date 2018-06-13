@@ -301,7 +301,7 @@ As well as payment specific functions the PaymentClient API can be used to obtai
 
 * [Querying for devices](#querying-for-devices)
 * [Querying for flow services](#querying-for-flow-services)
-* [Subscribe to event stream](#subscribe-to-event-stream)
+* [Subscribing to event stream](#subscribing-to-event-stream)
 
 ## Querying for devices
 

@@ -88,6 +88,8 @@ As noted in the [Overview](overview), the API types (such as transaction type) a
 
 ## Sending requests
 
+Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<PaymentResponse>`. The request will be sent as soon as the single is subscribed to and a `PaymentResponse` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
+
 ```java
 paymentClient.initiatePayment(request).subscribe(new Consumer<PaymentResponse>() {
 
@@ -103,9 +105,24 @@ paymentClient.initiatePayment(request).subscribe(new Consumer<PaymentResponse>()
   });
 ```
 
-Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<PaymentResponse>`. The request will be sent as soon as the single is subscribed to and a `PaymentResponse` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
+It is also possible to specify a `paymentServiceId` to force the use of a particular payment app, or a `deviceId` to specify what device to execute the payment on (provided multi-device is enabled).
 
-It is however possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will generally be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
+```java
+paymentClient.initiatePayment(request, paymentServiceId, deviceId).subscribe(new Consumer<PaymentResponse>() {
+
+      @Override
+      public void accept(PaymentResponse response) throws Exception {
+          // Parse the response
+      }
+  }, new Consumer<Throwable>() {
+      @Override
+      public void accept(@NonNull Throwable throwable) throws Exception {
+          // Handle exception   
+      }
+  });
+```
+
+It is possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will generally be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 
 ## Custom data
 

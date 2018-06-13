@@ -2,7 +2,7 @@ The Payment Service API provides an interface for payment services to implement 
 
 ## Javadocs
 
-Please see [Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-service-api/index.html)
+Please see [Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Samples
 

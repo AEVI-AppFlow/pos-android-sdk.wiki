@@ -24,7 +24,6 @@
 * [Configuration](configuration)
 * [Configuration Provider](configuration-provider)
 * [Proguard](proguard)
-* [Schedulers](schedulers)
 
 #### Support and guidelines
 * [Application Guidelines](application-guidelines)

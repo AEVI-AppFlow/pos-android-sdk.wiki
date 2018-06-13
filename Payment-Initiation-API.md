@@ -4,7 +4,7 @@ The API also provides access to a number of [flow client functions](Payment-Init
 
 ## Javadocs
 
-[Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-initiation-api/index.html)
+[Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Samples
 

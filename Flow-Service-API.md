@@ -10,7 +10,7 @@ This guide will, together with JavaDocs and sample apps, provide you with a comp
 
 ## JavaDocs
 
-Please see [Javadocs](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/flow-service-api/index.html)
+Please see [Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Samples
 

@@ -30,7 +30,7 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 * [Initiate other financial requests](#initiate-financial-requests)
 * [Subscribe to status updates](#subscribe-to-status-updates)
 
-# Querying for payment services
+## Querying for payment services
 
 There may be zero to multiple payment services available to handle any given request. The system performs filtering against the payment services based on the request data. However, it is highly advisable that your application checks what is supported beforehand to ensure the best possible experience for the merchant and customers.
 
@@ -54,9 +54,9 @@ You can optionally specify what payment service you want to direct your payment 
 
 Note that if you specify a payment service that does not support your request, the request will fail with an error. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
 
-# Initiate payments
+## Initiate payments
 
-## Building a request
+### Building a request
 
 In order to initiate a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a transaction type and amounts set. Depending on the transaction type, a number of other parameters may also be required. The transaction type set for each `Payment` is a String and should match a transaction type for one of the installed payment services.
 
@@ -86,7 +86,7 @@ Payment amounts are added to the `Payment` using the `Amounts` object. This allo
 
 As noted in the [Overview](overview), the API types (such as transaction type) are generally String based to avoid restrictions. Please see [Reference Values](reference-values) for more information.
 
-## Sending requests
+### Sending requests
 
 Once a request has been built it can be sent using the `initiatePayment()` method. This method returns a `Single<PaymentResponse>`. The request will be sent as soon as the single is subscribed to and a `PaymentResponse` object will be published confirming the success of failure of the request. Only in rare circumstances will an exception be propagated back.
 
@@ -124,7 +124,7 @@ paymentClient.initiatePayment(request, paymentServiceId, deviceId).subscribe(new
 
 It is possible that an error can be thrown during this process if the transaction request fails for an unexpected reason. Therefore developers should ensure they include an `onError` function when subscribing. Errors from the payment service will generally be thrown as `MessageException` objects. `MessageException` objects contain an error code and a descriptive error message. The error code returned should be used to map the error to an internationalised message that is displayed to the user (if required). The descriptive message is returned for the purpose of helping you (as the developer) to debug problems and should not be directly displayed to user as it will only ever be returned in English.
 
-## Custom data
+### Custom data
 
 Custom, optionally typed, data can be added to any request in the form of key value pairs. The values can be of any type including complex objects, however during send and receipt of the objects the data is converted to and from JSON data internally. Therefore, if a complex object is used it must be capable of being serialised and de-serialised to and from JSON (we use GSON internally).
 
@@ -149,7 +149,7 @@ Several "common" optional model object types are included in the Payment API inc
 
 You can pass _any_ data here not defined in our docs, but of course, in order for a payment service (or flow app) to make use of this data, the data format / class must be known to them. It is possible for applications (such as a POS app and a payment app) to define their own models and pass around as additional data.
 
-## Model objects
+### Model objects
 
 > A basic Payment object when serialised may appear like the JSON below:
 

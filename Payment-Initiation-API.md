@@ -294,6 +294,8 @@ Any provided token generated from a card can then be used when initiating a paym
           .build();
 
 ```
+# Subscribe to status updates
+TBD
 
 # FlowClient functions
 

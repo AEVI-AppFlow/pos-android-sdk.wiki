@@ -6,7 +6,8 @@ At each stage of the flow zero or many flow applications can be called. The appl
 
 ## Request Type Configuration
 
-The RTC defines the stages that a request will run through and the number of flow applications that can be called at each stage. Each stage consists of a `name` and a `flowAppType`. The `flowAppType` defines one of three options:
+The RTC defines the stages that a request will run through and the number of flow applications that can be called at each stage. Each stage consists of a `name` and a `flowAppType`. The `flowAppType` defines one of four options:
+* ***NONE*** - no flow apps should be called at this stage it is purely internal to the FPS
 * ***SINGLE_SELECT*** - a single flow application will be called at this stage but it is specifically chosen from a list by the operator. The list of apps to select from will either be defined in the flow config OR the operator will be shown a list of all flow apps of the correct type to select from. (NB: if a single application is defined at this stage in the flow config then it will be selected automatically)
 * ***SINGLE*** - a single flow application can be called at this stage. The flow app must be defined in the flow configuration. If no application is defined in the flow configuration for this stage then nothing will be called.
 * ***MULTIPLE*** - any number of flow applications can be called at this stage. They will be called sequentially according to the order defined in the flow configuration. If no flow applications are in the flow configuration for this stage then nothing will be called.

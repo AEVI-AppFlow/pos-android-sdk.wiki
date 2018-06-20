@@ -1,4 +1,4 @@
-## Latest official release (1.0.0)
+## Latest official release (1.0.1)
 
 [Payment Initiation API](https://s3-eu-west-1.amazonaws.com/pos-flow-docs/javadocs/latest/payment-initiation-api/index.html)
 

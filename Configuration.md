@@ -66,7 +66,7 @@ The default `sale` configuration is shown as JSON below.
 
 ## Flow Configuration Applications
 
-The flow configuration also defines the actual/installed flow applications that should be called for a request type. The configuration contains a list of applications for each of the stages defined.
+The flow configuration also optionally defines the actual/installed flow applications that should be called for a request type. When this is configured the configuration contains a list of applications for each of the stages defined.
 
 An example flow configuration is shown below. This configuration adds a single application to the `SPLIT` stage of a sale flow. In this case the application added is an application called "Part Pay" that is capable of splitting a transaction according to basket items passed in a request.
 

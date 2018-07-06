@@ -64,7 +64,7 @@ The default `sale` configuration is shown as JSON below.
 ```
 > Payment application stages are normally given the type of SINGLE or SINGLE_SELECT.
 
-## Flow Configuration Applications
+## Configuring applications in the flow
 
 The flow configuration also optionally defines the actual/installed flow applications that should be called for a request type. When this is configured the configuration contains a list of applications for each of the stages defined.
 

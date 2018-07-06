@@ -1,4 +1,4 @@
-The Flow Processing Service (FPS) can be configured to handle a request and make it "flow" through a number of stages calling other applications at specified times. The stages and the applications that are called are completely configurable either automatically via a configuration file or setup manually by the user (merchant).
+The Flow Processing Service (FPS) must be configured to handle a request and make it "flow" through a number of stages calling other applications at specified times. The stages and the applications that are called are completely configurable either automatically via a configuration file or setup manually by the user (merchant).
 
 Each request sent to the FPS includes a type parameter. This parameter is used to determine which "flow" is selected for the request which then determines the stages the request will move through. The configuration of the flow stages and application called for a request is known as a Flow Configuration.
 

@@ -49,6 +49,7 @@ For payment apps that do not wish to support the separate card reading step, the
 
 1. Replace the activity that implements the intent action `com.aevi.payment.CONFIGURATION` with the `PaymentServiceInfoProvider`, return the relevant model and update the manifest.
 2. Replace the activity that implements the intent action `com.aevi.payment.REQUEST` with the `PaymentProcessingService` and update manifest accordingly. This service handles what corresponds to the following in the v2 API: PAYMENT, MOTO_PAYMENT, REFUND, MOTO_REFUND, PRE_AUTHORISATION, COMPLETION, DEPOSIT
+3. Ensure that required v2 API parameters are added as references to the POS Flow `TransactionResponse`. These ensure backwards compatibility with any developer apps using the v2 simple payment API. The keys that should be added as references to all `TransactionResponse`s are `merchantId`, `merchantName`, `terminalId` and `transactionDateTime`.
 3. Add the `GenericRequestService` to handle what in v2 is known as REVERSAL, TOKEN and RECEIPT requests
 4. You can now wire up these services to the same activity/fragment UI that were used previously for v2
 

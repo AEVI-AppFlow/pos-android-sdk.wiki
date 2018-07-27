@@ -23,10 +23,10 @@
 * [Payment Services](payment-services)
 * [Proguard](proguard)
 
-#### Configuration
-* [Configuration](configuration)
-* [Configuration Provider](configuration-provider)
-
 #### Support and guidelines
 * [Application Guidelines](application-guidelines)
 * [Support](support)
+
+#### Configuration
+* [Configuration](configuration)
+* [Configuration Provider](configuration-provider)

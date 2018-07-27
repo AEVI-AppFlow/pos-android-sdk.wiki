@@ -21,9 +21,11 @@
 * [Application Filtering](app-filtering)
 * [Flow Services](flow-services)
 * [Payment Services](payment-services)
+* [Proguard](proguard)
+
+#### Configuration
 * [Configuration](configuration)
 * [Configuration Provider](configuration-provider)
-* [Proguard](proguard)
 
 #### Support and guidelines
 * [Application Guidelines](application-guidelines)

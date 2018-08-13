@@ -16,3 +16,8 @@ For new POS flow scenarios order of installation is not important, for existing 
 1) v2 Payment Apps, if any
 2) Install FPS
 3) PFLA (when there are v2 payment apps) OR PRLA (when are NO v2 payment apps)
+
+## Legacy downloads
+
+[Payment Flow Legacy App v1.0.0](downloads/payment-flow-legacy-app-release-1.0.0.apk)
+[Payment Request Legacy App v1.0.0](downloads/payment-request-legacy-app-release-1.0.0.apk)

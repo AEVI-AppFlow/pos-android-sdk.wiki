@@ -20,4 +20,5 @@ For new POS flow scenarios order of installation is not important, for existing 
 ## Legacy downloads
 
 [Payment Flow Legacy App v1.0.0](downloads/payment-flow-legacy-app-release-1.0.0.apk)
+
 [Payment Request Legacy App v1.0.0](downloads/payment-request-legacy-app-release-1.0.0.apk)

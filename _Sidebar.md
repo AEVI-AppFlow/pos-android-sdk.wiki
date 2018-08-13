@@ -1,6 +1,7 @@
 #### [Introduction](home)
 #### [Overview](overview)
 #### [Getting Started](getting-started)
+#### [FPS Installation](fps-installation)
 
 #### General information
 * [Javadocs](javadocs)

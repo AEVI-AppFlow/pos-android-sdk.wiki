@@ -6,6 +6,8 @@ Please ensure you have read the [Introduction](home) and [Overview](overview) be
 
 These APIs make extensive use of reactive programming patterns via RxJava. If you have never used any of the Rx frameworks before, please take your time to read about it [here](https://github.com/ReactiveX/RxJava) and [here](https://github.com/ReactiveX/RxAndroid). A simple Google search will provide many other useful resources to learn how to use these tools effectively. See the samples for basic usage.
 
+Before developing with any applications you will need to obtain and install the latest release of the AEVI Flow Processing Service (FPS). [The instructions for this can be found here](fps-installation)
+
 ## POS applications
 
 If you are developing a POS application, you don't necessarily need to understand the details of how flow services and payment services works. The key is to understand how to initiate payments and requests, and how to deal with the responses from that.

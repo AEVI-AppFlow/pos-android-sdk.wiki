@@ -3,7 +3,7 @@ The Flow Processing Service (FPS) is AEVIs implementation supporting this POS Fl
 
 A binary instance of FPS ready for use on your developer device can be downloaded here:
 
-[Flow Processing Service v1.0.0]()
+[Flow Processing Service v1.0.0](downloads/flow-processing-service-releaseObfuscated-1.0.0.apk)
 
 # Legacy support
 

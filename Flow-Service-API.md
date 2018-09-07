@@ -39,8 +39,6 @@ public class FlowServiceInfoProvider extends BaseFlowServiceInfoProvider {
         return new FlowServiceInfoBuilder()
                 .withVendor("AEVI")
                 .withDisplayName("Flow Service Sample")
-                .withStages(PRE_FLOW.name(), PRE_TRANSACTION.name(), POST_FLOW.name())
-                .withCapabilities("sample")
                 .withCanAdjustAmounts(true)
                 .withCanPayAmounts(true, PaymentMethods.LOYALTY_POINTS, PaymentMethods.GIFT_CARD, PaymentMethods.CASH)
                 .withSupportedTransactionTypes(TransactionTypes.SALE)

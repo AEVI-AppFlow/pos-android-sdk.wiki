@@ -5,6 +5,11 @@ A binary instance of FPS ready for use on your developer device can be downloade
 
 [Flow Processing Service v1.0.0](downloads/flow-processing-service-releaseObfuscated-1.0.0.apk)
 
+FPS requires a configuration provider to also be installed before it will function correctly you can download this here:
+
+[FPS Developer Config v1.0.0](downloads/fps-config-provider-default-developer-release-1.0.0.apk)
+
+
 # Legacy support
 
 To support legacy AEVI Public SDK (v2) payment applications no further applications are required.

@@ -13,6 +13,9 @@ Note that there _may_ be more than one flow defined for any given type, meaning 
 |etc|etc|etc|
 
 # Code examples
+`chooseFlow()` would be a bespoke implementation for your application where you select the appropriate flow.
+
+Note that for the majority of cases, there will only be one flow per type defined.
 ## Payment
 Example for transaction type "sale".
 ```

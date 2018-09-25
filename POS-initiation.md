@@ -4,12 +4,32 @@ To check for support for these on a device, use `PaymentClient.getPaymentSetting
 
 You can then get the possible flows for that flow type via `paymentSettings.getFlowNamesForType(type)`. The returned values can then be used as request type for a generic `Request`, or to be set via `paymentBuilder.withPaymentFlow(flowName)` for `Payment` initiation.
 
+Note that there _may_ be more than one flow defined for any given type, meaning that you either have to know up-front which one to use (most likely as communicated from AEVI or the acquirer as part of a project), or present the choice to the merchant/operator to choose.
+
 |Function|Flow type|Request type|
 |--------|---------|------------|
 |Sale/Purchase|sale|Payment|
 |Tokenisation|tokenisation|Request|
+|etc|etc|etc|
 
-## Sale/Purchase
+# Code examples
+## Payment
+```
+        if (paymentSettings.isFlowTypeSupported("sale")) {
+            String flow = chooseFlow(paymentSettings.getFlowNamesForType("sale"));
+            Payment payment = new PaymentBuilder()
+                    .withPaymentFlow(flow)
+                    .withAmounts(new Amounts(1000, "EUR"))
+                    .build();
+            paymentClient.initiatePayment(payment)
+                    .subscribe(new Consumer<PaymentResponse>() {
+                        @Override
+                        public void accept(PaymentResponse paymentResponse) throws Exception {
+                            // Implement
+                        }
+                    });
+        }
+```
 
 ## Refund
 

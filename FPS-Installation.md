@@ -9,6 +9,7 @@ FPS requires a configuration provider to also be installed before it will functi
 
 [FPS Developer Config v1.0.0](downloads/fps-config-provider-default-developer-release-1.0.0.apk)
 
+[See here for more information about the configuration provider](configuration-provider)
 
 # Legacy support
 

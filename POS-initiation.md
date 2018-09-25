@@ -15,20 +15,20 @@ Note that there _may_ be more than one flow defined for any given type, meaning 
 # Code examples
 ## Payment
 ```
-        if (paymentSettings.isFlowTypeSupported("sale")) {
-            String flow = chooseFlow(paymentSettings.getFlowNamesForType("sale"));
-            Payment payment = new PaymentBuilder()
-                    .withPaymentFlow(flow)
-                    .withAmounts(new Amounts(1000, "EUR"))
-                    .build();
-            paymentClient.initiatePayment(payment)
-                    .subscribe(new Consumer<PaymentResponse>() {
-                        @Override
-                        public void accept(PaymentResponse paymentResponse) throws Exception {
-                            // Implement
-                        }
-                    });
-        }
+if (paymentSettings.isFlowTypeSupported("sale")) {
+    String flow = chooseFlow(paymentSettings.getFlowNamesForType("sale"));
+    Payment payment = new PaymentBuilder()
+            .withPaymentFlow(flow)
+            .withAmounts(new Amounts(1000, "EUR"))
+            .build();
+    paymentClient.initiatePayment(payment)
+            .subscribe(new Consumer<PaymentResponse>() {
+                @Override
+                public void accept(PaymentResponse paymentResponse) throws Exception {
+                    // Implement
+                }
+            });
+}
 ```
 
 ## Refund

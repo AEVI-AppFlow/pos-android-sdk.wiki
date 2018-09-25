@@ -14,6 +14,7 @@ Note that there _may_ be more than one flow defined for any given type, meaning 
 
 # Code examples
 ## Payment
+Example for transaction type "sale".
 ```
 if (paymentSettings.isFlowTypeSupported("sale")) {
     String flow = chooseFlow(paymentSettings.getFlowNamesForType("sale"));
@@ -31,12 +32,17 @@ if (paymentSettings.isFlowTypeSupported("sale")) {
 }
 ```
 
-## Refund
-
-## Pre-authorisation
-
-## Pre-authorisation completion
-
-## Reversal/Void
-
-## Tokenisation
+## Generic request
+```
+if (paymentSettings.isFlowTypeSupported("tokenisation")) {
+    String flow = chooseFlow(paymentSettings.getFlowNamesForType("tokenisation"));
+    Request request = new Request(flow);
+    paymentClient.processRequest(request)
+            .subscribe(new Consumer<Response>() {
+                @Override
+                public void accept(Response response) throws Exception {
+                    // Implement     
+                }
+            });
+}
+```

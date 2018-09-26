@@ -1,20 +1,47 @@
 The second version of these APIs contain some breaking changes that means you will have to adapt your application if it is currently integrated with the first version.
 
+## API structure
+The in v1 separate APIs `payment-service-api` and `flow-service-api` have been merged in this version into a a new `payment-flow-service-api`.
+
+This means you have to update your dependencies accordingly.
+
+What this change means overall is that there is no longer any major distinction between what was previously flow services (aka VAAs) and payment services. A service simply defines what stages it wants to handle and that determines what function they can provide. A traditional payment application is a service that gets called during the transaction processing stage.
+
+### API clients
+
+`FlowClient` has been removed and all methods are now defined in `PaymentClient` to improve clarity of where to find things (in particular for JavaDocs). In addition, we have the following client changes
+- `getSystemSettings()`, `getFlowServices()` and `getPaymentServices()` replaced by `getPaymentSettings()`
+- `getCurrentRequestStatus()` removed - instead just use `blockingFirst()` on the subscribe method.
+
+
 ## Manifest changes
 ### Payment services
-Payment services, as in services that supports transaction processing, no longer needs to define the "configuration-authority" meta-data for the service that implements "com.aevi.sdk.pos.flow.action.PROCESS_PAYMENT".
+Payment services, as in services that supports transaction processing and previously used the `payment-service-api`, no longer needs to define the "configuration-authority" meta-data for the service that implements "com.aevi.sdk.pos.flow.action.PROCESS_PAYMENT".
 
-### Service info provider
-All services (flow and the "payment") now use the same, newly defined provider action,
-com.aevi.sdk.pos.flow.action.PaymentFlowServiceInfoProvider
+Instead, it needs to update the intent filter for the service info provider to
+`com.aevi.sdk.pos.flow.action.PaymentFlowServiceInfoProvider`
 
-For payment services - you need to add this as intent-filter, and for flow services you need to change the name.
-Also, following relevant changes
-- new merchants model to represent merchants
-- manual entry support, merchants, receipt printing are now stored as "additional info"
-- there are however shortcuts in the builder for the first two above
+### Flow services
+Flow services also need to update the intent action for their service info provider to
+`com.aevi.sdk.pos.flow.action.PaymentFlowServiceInfoProvider`
 
-## API distribution changes
-flow-service-api + payment-service-api -> payment-flow-service-api
+## Service info providers
+As the APIs are merged, there is now also a single base service info provider that you need to extend from, and a single builder class to generate your service info.
 
-## 
+`public class SampleServiceInfoProvider extends BasePaymentFlowServiceInfoProvider`
+
+And the builder to use is `PaymentFlowServiceInfoBuilder`.
+
+### Changes to service info data
+- `withSupportedRequestTypes()` has been replaced with `withCustomRequestTypes()` and a service now _only_ defines bespoke request types, if any. Example like `showLoyaltyBalance`, etc which is bespoke to a particular app.
+- `withSupportedTransactionTypes()` is no longer required (TODO exception for txn processing?)
+- Support to set any custom / arbitrary data via `withAdditionalInfo()`
+
+For payment service migration, note the following changes
+
+- `withTerminalId()` renamed to `withLogicalDeviceId()`
+- New merchants model to represent merchants, use `withMerchants(Merchant... merchants)`
+- `withManualEntrySupport()`
+- `withPrintsReceipts()` can now be set as additional data
+
+## Chan

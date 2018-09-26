@@ -63,4 +63,13 @@ if (paymentSettings.isFlowTypeSupported("tokenisation")) {
 To retrieve the token from the response,
 `
 
-### 
+### bl
+
+# PaymentSettings transformations
+
+## Get flow types
+
+## Get flow names
+
+
+

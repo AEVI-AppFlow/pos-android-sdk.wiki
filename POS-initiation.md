@@ -9,7 +9,15 @@ Note that there _may_ be more than one flow defined for any given type, meaning 
 |Function|Flow type|Request type|
 |--------|---------|------------|
 |Sale/Purchase|sale|Payment|
+|Refund|refund|Payment|
+|Pre-Authorisation|preAuthorisation|Payment|
+|Pre-Auth Completion|preAuthCompletion|Payment|
+|Reversal/Void|reversal|Payment|
 |Tokenisation|tokenisation|Request|
+|Batch closure|batchClosure|Request|
+|Get previous transaction response|responseRedelivery|Request|
+|Cash receipt delivery|cashReceiptDelivery|Request|
+|Receipt redelivery|receiptRedelivery|Request|
 |etc|etc|etc|
 
 # Code examples
@@ -36,10 +44,11 @@ if (paymentSettings.isFlowTypeSupported("sale")) {
 ```
 
 ## Generic request
+The way to check for supported types and retrieving the flow name is the same regardless of type. See below for generic code, and the following subsections for data input/output for each specific type.
 ```
 if (paymentSettings.isFlowTypeSupported("tokenisation")) {
     String flow = chooseFlow(paymentSettings.getFlowNamesForType("tokenisation"));
-    Request request = new Request(flow);
+    Request request = new Request(flow, data);
     paymentClient.processRequest(request)
             .subscribe(new Consumer<Response>() {
                 @Override
@@ -49,3 +58,9 @@ if (paymentSettings.isFlowTypeSupported("tokenisation")) {
             });
 }
 ```
+
+### Tokenisation
+To retrieve the token from the response,
+`
+
+### 

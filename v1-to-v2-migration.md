@@ -12,7 +12,7 @@ What this change means overall is that there is no longer any major distinction 
 `FlowClient` has been removed and all methods are now defined in `PaymentClient` to improve clarity of where to find things (in particular for JavaDocs). In addition, we have the following client changes
 - `getSystemSettings()`, `getFlowServices()` and `getPaymentServices()` replaced by `getPaymentSettings()`
 - `getCurrentRequestStatus()` removed - instead just use `blockingFirst()` on the subscribe method.
-
+- `processRequest()` renamed to `initiateRequest()` to follow `initiatePayment()` naming
 
 ## Manifest changes
 ### Payment services
@@ -44,4 +44,5 @@ For payment service migration, note the following changes
 - `withManualEntrySupport()`
 - `withPrintsReceipts()` can now be set as additional data
 
-## Chan
+## Changes to requests
+The way flows are managed have changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to 

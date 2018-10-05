@@ -25,8 +25,9 @@ If your application does not perform any form of processing but only reacts to u
 All activities that are launched inside the payment flow must set these flags.
 - noHistory=true
 - excludeFromRecents=true
+- resizeableActivity=false
 
-This will ensure the activities leave no trace once they are finished, which is important for the flow.
+This will ensure the activities leave no trace once they are finished, which is important for the flow. In addition, it stops merchants from accidentally splitting the screen into multiple activities when using the application.
 
 ### Launching activities
 

@@ -113,8 +113,3 @@ If you used `launchActivity()` to start your activity, you can also easily subsc
 ```
 From here, you can choose to send a response, finish the activity, etc.
 
-- Finish requests
-- onStop / onDestroy
-- Immersive mode / pinning
-- Manifest flags - noHistory, excludeFromRecents
-- Using support lib

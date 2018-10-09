@@ -34,7 +34,7 @@ And the builder to use is `PaymentFlowServiceInfoBuilder`.
 
 ### Changes to service info data
 - `withSupportedRequestTypes()` has been replaced with `withCustomRequestTypes()` and a service now _only_ defines bespoke request types, if any. Example like `showLoyaltyBalance`, etc which is bespoke to a particular app.
-- `withSupportedTransactionTypes()` is no longer required (TODO exception for txn processing?)
+- `withSupportedTransactionTypes()` has been removed (flow configs now determine types)
 - Support to set any custom / arbitrary data via `withAdditionalInfo()`
 
 For payment service migration, note the following changes
@@ -45,4 +45,11 @@ For payment service migration, note the following changes
 - `withPrintsReceipts()` can now be set as additional data
 
 ## Changes to requests
-The way flows are managed have changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to 
+The way flows are managed have changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to pass the name of the flow that you want to initiate.
+
+There are two ways we expect this to work. In the first case, for most production scenarios, the POS apps will be aware of all the possible flows up-front and most likely hard code what they are. In the second case, for dev, testing, etc, the API can be used to map a type (so the function required) to a list of possible flows. For the most part, it will only be a single flow defined for any given type.
+
+## Various other model changes
+- PaymentStage enum is gone and replaced by the FlowStages string definitions
+- TransactionRequest.getPaymentStage() now getFlowStage() and returns a string instead
+- 

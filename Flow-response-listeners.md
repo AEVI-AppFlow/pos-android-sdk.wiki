@@ -18,7 +18,7 @@ public class PaymentResponseListenerService extends BasePaymentResponseListenerS
     }
 }
 ```
-The service(s) should be registered in your manifest as normal and should include the correct intent filter
+The service(s) should be registered in your manifest as normal and should include the correct intent filter as shown below.
 
 ```xml
 

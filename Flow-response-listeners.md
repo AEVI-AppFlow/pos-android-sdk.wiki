@@ -44,11 +44,9 @@ The `notifyResponse` method will be called at the end of a flow with the resulti
 
 ## Use cases
 
-These services can be used to help in your application in various ways. Firstly they can be used to ensure your application always receives a response for your requests. If you are initiating requests from within an Activity or Service on Android it is possible that your activity or service will be destroyed by the OS while the flow is taking place. In these cases you may wish to implement a strategy to ensures that, on callback to the listener service, your activity is recreated and resumes correctly. Of course this can also apply if your application crashes having initiated a flow.
+These services can be used to help in your application in various ways. Predominantly they can be used to ensure your application always receives a response for your requests. If you are initiating requests from within an Activity or Service on Android it is possible that your activity or service will be destroyed by the OS while the flow is taking place. In these cases you may wish to implement a strategy to ensures that, on callback to the listener service, your activity is recreated and resumes correctly. Of course this can also apply if your application crashes having initiated a flow. Or you may simply want to ensure that having received a response via the initiate method the response is confirmed via the listening service also to maintain data integrity.
 
-These services can also be used to maintain data integrity if you are storing request and the associated response data.
-
-It is possible for initiation applications that you design it to rely on these services exclusively so as to obtain the flow responses. If this is the case then you do not need to consume the response in the initiate method. For example you can subscribe with no consumer.
+You are free to design your application any way you choose and therefore it is possible for initiation applications to rely on these services exclusively to obtain the flow responses. If this is the case then you do not need to consume the response in the initiate method. For example you can subscribe with no consumer as per the example below.
 
 ```java
 

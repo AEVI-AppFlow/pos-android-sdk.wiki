@@ -96,7 +96,7 @@ You then need to expose this provider in the manifest. The main service further 
 
 ```
 
-The information passed here is typically, but not necessarily, sourced from some form of acquirer terminal/device management system. In order to allow your service to invalidate outdated information, you can call `notifyServiceInfoChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
+In order to allow your service to invalidate outdated information, you can call `notifyServiceInfoChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
 
 // TODO fix below
 

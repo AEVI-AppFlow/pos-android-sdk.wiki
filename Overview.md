@@ -35,9 +35,11 @@ Client applications are what the merchant/operator uses to input the details of 
 
 Client applications have some limited influence over the flow itself. For example they can choose to enable or disable split, pass token details, etc.
 
-### Flow services
+### Payment flow services
 
-Flow services, also known as value added services, are implemented by third party developers as applications that adhere to the `Payment Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that will benefit the merchant and/or customer. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 
+Payment flow services, also known as value added services, are implemented by third party developers as applications that adhere to the `Payment Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time in conjunction with information provided to it as a flow. 
+
+The services themselves can perform many different tasks that will benefit the merchant and/or customer. This can include paying and adjusting the requested amounts. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 
 * loyalty programs
 * charity donations
 * split bill
@@ -46,17 +48,15 @@ Flow services, also known as value added services, are implemented by third part
 * currency conversion
 * receipt printing/emailing 
 
-The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what flows they support and various other parameters.
+The services will be called by FPS at one or more "stages" in a flow. The services themselves provide information what flows they support and various other parameters.
 
-### Payment applications
+Payment flow services, that can pay amounts are usually implemented by the acquiring bank or by a team of payment application specialists on behalf of the bank/processor. The API allows FPS to assess the capabilities of the payment flow service(s) installed on a device and present these capabilities back to users of the Payment Initiation API. For instance the supported currencies and/or default currency.
 
-Payment services are usually implemented by the acquiring bank or by a development of payment application specialists on behalf of the bank/processor. These applications also implement the `Payment Flow Service API`. Again the API allows FPS to assess the capabilities of the payment service(s) installed on a device and present these capabilities back to users of the Payment Initiation API.
-
-There is no limit on the number of payment service applications that can be installed on a device although in practice it is often the case that there will be only one. If more than one payment service is installed and a request sent to the FPS is capable of being processed by more than one of the services the FPS will present a selection dialog to the user/merchant allowing them to specify which payment service to use.
+There is no limit on the number of payment flow service applications that can be installed on a device although in practice it is often the case that there will be only one that is used to specifically pay amounts (i.e. take money from a card). If more than one payment flow service is installed for a particular feature and a choice is required FPS will present a selection dialog to the user/merchant allowing them to specify which payment flow service to use.
 
 ## The SDK
 
-This SDK consists of three separate APIs, each with an associated sample app;
+This SDK consists of two separate APIs, each with an associated sample app;
 - `Payment Initiation API` - Provides general flow and system information and allows apps to initiate financial requests
 - `Payment Flow Service API` - Provides an integration point for flow and payment processing services to be called throughout the flow
 
@@ -70,22 +70,18 @@ Please see [Payment Initiation API Documentation](Payment-Initiation-API) for de
 
 See the `PaymentInitiationSample` for a sample application using this API.
 
-### Flow Service API
+### Payment Flow Service API
 
-The Flow Service API allows for applications to be called throughout the payment flow and provide capabilities.
+The Payment Flow Service API allows for applications to be called throughout the payment flow and provide capabilities. This includes a payment service/application which can process payment requests and charge an amount to the customer, normally via a payment card.
 
-This is the API you should be looking at if you are building a "value added service", such as loyalty, charity, currency conversion, receipt generation, printing, etc, etc.
+This is the API you should be looking at if you are building a "value added service", such as loyalty, charity, currency conversion, receipt generation, printing, etc, etc. This is also the API you should be looking at if you are building a payment application that can charge a customer via any supported payment method.
 
 Please see [Flow Service API Documentation](Flow-Service-api) for detailed information.
-
-See the `FlowServiceSample` for a sample application using this API.
-
-### Payment Service API
-
-The Payment Service API allows a payment service/application to process payment requests and charge an amount to the customer, normally via a payment card.
-
-This is the API you should be looking at if you are building a payment application that can charge a customer via any supported payment method.
+See the `FlowServiceSample` for a sample application using this API to augment requests.
 
 Please see [Payment Service API Documentation](Payment-Service-api) for detailed information.
+See the `PaymentServiceSample` for a sample application using this API to take a payment.
 
-See the `PaymentServiceSample` for a sample application using this API.
+
+
+

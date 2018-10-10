@@ -1,4 +1,4 @@
-POS Flow is a fairly extensive SDK, targeting three different groups of applications. Depending on what application you are intending to develop, this page will help you navigate the documentation in the most efficient manner.
+AppFlow is a fairly extensive SDK, targeting three different groups of applications. Depending on what application you are intending to develop, this page will help you navigate the documentation in the most efficient manner.
 
 Please ensure you have read the [Introduction](home) and [Overview](overview) before progressing here.
 
@@ -10,7 +10,7 @@ These APIs make extensive use of reactive programming patterns via RxJava. If yo
 
 Before developing with any applications you will need to obtain and install the latest release of the AEVI Flow Processing Service (FPS). [The instructions for this can be found here](fps-installation)
 
-## POS applications
+## Clinet/POS applications
 
 If you are developing a POS application, you don't necessarily need to understand the details of how flow services and payment services works. The key is to understand how to initiate payments and requests, and how to deal with the responses from that.
 

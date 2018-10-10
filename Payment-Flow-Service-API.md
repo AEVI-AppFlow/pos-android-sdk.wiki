@@ -2,9 +2,7 @@ The Payment Flow Service API allows third party applications to be called at dif
 
 The Payment Flow Service API provides an interface for payment services to implement in order to process financial transactions. Payment services are responsible for the sensitive payment processing steps that often involve payment card reading, PIN entry, communication with a bank host or gateway, etc. Payment services are typically, but not necessarily, built by acquirers or acquirer partners.
 
-A payment flow service can also augment a request by providing value added services or discounts in the flow. Examples of such services are split bill, loyalty, charity donations and currency conversion.
-
-Applications providing these types of service are commonly referred to as Value Added Applications (VAAs), but in the context of this API they are referred to as flow services to distinguish them from client/POS applications.
+A payment flow service can also augment a request by providing value added services or discounts in the flow. Examples of such services are split bill, loyalty, charity donations and currency conversion. Applications providing these types of service are commonly referred to as Value Added Applications (VAAs), but in the context of this API they are referred to as flow services to distinguish them from client/POS applications.
 
 In order to develop a payment flow app, it is important to understand the various steps a payment goes through from initiation to completion and what data is passed between them at the various stages.
 

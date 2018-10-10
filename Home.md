@@ -10,8 +10,9 @@ For those of you who have existing integrations with the AEVI v2 Payment API to 
 
 Please continue with the [Overview](overview) for more information.
 
-**POS Flow is being renamed to AEVI AppFlow**
-**We are also in the process of upgrading the API from v1 to v2. This documentation is in the process of being updated. Please bear with us while we update it**
+> **POS Flow is being renamed to AEVI AppFlow**
+
+> **We are also in the process of upgrading the API from v1 to v2. This documentation is in the process of being updated. Please bear with us while we update it**
 
 ### Terminology
 

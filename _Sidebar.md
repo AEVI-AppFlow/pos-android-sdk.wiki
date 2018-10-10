@@ -10,6 +10,7 @@
 
 #### Client APIs
 * [Payment Initiation API](payment-initiation-api)
+* [Flow responses](flow-response-listeners)
 
 #### Service APIs
 * [Payment Service API](payment-service-api)

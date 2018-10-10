@@ -33,26 +33,55 @@ There are four relevant components for implementing a payment service.
 
 ### PaymentServiceInfoProvider
 
-In order to let the system and other applications know what your payment service supports, you need to implement and register a subclass of `BasePaymentServiceInfoProvider`. This is a content provider base class that will require you to implement the `getPaymentServiceInfo()` method. This method is called by the system to retrieve essential information about your payment service that is used to determine whether it can handle any particular request.
+In order to let the system and other applications know what your payment flow service supports, you need to implement and register a subclass of `BasePaymentFlowServiceInfoProvider`. This is a content provider base class that will require you to implement the `getPaymentFlowServiceInfo()` method. This method is called by the system to retrieve essential information about your payment flow service that is used to determine whether it can handle any particular request.
 
-The `PaymentServiceInfo` is constructed using a builder as outlined in the sample code.
+The `PaymentFlowServiceInfo` is constructed using a builder as outlined in the sample code.
 
-> How to construct a PaymentServiceInfo object
+> How to construct a `PaymentFlowServiceInfo` object for a payment service
 
 ```java
 
-public class PaymentServiceInfoProvider extends BasePaymentServiceInfoProvider {
+public class PaymentServiceInfoProvider extends BasePaymentFlowServiceInfoProvider {
 
     @Override
-    protected PaymentServiceInfo getPaymentServiceInfo() {
-        return new PaymentServiceInfoBuilder()
-             .withVendor("myVendor")
-             .withDisplayName("myPaymentApp")
-             .....(etc)
-             .build();
+    protected PaymentFlowServiceInfo getPaymentFlowServiceInfo() {
+
+        String[] supportedCurrencies = getContext().getResources().getStringArray(R.array.supported_currencies);
+        String[] supportedPaymentMethods = getContext().getResources().getStringArray(R.array.payment_methods);
+
+        return new PaymentFlowServiceInfoBuilder()
+                .withVendor("AEVI")
+                .withDisplayName("Payment Service Sample")
+                .withCanPayAmounts(true, supportedPaymentMethods)
+                .withCustomRequestTypes(FlowTypes.FLOW_TYPE_RESPONSE_REDELIVERY)
+                .withSupportedCurrencies(supportedCurrencies)
+                .withDefaultCurrency(supportedCurrencies[0])
+                .withLogicalDeviceId(IdProvider.getTerminalId())
+                .withMerchants(new Merchant(IdProvider.getMerchantId(), IdProvider.getMerchantName()))
+                .withManualEntrySupport(false)
+                .withSupportsAccessibilityMode(false)
+                .build(getContext());
     }
 }
 
+```
+
+> How to construct a `PaymentFlowServiceInfo` object for a VAA
+
+```java
+public class PaymentFlowServiceInfoProvider extends BasePaymentFlowServiceInfoProvider {
+
+    @Override
+    protected PaymentFlowServiceInfo getPaymentFlowServiceInfo() {
+        return new PaymentFlowServiceInfoBuilder()
+                .withVendor("AEVI")
+                .withDisplayName("Flow Service Sample")
+                .withCanAdjustAmounts(true)
+                .withCanPayAmounts(true, PaymentMethods.LOYALTY_POINTS, PaymentMethods.GIFT_CARD, PaymentMethods.CASH)
+                .withCustomRequestTypes(GenericRequestService.SHOW_LOYALTY_POINTS_REQUEST)
+                .build(getContext());
+    }
+}
 ```
 
 You then need to expose this provider in the manifest. The main service further down will define how to find this provider.
@@ -62,13 +91,15 @@ You then need to expose this provider in the manifest. The main service further 
 ```xml
 
 <provider
-    android:name=".PaymentServiceInfoProvider"
+    android:name=".PaymentFlowServiceInfoProvider"
     android:authorities="<your_custom_authority>"
     android:exported="true"/>
 
 ```
 
-The information passed here is typically, but not necessarily, sourced from some form of acquirer terminal/device management system. In order to allow your service to invalidate outdated information, you can call `notifyPaymentServiceInfoChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
+The information passed here is typically, but not necessarily, sourced from some form of acquirer terminal/device management system. In order to allow your service to invalidate outdated information, you can call `notifyServiceInfoChange()` on the provider and it will invalidate any cached configuration data for your service and request the new information.
+
+// TODO fix below
 
 ### PaymentCardReadingService
 

@@ -1,4 +1,4 @@
-# AEVI POS Flow SDK
+# AEVI AppFlow SDK
 
 AEVI (https://www.aevi.com) works with merchant acquirers to provide merchants maximum flexibility with regards to payment devices, value added services and payment solutions.
 

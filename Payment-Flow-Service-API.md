@@ -14,9 +14,12 @@ Please see [Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Samples
 
-Please see the `Payment Service Sample` as an example of how to use this API.
+Please see the `Payment Service Sample` as an example of how to use this API as a payment application.
+Please see the `Flow Service Sample` as an example of how to use this API as a VAA.
 
-## Overview
+## Overviews
+
+Please see the [Flow Services](flow-services) page for an overview of how the flows work and what it means for a flow application.
 
 Please see [Payment Services](payment-services) for an overview of payment service support before continuing here.
 

@@ -1,6 +1,6 @@
-The purpose of the POS Flow solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
+The purpose of the AppFlow solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
 
-POS Flow enables applications to be called at different stages of the point of sale journey. What stages exist and what applications are called is down to the _flow_ applied to that particular request. The flow applied is determined by the type of the request, such as _sale_ or _reversal_.
+AppFlow enables applications to be called at different stages of the point of sale journey. What stages exist and what applications are called is down to the _flow_ applied to that particular request. The flow applied is determined by the type of the request, such as _sale_ or _reversal_.
 
 Below is a _simplified_ view of this solution.
 
@@ -10,34 +10,34 @@ Below is a _simplified_ view of this solution.
 
 As you can see from this diagram, the Flow Processing Service (FPS) is the core component that handles all requests and moves them through a "flow". FPS is an application developed and maintained by AEVI; it can be installed onto any AEVI enabled device. Once installed onto a device, developers will be able to use all the APIs defined here to initiate requests and implement value added services and payment service applications. FPS is implemented as an Android service and is always running. It was created to fulfil the primary function of handling financial transactions but it is in fact generic and can be used for processing any kind of request that may need to be moved through some form of flow consisting of various applications.
 
-FPS maps a request to a flow via the request type. Examples of request types are: sale, refund, pre-authorisation etc. These payment related types may all have a different flow. For instance, a sale may be sent through a split stage (to split the bill) but a refund probably won't be. The flows and request types that are supported by FPS are fully customisable. The production flows will usually be defined by the bank, acquirer or payment processor distributing AEVI enabled devices. AEVI provides a default set of flows.
+FPS maps a request to a flow via the flow name given in the request. Examples of flow names are: sale, refund, pre-authorisation etc. These payment related types may all have a different flow. For instance, a sale may be sent through a split stage (to split the bill) but a refund probably won't be. The flows that are supported by FPS are fully customisable. The production flows will usually be defined by the bank, acquirer or payment processor distributing AEVI enabled devices. AEVI provides a default set of flows.
 
 Summary
 
-* Each "flow" consists of a number of "stages" for each "type" of request that can be made.
-* Acquirers, banks and payment processors can define any number of request "types" that can each have there own "flow"
-* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The merchant can configure the applications called at each stage manually or they can be setup via a configuration file in advance by the acquirer. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
+* Each "flow" consists of a number of "stages".
+* Acquirers, banks and payment processors can define any number of flows.
+* Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The applications called will be setup via a configuration file in advance by the acquirer but certain stages may allow a choice of application. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 
-If you are developing a VAA/POS app, you don't necessarily need to worry about these details, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
+If you are developing a client application(POS), you don't necessarily need to worry about these details, but if you are developing a flow service or a payment service then these stages indicate the times at which your flow or payment service may be called. 
 
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 
 ## Applications
 There are three groups of applications in POS Flow
-* POS applications - the application used by the merchant to take orders and manage payments
-* Flow applications - the VAAs that can be called throughout the POS journey to provide services
-* Payment applications - the apps typically developed by (or on behalf of) the acquirer that transacts with the acquirer host
+* Client (POS) applications - the application used by the merchant to take orders, initiate and manage payments
+* Flow services - these application can be called throughout the flow to provide services
+* Payment services - the apps typically developed by (or on behalf of) the acquirer that transacts with the acquirer host
 
-### POS applications
+### Client applications
 
-POS applications are what the merchant/operator uses to input the details of a transaction, such as choosing items for a customer order or scanning item barcodes. In POS Flow, these applications use the `Payment Initiation API` to create payment requests for processing and receiving the result of that processing.
+Client applications are what the merchant/operator uses to input the details of a transaction, such as choosing items for a customer order or scanning item barcodes, often this type of application is referred to as a POS app. In AppFlow, these applications make use the `Payment Initiation API` to create payment requests for processing and receiving the result of that processing.
 
-POS applications have some influence over the flow itself, in that they can choose to enable or disable split, force a particular payment service to be used, pass token details, etc.
+Client applications have some limited influence over the flow itself. For example they can choose to enable or disable split, pass token details, etc.
 
-### Flow applications (VAAs)
+### Flow services
 
-Flow applications, also known as Value added services, are implemented by third party developers as applications that adhere to the `Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that will benefit the merchant and/or customer. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 
+Flow services, also known as value added services, are implemented by third party developers as applications that adhere to the `Payment Flow Service API`. By implementing this API, FPS is able to assess the capabilities of the flow service and is therefore able to call it at the correct time. The services themselves can perform many different tasks that will benefit the merchant and/or customer. Typically these applications will augment a request in some way by applying a discount or converting the initial request in some way, but may also link to other third party services locally or networked. Some examples for flow services include; 
 * loyalty programs
 * charity donations
 * split bill
@@ -46,20 +46,19 @@ Flow applications, also known as Value added services, are implemented by third 
 * currency conversion
 * receipt printing/emailing 
 
-The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what request types they support and various other parameters.
+The services specify that they are to be called at one or more "stages" in a flow for particular request type(s). The services themselves provide information to the FPS to indicate when they are to be called, what flows they support and various other parameters.
 
 ### Payment applications
 
-Payment services are usually implemented by the acquiring bank or by a development of payment application specialists on behalf of the bank/processor. These applications must implement the `Payment Service API`. This API allows the FPS to assess the capabilities of the payment service(s) installed on a device and present these capabilities back to users of the Payment Initiation API.
+Payment services are usually implemented by the acquiring bank or by a development of payment application specialists on behalf of the bank/processor. These applications also implement the `Payment Flow Service API`. Again the API allows FPS to assess the capabilities of the payment service(s) installed on a device and present these capabilities back to users of the Payment Initiation API.
 
-There is no limit on the number of payment service applications that can be installed on a device although in practice it is often the case that there will be only one. If more than one payment service is installed and a request sent to the FPS is capable of being processed by more than one of the services the FPS will present a selection dialog to the user/merchant allowing them to specify which payment service to use. Developers using the Payment Initiation API can force the use of a particular payment service by specifying the payment service ID when making the initial request. The payment service IDs are available via the Payment Initiation API.
+There is no limit on the number of payment service applications that can be installed on a device although in practice it is often the case that there will be only one. If more than one payment service is installed and a request sent to the FPS is capable of being processed by more than one of the services the FPS will present a selection dialog to the user/merchant allowing them to specify which payment service to use.
 
 ## The SDK
 
 This SDK consists of three separate APIs, each with an associated sample app;
 - `Payment Initiation API` - Provides general flow and system information and allows apps to initiate financial requests
-- `Flow Service API` - Provides an integration point for flow applications to be called throughout the POS journey
-- `Payment Service API` - Provides an integration point for payment processing services (usually implemented by acquirers/banks)
+- `Payment Flow Service API` - Provides an integration point for flow and payment processing services to be called throughout the flow
 
 ### Payment Initiation API
 

@@ -24,11 +24,10 @@ Please see [Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
 
 ## Components
 
-There are four relevant components for implementing a payment service.
+There are three relevant components for implementing a payment flow service of any kind.
 
-- PaymentServiceInfoProvider (mandatory)
-- PaymentCardReadingService (optional)
-- PaymentProcessingService (mandatory)
+- PaymentFlowServiceInfoProvider (mandatory)
+- BaseApiService (mandatory)
 - GenericRequestService (optional)
 
 ### PaymentServiceInfoProvider

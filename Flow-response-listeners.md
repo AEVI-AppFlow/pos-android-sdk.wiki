@@ -18,5 +18,26 @@ public class PaymentResponseListenerService extends BasePaymentResponseListenerS
     }
 }
 ```
+The service(s) should be registered in your manifest as normal and should include the correct intent filter
+
+```xml
+
+        <service
+            android:name=".PaymentResponseListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.flow.action.PAYMENT_RESPONSE"/>
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ResponseListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.aevi.sdk.flow.action.RESPONSE"/>
+            </intent-filter>
+        </service>
+```
+
 
 The `notifyResponse` method will be called at the end of a flow with the resulting `PaymentResponse` or `Response` object for the flow. A client will only be notified of responses that it initiated. Or in the case of a flow service the service will be notified only for requests that were passed to it during the flow.

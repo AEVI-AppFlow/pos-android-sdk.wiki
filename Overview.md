@@ -15,7 +15,7 @@ FPS maps a request to a flow via the flow name given in the request. Examples of
 Summary
 
 * Each "flow" consists of a number of "stages".
-* Acquirers, banks and payment processors can define any number of flows.
+* Acquirers, banks and payment processors can define any number of flows. These may be, generic or specific to an acquirer and/or AEVI enabled device.
 * Each "stage" of the flow can optionally execute a number of "flow services" (could be none). These applications can be enabled or disabled by the acquirer or merchant. The applications called will be setup via a configuration file in advance by the acquirer but certain stages may allow a choice of application. The apps available are installed on the AEVI enabled device or installed on any other connected AEVI enabled device on the users network.
 * Each "flow service" will process some data that has been sent to it and respond with its own data. The data sent between FPS and the flow service can be specific to that application but a set of common models is provided in this API to ensure interoperability between applications.
 

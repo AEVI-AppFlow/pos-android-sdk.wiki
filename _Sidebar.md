@@ -14,8 +14,7 @@
 * [General functions](general-functions)
 
 #### Service APIs
-* [Payment Service API](payment-service-api)
-* [Flow Service API](flow-service-api)
+* [Payment Flow Service API](payment-flow-service-api)
 
 #### Technical Details
 * [Technical Overview](technical-overview)

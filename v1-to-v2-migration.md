@@ -63,7 +63,12 @@ For payment service migration, note the following changes
 - `withManualEntrySupport()`
 - `withPrintsReceipts()` can now be set as additional data
 
-## Changes to requests
+## Initiation
+There is no longer a way to specify a `payment service` via an id as per before, as flow configs determine what applications are available for any flow and stage now.
+
+Due to the way Android works, in particular on Oreo and up, there is no guarantee that a response will be provide to the `initiatePayment` or `initiateRequest` subscribers. It is possible your activity or service will be forcibly killed by Android if it needs the memory for other applications, in which case the response sent by FPS will never reach the initiation app. For that reason, and to allow flow services to retrieve the final outcome, etc, we have defined [response listeners](https://github.com/Aevi-UK/pos-flow-sdk/wiki/Flow-response-listeners). At the time of writing it is optional, but it will be enforced before the release of v2 to ensure that the client receives the response. More to come on this.
+
+### Request -> flow mapping
 The way flows are managed has changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to pass the name of the flow that you want to initiate.
 
 There are two ways we expect this to work. In the first case, for most production scenarios, the POS apps will be aware of all the possible flows up-front and most likely hard code what they are. In the second case, for dev, testing, etc, the API can be used to map a type (so the function required) to a list of possible flows. For the most part, it will only be a single flow defined for any given type. See the PaymentInitiationSample for examples.

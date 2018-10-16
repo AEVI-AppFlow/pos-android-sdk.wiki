@@ -26,7 +26,7 @@ The service(s) should be registered in your manifest as normal and should includ
             android:name=".PaymentResponseListenerService"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.aevi.sdk.flow.action.PAYMENT_RESPONSE"/>
+                <action android:name="com.aevi.sdk.flow.action.PROCESS_PAYMENT_RESPONSE"/>
             </intent-filter>
         </service>
 
@@ -34,7 +34,7 @@ The service(s) should be registered in your manifest as normal and should includ
             android:name=".ResponseListenerService"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.aevi.sdk.flow.action.RESPONSE"/>
+                <action android:name="com.aevi.sdk.flow.action.PROCESS_RESPONSE"/>
             </intent-filter>
         </service>
 ```

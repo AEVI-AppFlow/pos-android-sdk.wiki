@@ -1,4 +1,4 @@
-The second version of these APIs contain some breaking changes that means you will have to adapt your application if it is currently integrated with the first version.
+The second version of these APIs contain some breaking changes that means you will have to adapt your application if it is currently integrated with the first version. As a general rule - review the samples if unsure about what to do.
 
 ## API structure
 The in v1 separate APIs `payment-service-api` and `flow-service-api` have been merged in this version into a new `payment-flow-service-api`.
@@ -19,9 +19,12 @@ There is no longer any need to define a service per stage, and the previous base
 
 This has been replaced with a new concept of "stage models", which are an independent components that can be created from both service and activity contexts and provide all the relevant functions specifically for that stage. See [PreFlowModel](https://github.com/Aevi-UK/pos-flow-sdk/blob/develop/payment-flow-service-api/src/main/java/com/aevi/sdk/pos/flow/stage/PreFlowModel.java) as an example. There is one of these defined for each stage.
 
-In addition, there is a new type of service, `ActivityProxyService`, that can be used to proxy _any_ request onto an activity for processing. This is to avoid the boilerplate services that exists purely to sit between FPS and an activity. The `ActivityProxyService` can be defined to handle any number of stages, and proxies requests on to activities with the relevant stage intent action. See [FlowServiceSample manifest](https://github.com/Aevi-UK/pos-flow-sdk/blob/develop/FlowServiceSample/src/main/AndroidManifest.xml#L31) for examples of how this is defined in the flow service sample (do note though that it is using a subclass of the API service to add function - this is not required).
+There is a new `BasePaymentFlowService` which can be extended for cases where processing should be service based. All that is required is that you override the correct method, like `onPreTransaction(PreTransactionModel)` and use the intent filter for that, and you will get a callback into that method when a request comes in. See [PaymentService](https://github.com/Aevi-UK/pos-flow-sdk/blob/develop/PaymentServiceSample/src/main/java/com/aevi/sdk/pos/flow/paymentservicesample/service/PaymentService.java) as an example of this.
+
+In addition, there is a new solution for processing requests in an activity via another new service, `ActivityProxyService`, that can be used to proxy _any_ request onto an activity. This is to avoid the boilerplate services that exists purely to sit between FPS and an activity. The `ActivityProxyService` can be defined to handle any number of stages, and proxies requests on to activities with the relevant stage intent action. See [FlowServiceSample manifest](https://github.com/Aevi-UK/pos-flow-sdk/blob/develop/FlowServiceSample/src/main/AndroidManifest.xml#L31) for examples of how this is defined in the flow service sample (do note though that it is using a subclass of the API service to add function - this is not required).
 
 The activities then add intent filters relevant for the stage it wants to handle, like `com.aevi.sdk.flow.action.PROCESS_PRE_TRANSACTION_IN_ACTIVITY`.
+
 
 ## Manifest changes
 ### Intent actions
@@ -29,19 +32,17 @@ All intent actions have been updated to be consistent and independent of product
 
 See https://github.com/Aevi-UK/pos-flow-sdk/blob/develop/flow-base-api/src/main/java/com/aevi/sdk/flow/constants/IntentActions.java for the full list of action names to use in the manifest now.
 
-In addition, there is now a new type of service, `ActivityProxyService`, that can be used to 
-
-
+Remember to update all your services and content providers or FPS won't find them.
 
 ### Payment services
 Payment services, as in services that support transaction processing, which previously used the `payment-service-api`, no longer needs to define the "configuration-authority" meta-data for the service that implements "com.aevi.sdk.pos.flow.action.PROCESS_PAYMENT".
 
 Instead, your applications needs to update the intent filter for the service info provider to
-`com.aevi.sdk.pos.flow.action.PaymentFlowServiceInfoProvider`
+`com.aevi.sdk.flow.action.PROVIDE_SERVICE_INFO`
 
 ### Flow services
 Flow services also need to update the intent action for their service info provider to
-`com.aevi.sdk.pos.flow.action.PaymentFlowServiceInfoProvider`
+`com.aevi.sdk.flow.action.PROVIDE_SERVICE_INFO`
 
 ## Service info providers
 As the APIs are merged, there is now also a single base service info provider that you need to extend from, and a single builder class to generate your service info.
@@ -65,9 +66,9 @@ For payment service migration, note the following changes
 ## Changes to requests
 The way flows are managed has changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to pass the name of the flow that you want to initiate.
 
-There are two ways we expect this to work. In the first case, for most production scenarios, the POS apps will be aware of all the possible flows up-front and most likely hard code what they are. In the second case, for dev, testing, etc, the API can be used to map a type (so the function required) to a list of possible flows. For the most part, it will only be a single flow defined for any given type.
+There are two ways we expect this to work. In the first case, for most production scenarios, the POS apps will be aware of all the possible flows up-front and most likely hard code what they are. In the second case, for dev, testing, etc, the API can be used to map a type (so the function required) to a list of possible flows. For the most part, it will only be a single flow defined for any given type. See the PaymentInitiationSample for examples.
 
 ## Various other model changes
 - PaymentStage enum is gone and replaced by the FlowStages string definitions
 - TransactionRequest.getPaymentStage() now getFlowStage() and returns a string instead
-- 
+- Basket and Customer are now first level citizens in Payment and TransactionRequest

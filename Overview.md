@@ -1,6 +1,6 @@
-The purpose of the POS Flow solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
+The purpose of the AEVI AppFlow solution is to provide merchants with flexible and powerful options for tailoring and shaping their point of sale experience. They can accomplish this by using whatever device(s) they want, adding any value added services relevant for that merchant and connecting to payment services of their choice to ultimately charge the customer.
 
-POS Flow enables applications to be called at different stages of the point of sale journey. What stages exist and what applications are called is down to the _flow_ applied to that particular request. The flow applied is determined by the type of the request, such as _sale_ or _reversal_.
+AppFlow enables applications to be called at different stages of the point of sale journey. What stages exist and what applications are called is down to the _flow_ applied to that particular request. The flow applied is determined by the type of the request, such as _sale_ or _reversal_.
 
 Below is a _simplified_ view of this solution.
 
@@ -24,14 +24,14 @@ If you are developing a VAA/POS app, you don't necessarily need to worry about t
 This is explained in more detail in the [Flow Service Documentation](Flow-Services) section.
 
 ## Applications
-There are three groups of applications in POS Flow
+There are three groups of applications in AppFlow
 * POS applications - the application used by the merchant to take orders and manage payments
 * Flow applications - the VAAs that can be called throughout the POS journey to provide services
 * Payment applications - the apps typically developed by (or on behalf of) the acquirer that transacts with the acquirer host
 
 ### POS applications
 
-POS applications are what the merchant/operator uses to input the details of a transaction, such as choosing items for a customer order or scanning item barcodes. In POS Flow, these applications use the `Payment Initiation API` to create payment requests for processing and receiving the result of that processing.
+POS applications are what the merchant/operator uses to input the details of a transaction, such as choosing items for a customer order or scanning item barcodes. In AppFlow, these applications use the `Payment Initiation API` to create payment requests for processing and receiving the result of that processing.
 
 POS applications have some influence over the flow itself, in that they can choose to enable or disable split, force a particular payment service to be used, pass token details, etc.
 

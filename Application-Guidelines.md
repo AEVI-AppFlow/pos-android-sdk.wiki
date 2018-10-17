@@ -1,6 +1,6 @@
 # Application guidelines
 
-This page covers some guidelines for how to implement your application to play well with how POS Flow is designed and provide a seamless experience for the merchant.
+This page covers some guidelines on how to implement your application for AppFlow to provide a seamless experience for the merchant.
 
 ## Application lifecycle
 Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks.

@@ -12,7 +12,7 @@ Please continue with the [Overview](overview) for more information.
 
 ## AppFlow Version 2
 
-> We are currently updating these libraries to v2 to include some important new functionality and changes. Please be aware that if you are evaluating AEVI AppFlow for you application you may want to also check out the changes that are forthcoming in the next release. See the [release/v2.0.0](https://github.com/AEVI-AppFlow/pos-android-sdk/tree/release/2.0.0) branch for the relevant changes. As a client/POS application there will be very few breaking changes for v2. But as a flow service or payment service there are important new APIs to conform to. For more details see our [migration guide here](v1-to-v2-migration)
+> We are currently updating these libraries to v2 to include some important new functionality and changes. Please be aware that if you are evaluating AEVI AppFlow for you application you may want to also check out the changes that are forthcoming in the next release. See the [release/v2.0.0](https://github.com/AEVI-AppFlow/pos-android-sdk/tree/release/2.0.0) branch for the relevant changes. As a client/POS application there will be very few breaking changes for v2. But as a flow service or payment service there are important new APIs to conform to. For more details see our [migration guide here](v1-to-v2-migration). Do note however that the version of FPS, the Flow Processing Service, available for download on the wiki is NOT compatible with these new APIs.
 
 
 ### Terminology

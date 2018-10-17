@@ -6,7 +6,7 @@ POS Flow is not a direct replacement for this API as it is much broader than tha
 
 ## Existing v2 API applications
 
-POS Flow provides full compatibility support for existing applications that are integrated with the v2 APIs. This means that a v2 VAA can still initiate payments as per before, and v2 Payment Apps
+AppFlow provides full compatibility support for existing applications that are integrated with the v2 APIs. This means that a v2 VAA can still initiate payments as per before, and v2 Payment Apps
 can still accept request and process payments as per before.
 
 There are however a few gotchas;
@@ -55,10 +55,10 @@ For payment apps that do not wish to support the separate card reading step, the
 
 ### VAAs / POS apps
 
-The complexity of migration for VAAs / POS apps depend on whether they want to support split scenarios via POS Flow. For non-split scenarios, the migration to POS Flow is _fairly_ straightforward. To add support for split as well does however make the process fairly complex.
+The complexity of migration for VAAs / POS apps depend on whether they want to support split scenarios via AppFlow. For non-split scenarios, the migration to POS Flow is _fairly_ straightforward. To add support for split as well does however make the process fairly complex.
 
 For non-split scenarios, the main differences from a POS app point of view are,
-* Unbound request/transaction types - POS Flow supports custom request and transaction types
+* Unbound request/transaction types - AppFlow supports custom request and transaction types
 * Monetary representation is in subunit form via a `long` instead of `BigDecimal`
 * Native basket support
 * Native customer details support

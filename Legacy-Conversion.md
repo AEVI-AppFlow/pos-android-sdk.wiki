@@ -1,4 +1,4 @@
-The POS Flow API is a completely new API provided by AEVI. It can be used on a single device at the same time as the original AEVI Public SDK if the applications installed on the device support it. However, there are times when you may be required to convert between calls to the new POS Flow API and the original v2 API. Usually this involves converting transaction references from one API to the other. The two scenarios to and from the v2 API are described here.
+The AppFlow API is a completely new API provided by AEVI. It can be used on a single device at the same time as the original AEVI Public SDK if the applications installed on the device support it. However, there are times when you may be required to convert between calls to the new AppFlow API and the original v2 API. Usually this involves converting transaction references from one API to the other. The two scenarios to and from the v2 API are described here.
 
 ## Conversion of references from AEVI Public SDK v2 requests
 
@@ -19,7 +19,7 @@ public class Converter {
 
 ```
 
-POS Flow `preAuthCompletions` also require the amount to be specifically set. If you would like to obtain the amount directly from a previous`TransactionResult` the following code can be used to obtain it.
+AppFlow `preAuthCompletions` also require the amount to be specifically set. If you would like to obtain the amount directly from a previous`TransactionResult` the following code can be used to obtain it.
 
 ```java
 
@@ -61,9 +61,9 @@ POS Flow `preAuthCompletions` also require the amount to be specifically set. If
 
 ```
 
-## Conversion of references from POS Flow requests
+## Conversion of references from AppFlow requests
 
-Conversely for example to VOID/REVERSE a completion transaction performed via the POS Flow API you must include the references into the v2 `ReversalRequest`.
+Conversely for example to VOID/REVERSE a completion transaction performed via the AppFlow API you must include the references into the v2 `ReversalRequest`.
 
 A `TransactionReferences` object can be obtained as below.
 

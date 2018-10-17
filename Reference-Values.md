@@ -1,6 +1,6 @@
 As outlined elsewhere in the documentation, the API models intentionally use flexible data types (Strings, etc) rather than rigid ones (such as enums). This is to avoid limitations and restrictions and to support cases where third party applications have define a private/internal API/contract for proprietary data.
 
-This page contains a list of reference keys and values. These are not defined in the APIs themselves to ensure that the latest information can always be found online without requiring updates to APIs and apps. They are however currently part of a separate library called `api-constants`.
+This page contains a list of reference keys and values. These are not defined in the APIs themselves to ensure that the latest information can always be found online without requiring updates to APIs and apps. They are however currently part of a separate library called [api-constants](https://github.com/AEVI-AppFlow/api-constants).
 
 Although AEVI does not force nor restrict what keys or values are used by applications, developers _should_ always look to this for commonly used values to ensure consistency with other applications.
 

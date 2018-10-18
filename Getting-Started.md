@@ -25,9 +25,9 @@ If you are migrating from the AEVI v2 Simple Payment API, please see the below g
 - [Legacy API Support](legacy-apis)
 - [Legacy Conversion](legacy-conversion)
 
-## Flow services
+## Value added services
 
-If you are developing a flow service, it is key you understand how the flows are defined, configured and executed.
+If you are developing a value added flow service, it is key you understand how the flows are defined, configured and executed.
 
 Recommended reading, in order;
 - [Technical Overview](technical-overview)
@@ -41,9 +41,9 @@ In addition, it is useful, but not mandatory, to understand how the flows are co
 - [Configuration](configuration)
 - [Configuration Providers](configuration-provider)
 
-## Payment services
+## Payment applcations
 
-If you are developing a payment service (for processing payments), you can generally focus on the payment service steps only and not worry too much about how the flows work.
+If you are developing a payment application (for processing payments), you can generally focus on the payment service steps only and not worry too much about how the flows work.
 
 Recommended reading, in order;
 - [Technical Overview](technical-overview)

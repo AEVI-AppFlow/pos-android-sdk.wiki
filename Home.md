@@ -6,13 +6,9 @@ AEVI does this via providing a `Marketplace` that allows acquirers and merchants
 
 This project describes the SDK that enables third party developers to build various types of applications that interact with merchants and customers at different stages of the point-of-sale flow.
 
-For those of you who have existing integrations with the AEVI v2 Payment API to initiate payments on a device, please see [Legacy API support](Legacy-APIs) for information on compatibility and migration.
+For those of you who have existing integrations with the AEVI Public SDK Simple Payment API to initiate payments on a device, please see [Legacy API support](Legacy-APIs) for information on compatibility and migration.
 
 Please continue with the [Overview](overview) for more information.
-
-> **POS Flow is being renamed to AEVI AppFlow**
-
-> **We are also in the process of upgrading the API from v1 to v2. This documentation is in the process of being updated. Please bear with us while we update it**
 
 ### Terminology
 

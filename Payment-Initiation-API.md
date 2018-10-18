@@ -4,7 +4,7 @@ The API also provides access to a number of [general functions](Payment-Initiati
 
 ## Javadocs
 
-[Javadocs](https://github.com/Aevi-UK/pos-flow-sdk/wiki/javadocs)
+[Javadocs](https://github.com/Aevi-AppFlow/pos-android-sdk/wiki/javadocs)
 
 ## Samples
 
@@ -25,36 +25,85 @@ The main entry point to the API is via the `PaymentApi` class. From here you can
 
 # PaymentClient functions
 
-* [Querying for payment services](#querying-for-payment-services)
-* [Initiate payments](#initiate-payments)
-* [Initiate other financial requests](#initiate-financial-requests)
+* [Querying for information](#querying-for-information)
+* [Initiate flow](#initiate-flow)
 * [Subscribe to status updates](#subscribe-to-status-updates)
+* [Subscribe to system events](#subscribe-to-system-events)
 
-## Querying for payment services
+## Querying for information
 
-There may be zero to multiple payment services available to handle any given request. The system performs filtering against the payment services based on the request data. However, it is highly advisable that your application checks what is supported beforehand to ensure the best possible experience for the merchant and customers.
+There are various pieces of information available that will impact what kind of flows can be initiated and what data can be defined in the request.
 
-Each payment service exposes a `PaymentServiceInfo` object that contains all the relevant information on what that payment service supports. You can query the system for all installed payment services and perform lookups against them as a whole, or as individual services.
+The `PaymentSettings` model exposes useful information such as
 
-> To query for installed payment services and their capabilities
+* Information about installed flow services
+* Flow configurations
+* FPS settings
+
+> To query for payment settings
 
 ```java
-paymentClient.getPaymentServices()
-    .subscribe(new Consumer<PaymentServices>() {
+paymentClient.getPaymentSettings()
+    .subscribe(new Consumer<PaymentSettings>() {
         @Override
-         public void accept(PaymentServices paymentServices) throws Exception {
+         public void accept(PaymentSettings paymentSettings) throws Exception {
              // ...
          }
 });
 ```
 
-This will help you determine what is and what isn't supported, such as currencies, transaction types, etc. Please look at the Javadocs for full list of available information.
+### Payment flow services
+Via `paymentSettings.getPaymentFlowServices()`, you can query for collated information across all flow services, or from a specific flow service
 
-You can optionally specify what payment service you want to direct your payment request at by setting `paymentServiceId` in the `Payment` using the `id` from the relevant `PaymentServiceInfo` instance.
+* Supported currencies
+* Supported payment methods
+* Custom request types
+* The functions of a flow service
+    * What stages it supports 
+    * Whether it can update amounts
+    * Whether it can pay amounts
+    * And much more...
 
-Note that if you specify a payment service that does not support your request, the request will fail with an error. If you don't specify a payment service, the processing service will filter the available services based on the request and either choose one automatically or let the merchant decide via a popup.
+This, in combination with the information from the next section, will help you determine what is possible on any given device.
 
-## Initiate payments
+### Flow configurations
+The `FlowConfigurations` model returned via `paymentSettings.getFlowConfigurations()` exposes information about all the active flows in FPS.
+
+The flow configurations single-handedly determine what functions are available for a client application, such as whether refund is supported or whether a sale can be split or not. These flow configurations are generally defined by AEVI and/or the acquirer/bank to match the requirements for the environment in which they will be used.
+
+It is assumed that most client applications have a particular range of function it supports. The API here is tailored for this, and allowing the client to
+
+* Check whether a given flow type (such as "sale") is supported
+* Get the defined flows for that flow type (can be zero to many)
+* Check what stages are defined for a given flow
+* Etc...
+
+It is also possible to get or stream all the available flow configs and perform Rx filtering on these to get the results required.
+
+### FPS Settings
+FPS, the Flow Processing Service, can to some extent be configured by acquirers and/or merchants.
+
+Examples of such settings are
+
+* Various timeouts relating to flow execution
+* Feature toggles (such as currency conversion, multi-device, etc)
+* UI theming, show/hide controls, etc
+
+These settings can be retrieved via `paymentSettings.getFpsSettings()`.
+
+## Initiate a flow
+There are two ways to initiate a flow via `PaymentClient`.
+
+* `initiatePayment(Payment payment)`
+* `initiateRequest(Request request)`
+
+The distinction between a `Payment` and a `Request` comes down to that in the case of `Payment`, some client-defined amount of money is being transferred as a result of it. Examples are sale (aka purchase), refund, pre-authorisation, etc. These all involve money being moved from one entity to another - customer to merchant or vice versa, as defined by the client application. The `Payment` model is quite well-defined to support such use cases, which are the foundation of any POS environment.
+
+On the other hand, in the world of point of sale and payments, there are various other functions that do not meet the critera above, such as tokenisation, batch closure, receipt or printing requests, reversals/voids, etc. There are a wide range of general and bespoke functions that a client app may need to initiate based on the environment it is built for.
+
+In order to support such a wide range of different types of functions, the `Request` / `Response` model pair was created to allow for fully custom data being passed in either direction. What data is relevant for any given request is defined by its _request type_.
+
+
 
 ### Building a request
 

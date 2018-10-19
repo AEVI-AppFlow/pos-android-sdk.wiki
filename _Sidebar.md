@@ -8,13 +8,20 @@
 * [Reference Values](reference-values)
 * [API Utilities](api-utilities)
 
-#### Client APIs
-* [Payment Initiation API](payment-initiation-api)
-* [Flow response listeners](flow-response-listeners)
-* [General functions](general-functions)
+#### Developing POS applications
+* [Getting Started](getting-started-pos)
+* [Implementing POS apps](pos-api-integration)
+* [Flow Response Listeners](flow-response-listeners)
 
-#### Service APIs
-* [Payment Flow Service API](payment-flow-service-api)
+#### Developing VAAs - Value added flow services
+* [Getting Started](getting-started-vaa)
+* [Intro To Payment Flow Service API](payment-flow-service-api-intro)
+* [Implementing Value Added Flow Services](vaa-api-integration)
+
+#### Developing Payment applications
+* [Getting Started](getting-started-payment)
+* [Intro To Payment Flow Service API](payment-flow-service-api-intro)
+* [Implementing Payment Apps](payment-api-integration)
 
 #### Technical Details
 * [Technical Overview](technical-overview)

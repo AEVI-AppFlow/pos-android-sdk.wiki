@@ -62,6 +62,9 @@ private void sendResponseAndFinish(FlowResponse response) {
     }
 ```
 
+#### Starting third party activities from your flow service
+TODO - thiiis caaaan be problemaaaatic
+
 ### Handling time outs and cancellations
 
 If your application does not respond within the time out limit or the merchant decides to skip your application or cancel the transaction, your service will receive a call to the `finish()` method.

@@ -41,7 +41,7 @@ In addition, it is useful, but not mandatory, to understand how the flows are co
 - [Configuration](configuration)
 - [Configuration Providers](configuration-provider)
 
-## Payment applcations
+## Payment applications
 
 If you are developing a payment application (for processing payments), you can generally focus on the payment service steps only and not worry too much about how the flows work.
 

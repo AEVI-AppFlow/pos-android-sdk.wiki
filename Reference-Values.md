@@ -6,6 +6,8 @@ Although AEVI does not force nor restrict what keys or values are used by applic
 
 If something you consider as common or general is missing here, please raise a ticket for it.
 
+NOTE: This page is incomplete at this stage. We are working on finalising it for the next release (v2) of the APIs.
+
 ## Request types
 
 Type | Description
@@ -119,10 +121,7 @@ to provide additional data if required.
 
 ## Generic requests
 
-### Tokenisation
-
-
-### Reversal
+TODO - This will be defined for v2 release.
 
 ### 
 

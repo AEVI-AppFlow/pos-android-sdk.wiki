@@ -89,5 +89,26 @@ Please see [Payment Flow Service API Documentation](Payment-flow-Service-api) fo
 * See the `PaymentServiceSample` for a sample application using this API to take a payment.
 
 
+## Design philosophy
 
+AppFlow has been designed with maximum flexibility in mind to ensure that the APIs do not limit what can be done. This is reflected via the generic `Request` and `Response` approach, the use of string constants as opposed to enums in the majority of cases and the ability to pass any custom or bespoke data via the `AdditionalData` fields in the various API models. The cost of all this flexibility is that it can sometimes be hard to know what data to provide for a request or expect from a response.
 
+### Data representations
+
+It should be noted that although the APIs define POJOs for client apps to use, all data is represented as JSON. The POJOs are serialised to JSON whenever it is passed between applications and the system itself is mainly concerned with JSON structures.
+
+### Languages
+
+The APIs are primarily Java based, but as the underlying representation is JSON there is no real language restriction from a system point of view.
+
+Kotlin is implicitly supported due to its interoperability with Java.
+
+Javascript is on the roadmap.
+
+Other languages (compatible with the JVM) can be supported but may require a translation layer on the client side.
+
+### Technologies
+
+These APIs make extensive use of reactive (Rx) based principles. Therefore in the case of the Java API it makes heavy use of the RxJava library.
+
+To read more about Rx principles and the RxJava library itself see [the documentation here](https://github.com/ReactiveX/RxJava). For the remainder of this documentation it is assumed that the reader is familiar with asynchronous and event-based programming using observable streams.

@@ -1,6 +1,33 @@
 # Application guidelines
 
-This page covers some guidelines for how to implement your application to play well with how POS Flow is designed and provide a seamless experience for the merchant.
+This page covers some guidelines for how to implement your application to work well with AppFlow and to provide a seamless and consistent experience for the merchant.
+
+## ProGuard
+If you are using proguard to obfuscate your application you will need to ensure that the AEVI classes are not processed as AppFlow makes use of JSON serialisation and deserialisation for API models.
+
+This can be done simply by including the following in your ProGuard file
+
+```text
+
+-dontwarn com.aevi.payment**
+-keep class com.aevi.payment** { *; }
+
+-dontwarn com.aevi.printing**
+-keep class com.aevi.printing** { *; }
+
+-dontwarn com.aevi.print**
+-keep class com.aevi.print** { *; }
+
+-dontwarn com.aevi.sdk**
+-keep class com.aevi.sdk** { *; }
+
+-dontwarn com.aevi.util.json**
+-keep class com.aevi.util.json** { *; }
+
+-dontwarn com.aevi.android.rxmessenger**
+-keep class com.aevi.android.rxmessenger** { *; }
+
+```
 
 ## Application lifecycle
 Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks.

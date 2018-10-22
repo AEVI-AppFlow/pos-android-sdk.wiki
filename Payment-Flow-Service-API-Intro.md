@@ -1,10 +1,10 @@
-## Defining the payment stage entry points
+Please make sure you have read the [Flow Stages](flow-stages) page before continuing on here.
 
-Please make sure you have read the [Flow Stages](flow-stages) so that you are aware of the available stages.
+## Defining the payment stage entry points
 
 Depending on the needs and requirements of your application, there are different approaches to defining your entry points for your service to be called.
 
-If your service supports multiple stages, of which some will require user interaction and some will be handled without (and hence no activity being shown for that case), the best option is to extend `BasePaymentFlowService`, which gives you callbacks into a service for each stage and gives you full freedom to choose how to handle that request.
+If your service supports multiple stages where the majority can be handled without presenting a UI, the best option is to extend `BasePaymentFlowService`, which gives you callbacks into a service for each stage and gives you full freedom to choose how to handle that request.
 
 If on the other hand all your request handling involves user interaction, looking at the `ActivityProxyService` to delegate straight to your activities might be a better option.
 
@@ -136,3 +136,11 @@ See `BaseGenericService` and `BasePostGenericService` for base classes specifica
 | `POST_FLOW` | `com.aevi.sdk.flow.action.PROCESS_POST_FLOW` | `PostFlowModel`|
 | `GENERIC` | `com.aevi.sdk.flow.action.PROCESS_GENERIC` | `GenericModel`|
 | `POST_GENERIC` | `com.aevi.sdk.flow.action.PROCESS_POST_GENERIC` | `PostGenericModel`|
+
+## Undoing your augmentation
+
+Due to the nature of services getting called in sequence, where an outcome is determined somewhere in the middle, it is possible that a flow will be cancelled, declined or otherwise aborted before it is successfully completed. This means that any action you performed at a stage early in the flow, like using a customers loyalty points for a purchase, is now invalid.
+
+To mitigate this and allow a flow service to undo previously made changes, AppFlow supports _response listeners_, which is a separate entry point into your application to which a `PaymentResponse` or `Response` is passed so that your application can review the outcome.
+
+See [Flow Response Listeners](flow-response-listeners) for more information.

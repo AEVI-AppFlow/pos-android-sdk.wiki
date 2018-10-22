@@ -54,6 +54,7 @@ And the builder to use is `PaymentFlowServiceInfoBuilder`.
 ### Changes to service info data
 - `withSupportedRequestTypes()` has been replaced with `withCustomRequestTypes()` and a service now _only_ defines bespoke request types, if any. Example like `showLoyaltyBalance`, etc which is bespoke to a particular app.
 - `withSupportedTransactionTypes()` has been removed (flow configs now determine types)
+- `withPaymentMethods()` replaced by `withCanPayAmounts(boolean, paymentMethods)`
 - Support to set any custom / arbitrary data via `withAdditionalInfo()`
 
 For payment service migration, note the following changes

@@ -144,3 +144,6 @@ Due to the nature of services getting called in sequence, where an outcome is de
 To mitigate this and allow a flow service to undo previously made changes, AppFlow supports _response listeners_, which is a separate entry point into your application to which a `PaymentResponse` or `Response` is passed so that your application can review the outcome.
 
 See [Flow Response Listeners](flow-response-listeners) for more information.
+
+## Service lifecycle
+blarp

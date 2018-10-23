@@ -44,6 +44,14 @@ public class PaymentFlowServiceInfoProvider extends BasePaymentFlowServiceInfoPr
 
 ```
 
+The following fields are mandatory for VAAs
+
+* Vendor
+* Display name
+* withCanPayAmounts() - If you provide any form of payment method or apply discounts to baskets
+* withCanAdjustAmounts() - If you add amounts, like tip, fees, charity, tax, etc
+
+
 This then needs to be exposed in the application manifest.
 
 ```xml

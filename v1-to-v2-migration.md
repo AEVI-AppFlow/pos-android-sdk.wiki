@@ -32,7 +32,7 @@ The activities then add intent filters relevant for the stage it wants to handle
 ### Intent actions
 All intent actions have been updated to be consistent and independent of product name.
 
-See https://github.com/Aevi-UK/pos-flow-sdk/blob/release/2.0.0/flow-base-api/src/main/java/com/aevi/sdk/flow/constants/IntentActions.java for the full list of action names to use in the manifest now.
+See [IntentActions](https://github.com/Aevi-UK/pos-flow-sdk/blob/release/2.0.0/flow-base-api/src/main/java/com/aevi/sdk/flow/constants/IntentActions.java) for the full list of action names to use in the manifest now.
 
 Remember to update all your services and content providers or FPS won't find them.
 

@@ -1,5 +1,7 @@
 The second version of these APIs contain some breaking changes that means you will have to adapt your application if it is currently integrated with the first version. As a general rule - review the samples if unsure about what to do.
 
+**NOTE** - This guide is just an overview of the changes made. Once v2 is released, the wiki will be updated to reflect how v2 works in much more detail.
+
 ## API structure
 The in v1 separate APIs `payment-service-api` and `flow-service-api` have been merged in this version into a new `payment-flow-service-api`.
 

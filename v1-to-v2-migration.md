@@ -2,6 +2,8 @@ The second version of these APIs contain some breaking changes that means you wi
 
 **NOTE** - This guide is just an overview of the changes made. Once v2 is released, the wiki will be updated to reflect how v2 works in much more detail.
 
+_Updated to 2.0.0-RC2_
+
 ## API structure
 The in v1 separate APIs `payment-service-api` and `flow-service-api` have been merged in this version into a new `payment-flow-service-api`.
 
@@ -51,11 +53,12 @@ As the APIs are merged, there is now also a single base service info provider th
 
 `public class SampleServiceInfoProvider extends BasePaymentFlowServiceInfoProvider`
 
-And the builder to use is `PaymentFlowServiceInfoBuilder`.
+And the builder to use now for all flow services is `PaymentFlowServiceInfoBuilder`.
 
-### Changes to service info data
-- `withSupportedRequestTypes()` has been replaced with `withCustomRequestTypes()` and a service now _only_ defines bespoke request types, if any. Example like `showLoyaltyBalance`, etc which is bespoke to a particular app.
-- `withSupportedTransactionTypes()` has been removed (flow configs now determine types)
+### Changes to service info builder
+- `withSupportedRequestTypes()` and `withSupportedTransactionTypes()` have been replaced by the two methods below
+- New method `withCustomRequestTypes()` that allows any flow service to define custom/bespoke request types, if any. Example is `showLoyaltyPointsBalance` from the samples. Should not be called unless there are custom types.
+- New method `withSupportedFlowTypes()` allows a flow service to report which of the pre-defined flow types are supported, if any. See [Request Types](request-types) for more info.
 - `withPaymentMethods()` replaced by `withCanPayAmounts(boolean, paymentMethods)`
 - Support to set any custom / arbitrary data via `withAdditionalInfo()`
 
@@ -72,9 +75,9 @@ There is no longer a way to specify a `payment service` via an id as per before,
 Due to the way Android works, in particular on Oreo and up, there is no guarantee that a response will be provide to the `initiatePayment` or `initiateRequest` subscribers. It is possible your activity or service will be forcibly killed by Android if it needs the memory for other applications, in which case the response sent by FPS will never reach the initiation app. For that reason, and to allow flow services to retrieve the final outcome, etc, we have defined [response listeners](https://github.com/Aevi-UK/pos-flow-sdk/wiki/Flow-response-listeners). At the time of writing it is optional, but it will be enforced before the release of v2 to ensure that the client receives the response. More to come on this.
 
 ### Request -> flow mapping
-The way flows are managed has changed in order to improve its flexibility. This means that rather than passing a transaction type to the `PaymentBuilder` or a `request type` to the `Request`, you now need to pass the name of the flow that you want to initiate.
+The way flows are managed has changed in order to improve its flexibility. The previous `withTransactionType()` method in `PaymentBuilder` has been replaced by two new methods - `withPaymentFlow(String flowType)` and `withPaymentFlow(String flowType, String flowName)`. This is due to new support for multiple flows per type. A client can still set the type only and FPS will map that to available flows, which will only be one match in the majority of cases. In cases where there is more than one flow per type, a runtime selection dialog will be presented to allow the merchant/operator to choose. 
 
-There are two ways we expect this to work. In the first case, for most production scenarios, the POS apps will be aware of all the possible flows up-front and most likely hard code what they are. In the second case, for dev, testing, etc, the API can be used to map a type (so the function required) to a list of possible flows. For the most part, it will only be a single flow defined for any given type. See the PaymentInitiationSample for examples.
+For development, testing, prototyping, etc, setting the type only is the best approach. However, for production scenarios it is generally recommended to also explicitly specify the flow to use. In most acquirer environments the defined flows will be known up front and that information is provided to all developers.
 
 ## Various other model changes
 - PaymentStage enum is gone and replaced by the FlowStages string definitions

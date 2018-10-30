@@ -213,7 +213,7 @@ paymentClient.subscribeToStatusUpdates(request.getId()).subscribe(new Consumer<R
 ## PaymentResponse
 The response to a `Payment` is returned in the form of a `PaymentResponse` object.
 
-To investigate the outcome of the request, you can call `response.getOutcome()`. This will return a `PaymentRequest.Outcome` value that can be;
+To investigate the outcome of the request, you can call `response.getOutcome()`. This will return a `PaymentResponse.Outcome` value that can be;
 - FULFILLED - This essentially means success - in that the amounts defined in the request has been charged successfully
 - PARTIALLY_FULFILLED - This means that parts of the amounts were successfully charged, but not all of it. See further down for more info.
 - FAILED - No money was charged. See the FailureReason for more info (below).

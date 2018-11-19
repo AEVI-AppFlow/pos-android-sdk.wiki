@@ -22,5 +22,6 @@ Below are some acronyms that will be used throughout the documentation.
 - POS : Point of Sale
 - VAA : Value Added Application (3rd party application)
 - VAS : Value Added Service (Essentially same as VAA)
+- FPS : Flow Processing Service (Implements the AppFlow APIs)
 - DMS : Device Management Service
 - SDK : Software Development Kit

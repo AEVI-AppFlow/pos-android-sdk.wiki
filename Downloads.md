@@ -5,6 +5,8 @@ There are a few different components relevant for anyone who wants to test AppFl
 
 If any of these components changes, a new `developer bundle` will be created and published to this page for downloads. In the table below you can see what versions of each component is and what API version they are integrated with.
 
+The first official bundle with AppFlow v2 is `v6` (v1 - v5 were internal releases).
+
 | Bundle | FPS | Config Provider | API + Samples |
 | ------- | --- | -------------- | ------- |
 | [v6](downloads/AppFlow-Developer-Bundle-v6.zip)      | 2.0.0 | 1.0.0       | 2.0.0 |

@@ -7,5 +7,5 @@ If any of these components changes, a new `developer bundle` will be created and
 
 | Bundle | FPS | Config Provider | API + Samples |
 | ------- | --- | -------------- | ------- |
-| v6      | 2.0.0 | 1.0.0       | 2.0.0 |
+| [v6](downloads/AppFlow-Developer-Bundle-v6.zip)      | 2.0.0 | 1.0.0       | 2.0.0 |
 

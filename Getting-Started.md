@@ -1,54 +1,25 @@
-AEVI AppFlow is a fairly extensive SDK, targeting three different groups of applications. Depending on what application you are intending to develop, this page will help you navigate the documentation in the most efficient manner.
+This page is intended to help developers find the relevant documentation for the type of application they are developing.
 
-Please ensure you have read the [Introduction](home) and [Overview](overview) before progressing here.
+Please ensure you have read the [Introduction](home) and [Overview](overview) before progressing here. You may also want to read about [requests and data](requests-and-data-introduction) to understand what types of requests are supported and what data is relevant.
 
-**Important** - If you are proguarding your application, please make sure you read [Proguard advice](proguard).
-
-These APIs make extensive use of reactive programming patterns via RxJava. If you have never used any of the Rx frameworks before, please take your time to read about it [here](https://github.com/ReactiveX/RxJava) and [here](https://github.com/ReactiveX/RxAndroid). A simple Google search will provide many other useful resources to learn how to use these tools effectively. See the samples for basic usage.
+**Important** - You need to read the [Application Guidelines](application-guidelines) to ensure that your applications work correctly with AppFlow.
 
 ## Pre-requisites
 
-Before developing with any applications you will need to obtain and install the latest release of the AEVI Flow Processing Service (FPS). [The instructions for this can be found here](fps-installation)
+Before developing with any applications you will need to obtain and install the AEVI AppFlow components. The instructions and service application downloads can be found [here](downloads).
 
-## POS applications
+If your application is currently integrated with the first version of AppFlow, please see [Migration From V1](migration-from-v1) for details on how to update to v2.
 
-If you are developing a POS application, you don't necessarily need to understand the details of how flow services and payment services works. The key is to understand how to initiate payments and requests, and how to deal with the responses from that.
+## Next
 
-Recommended reading, in order;
-- [Technical Overview](technical-overview)
-- [Payment Initiation API](payment-initiation-api)
-- [Application Guidelines](application-guidelines)
-- [Javadocs](javadocs)
-- [Reference Values](reference-values)
+### Client/POS applications
 
-If you are migrating from the AEVI v2 Simple Payment API, please see the below guides.
-- [Legacy API Support](legacy-apis)
-- [Legacy Conversion](legacy-conversion)
+See [Implementing POS apps](implementing-pos-apps).
 
-## Flow services
+### Value added services
 
-If you are developing a flow service, it is key you understand how the flows are defined, configured and executed.
+See [Implementing Flow Services](implementing-flow-services) and then follow links for further reading.
 
-Recommended reading, in order;
-- [Technical Overview](technical-overview)
-- [Flow Services](flow-services)
-- [Flow Service API](flow-service-api)
-- [Application Guidelines](application-guidelines)
-- [Javadocs](javadocs)
-- [Reference Values](reference-values)
+### Payment applications
 
-In addition, it is useful, but not mandatory, to understand how the flows are configured in the first place;
-- [Configuration](configuration)
-- [Configuration Providers](configuration-provider)
-
-## Payment services
-
-If you are developing a payment service (for processing payments), you can generally focus on the payment service steps only and not worry too much about how the flows work.
-
-Recommended reading, in order;
-- [Technical Overview](technical-overview)
-- [Payment Services](payment-services)
-- [Payment Service API](payment-service-api)
-- [Application Guidelines](application-guidelines)
-- [Javadocs](javadocs)
-- [Reference Values](reference-values)
+See [Implementing Flow Services](implementing-flow-services) and then follow links for further reading.

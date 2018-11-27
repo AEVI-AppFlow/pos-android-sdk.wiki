@@ -1,33 +1,65 @@
 #### [Introduction](home)
 #### [Overview](overview)
 #### [Getting Started](getting-started)
-#### [FPS Installation](fps-installation)
 
-#### General information
+#### General Information
+* [Downloads](downloads)
 * [Javadocs](javadocs)
+* [Migration From V1](migration-from-v1)
+
+#### Requests & Data
+* [Introduction](requests-and-data-introduction)
+* [Request Types](request-types)
+  * [Sale](sale)
+  * [Refund](refund)
+  * [Pre-authorisation](preauthorisation-and-completion)
+  * [Tokenisation](tokenisation)
+  * [Reversal/Void](reversal)
+  * [Batch Close](batch-close)
+  * [Receipts](receipts)
+* [Status Updates](status-update-flows)
 * [Reference Values](reference-values)
-* [API Utilities](api-utilities)
+* [Data By Use Case](use-case-driven-data)
+* [Bespoke Data](bespoke-data)
 
-#### Client APIs
-* [Payment Initiation API](payment-initiation-api)
+#### Developing POS apps
+* [Implementing POS apps](implementing-pos-apps)
+* [Handling Responses](handle-responses)
+* [Handling Errors](handling-errors)
+* [Subscribe To Events](events-subscription)
 
-#### Service APIs
-* [Payment Service API](payment-service-api)
-* [Flow Service API](flow-service-api)
+#### Developing Value Added Apps
+* [Implementing Flow Services](implementing-flow-services)
+* [Value Added Specifics](implementing-value-added-services)
+* [Split App Guidelines](split-considerations)
+* [Receipt App Guidelines](receipt-considerations)
+* [Initiate A Flow](initiate-a-flow-as-vaa)
 
-#### Technical Details
-* [Technical Overview](technical-overview)
-* [Legacy API Support](legacy-apis)
-* [Legacy Conversion](legacy-conversion)
+#### Developing Payment Apps
+* [Implementing Flow Services](implementing-flow-services)
+* [Payment App Specifics](implementing-payment-apps)
+
+#### AppFlow Concepts
+* [Flow Configurations](flow-configurations)
+* [Flow Stages](flow-stages)
+* [Intro To Payment Apps](intro-to-payment-apps)
+* [Transactions](transactions)
+* [Dealing With Amounts](dealing-with-amounts)
+
+#### Technical Deep Dives
+* [Flow Response Listeners](flow-response-listeners)
 * [Application Filtering](app-filtering)
-* [Flow Services](flow-services)
-* [Payment Services](payment-services)
-* [Proguard](proguard)
+* [Handling Card Tokens](handling-card-tokens)
+* [AdditionalData How To](additional-data-how-to)
 
-#### Support and guidelines
+#### Support & Guidelines
 * [Application Guidelines](application-guidelines)
+* [Troubleshooting](troubleshooting)
 * [Support](support)
 
-#### Configuration
-* [Configuration](configuration)
-* [Configuration Provider](configuration-provider)
+#### Implementation Checklists
+* [POS App Checklist](pos-app-checklist)
+* [Flow Service Checklist](flow-service-checklist)
+
+#### References & Dependencies
+* [API Dependencies](api-dependencies)

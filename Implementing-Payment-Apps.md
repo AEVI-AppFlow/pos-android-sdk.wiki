@@ -1,0 +1,184 @@
+This page provides details on how to write payment applications for AppFlow via integrating with the *Payment Flow Service API*.
+
+In order to develop a payment app, it is important to understand the various steps a payment goes through from initiation to completion and what data is passed between them at the various stages.
+
+This guide will, together with JavaDocs and sample apps, provide you with a complete overview of this.
+
+# References
+
+For API docs, please see [Javadocs](javadocs).
+
+Please see the `Payment Service Sample` as an example of how to use the API as a payment application.
+
+# Pre-requisites
+It is assumed that the [Overview](overview) has already been read.
+
+Recommended reading, in order;
+- [Intro to Payment Apps](intro-to-payment-apps)
+- [Implementing Flow Services](implementing-flow-services)
+- [Flow Stages](flow-stages)
+- [Application Guidelines](application-guidelines)
+- [Reference Values](reference-values)
+
+You may also find these useful, but not mandatory for payment app development.
+- [Flow Configurations](flow-configurations)
+
+## Components
+
+There are two relevant components for implementing a payment application of any kind.
+
+- A content provider informing FPS and clients app what your application supports 
+- One (or more) service(s) processing financial requests and optionally supporting a separate payment card reading stage
+
+## Exposing service info
+
+In order to let the system and other applications know what your payment application supports, you need to implement and register a subclass of `BasePaymentFlowServiceInfoProvider`. This is a base class that will require you to implement the `getPaymentFlowServiceInfo()` method. This method is called by the system upon app installation or when your app notifies FPS that the info has changed.
+
+The `PaymentFlowServiceInfo` is constructed using a builder as outlined in the sample code.
+
+```java
+
+public class PaymentServiceInfoProvider extends BasePaymentFlowServiceInfoProvider {
+
+    @Override
+    protected PaymentFlowServiceInfo getPaymentFlowServiceInfo() {
+        return new PaymentFlowServiceInfoBuilder()
+                .withVendor("TheVendorName")
+                .withDisplayName("Name of your application for UI presentation")
+                .withCanPayAmounts(true, <supportedPaymentMethods>)
+                .withSupportedFlowTypes(FlowTypes.SALE, FlowTypes.REFUND, ...)
+                .withCustomRequestTypes(<Any custom types you may support>)
+                .withSupportedCurrencies(<list of supported currencies>)
+                .withDefaultCurrency(<default currency>)
+                .withLogicalDeviceId(<terminal id>)
+                .withMerchants(<List of Merchant objects>)
+                .withManualEntrySupport(<whether or not MOTO is supported>)
+                .withSupportsAccessibilityMode(<whether or not you support visually impaired>)
+                .build(getContext());
+    }
+}
+
+```
+The following fields are mandatory for payment applications
+
+* Vendor
+* Display name
+* Supported currencies
+* Default currency
+* Can pay amounts with associated payment methods (If not set, attempts to pay will be rejected)
+
+In addition, these are optional but recommended where possible
+* Logical device id - this is sometimes referred to as terminal id, but is intended to be an id that is unique to the payment application and device it is installed on.
+* `withSupportedFlowTypes()` - this is optional, but strongly recommended for payment apps. If you do not set this, your service will be called for all possible types whether your app supports it or not. If you do specify supported types explicitly, FPS will make sure your service is only called for types you support.
+
+You then need to expose this provider in the manifest. The main service further down will define how to find this provider.
+
+> Expose the provider in the manifest
+
+```xml
+
+<provider
+    android:name=".PaymentFlowServiceInfoProvider"
+    android:authorities="<your_custom_authority>"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="com.aevi.sdk.flow.action.PROVIDE_SERVICE_INFO"/>
+    </intent-filter>
+</provider>
+
+```
+
+In order to allow your service to invalidate outdated information, you can call `BasePaymentFlowServiceInfoProvider.notifyServiceInfoChange()` statically and FPS will invalidate any cached configuration data for your service and call your provider to get the new information.
+
+## Services to process requests
+
+There are three entry points into a payment application
+
+* `TransactionRequest` for the `PAYMENT_CARD_READING` stage (optional)
+* `TransactionRequest` for the `TRANSACTION_PROCESSING` stage (mandatory)
+* `Request` for a `GENERIC` stage (optional)
+
+`TRANSACTION_PROCESSING` is the only mandatory stage to implement as without it, a payment application would not be of any use. During this stage a payment application is typically interacting with card readers and a host or gateway, to determining the outcome of the transaction.
+
+The `PAYMENT_CARD_READING` stage (described in detail [here](intro-to-payment-apps)) is optional, but recommended wherever it is technically possible to implement.
+
+If the card has been read in the payment card reading step, card reading should ideally not be performed again during transaction processing, but this is not always achievable for certain presentation methods such as contactless. It is up to the payment application to manage this internally.
+
+Non-payment requests, like reversals and tokenisation, are processed in the `GENERIC` stage. Whereas it is optional for the payment application to support this stage, in practice it will be required in most cases to support the various common types of requests.
+
+Below is an example of how to implement a service that exposes the three stages.
+
+```java
+
+public class PaymentService extends BasePaymentFlowService {
+
+    @Override
+    protected void onPaymentCardReading(CardReadingModel model) {
+        // TODO handle
+    }
+
+    @Override
+    protected void onTransactionProcessing(TransactionProcessingModel model) {
+        // TODO handle
+    }
+
+    @Override
+    protected void onGeneric(GenericStageModel model) {
+        // TODO handle
+    }
+
+}
+
+```
+
+> And to expose this in the manifest
+
+```xml
+
+    <service
+        android:name=".service.PaymentService"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="com.aevi.sdk.flow.action.PROCESS_GENERIC"/>
+            <action android:name="com.aevi.sdk.flow.action.READ_PAYMENT_CARD"/>
+            <action android:name="com.aevi.sdk.flow.action.PROCESS_TRANSACTION"/>
+        </intent-filter>
+    </service>
+
+```
+
+## Transaction Processing Response
+
+When your payment app has finished processing the payment (approve or decline) you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either `approve()` (with amounts if relevant) or `decline()` on the builder. The response is then sent back via calling `TransactionProcessingModel.sendResponse()`. This method will generate the response from the builder and send it back to FPS.
+
+In addition, it is recommended that any other relevant information the payment application may have about a transaction is added to the transaction references via the `withReference()` method. See [TransactionResponse References](transactionresponse-references) for details.
+
+## Payment Card Reading Response
+
+If this stage is supported, the expectation is that a `Card` object is created and passed back on successful card reading. The card reading can have three outcomes, reflected by these three methods in `CardReadingModel`
+
+* `approveWithCard(Card)` - If a card was read successfully
+* `skipCardReading()` - If card reading should be bypassed in this stage (for whatever reason)
+* `declineTransaction(String)` - If card reading failed and transaction should be declined
+
+All these methods above will also send the response straight back to FPS, so there is no need to call any further methods in the model to finalise.
+
+All the various fields in `Card` are optional, but for this to be useful for any purpose, we recommend the following fields at a minimum are populated;
+
+- Card network / scheme
+- Card entry method
+- Card token
+
+It should also be noted that it is expected that the payment application keeps track of what happened in this stage and acts accordingly in the processing stage later.
+
+## Generic Response
+
+The response here is managed via `GenericStageModel`. In terms of how to create a response for any given type, please see the [Request Types](request-types).
+
+# Other considerations
+
+## Receipts
+
+Receipts can be printed directly from within your payment application if desired. However, it is recommended instead that the printing of the receipt is handled by a separate and specific receipt printing flow service. This means that the print handling code is not mixed up with your payment application and is instead separated out. This has the benefit of allowing the flow to handle the printing which, in turn provides the flexibility to use any printer on any device.
+
+The payment application should ensure that all the required information is added to the `TransactionResponse` references so that a receipt printing flow app can use the data later to print to a receipt. The `addReference(String key, T... values)` or `addReferences(AdditionalData fromReferences)` methods can be used to add any type of reference data your payment application produces.

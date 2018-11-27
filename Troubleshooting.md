@@ -1,0 +1,3 @@
+* Check that the versions of the applications you are using are all on the same major API version. This can be checked by viewing the Android logcat. Initiation applications will receive an `incompatibleApiVersion` error code if an attempt is made to call a processing service via an older API (major version).
+* The `Flow Processing Service` maintains an audit trail for all transactions processed as well as a system audit log. This can be very useful when trying to debug issues. Open the `AppFlow Overview` application to find this on your device.
+* More TBD

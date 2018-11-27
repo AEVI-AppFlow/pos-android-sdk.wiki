@@ -1,11 +1,49 @@
-# Application guidelines
+This page covers some guidelines for how to implement your application to work well with AppFlow and to provide a seamless and consistent experience for the merchant.
 
-This page covers some guidelines on how to implement your application for AppFlow to provide a seamless experience for the merchant.
+## ProGuard
+If you are using proguard to obfuscate your application you will need to ensure that the AEVI classes are not processed as AppFlow makes use of JSON serialisation and deserialisation for API models.
+
+This can be done simply by including the following in your ProGuard file
+
+```text
+
+-dontwarn com.aevi.payment**
+-keep class com.aevi.payment** { *; }
+
+-dontwarn com.aevi.printing**
+-keep class com.aevi.printing** { *; }
+
+-dontwarn com.aevi.print**
+-keep class com.aevi.print** { *; }
+
+-dontwarn com.aevi.sdk**
+-keep class com.aevi.sdk** { *; }
+
+-dontwarn com.aevi.util.json**
+-keep class com.aevi.util.json** { *; }
+
+-dontwarn com.aevi.android.rxmessenger**
+-keep class com.aevi.android.rxmessenger** { *; }
+
+```
+
+## Permissions
+All communication between applications in a flow is sent as JSON which means the data between applications can be sent over any channel. By default the Android implementation of AppFlow will use the `Android Messenger` to send and receive messages. This means message sizes are limited to the size set by the Android Binder limit (usually max 1 MB). To avoid this issue AppFlow can be configured (via a configuration provider) to send messages over a `Websockets` instead.
+
+Whether AppFlow uses Android Messenger or Websockets is down to the runtime configuration of FPS.
+
+As Websockets are network based, all applications developed for AppFlow must request these permissions in the manifest.
+
+```xml
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+```
 
 ## Application lifecycle
-Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks.
+Due to the service-based architecture, any activities called throughout the flow are all created in separate *tasks*. See https://developer.android.com/guide/components/activities/tasks-and-back-stack.html for more info on tasks. All your activities will be started with the `Intent.FLAG_ACTIVITY_NEW_TASK` flag set.
 
-This means there is no way of leaving a transaction "stack" and coming back to it later in a traditional Android sense.
+This means there is no way of leaving a flow "stack" and coming back to it later in a traditional Android sense.
 
 FPS does provide certain controls to the merchant to resume/skip/cancel applications and it is important that you implement your applications in a way that plays well with these controls.
 
@@ -15,101 +53,23 @@ As mentioned above, FPS does give merchants the option to resume or skip an appl
 
 If your application is performing sensitive and crucial processing of some form, it is recommended that you take the following approach;
 - Override `onBackPressed()` in the activity and show a message if merchant tries to press it during this processing
-- Ensure the processing itself is carried out _independent of the activity_ - i.e in a service separate from the API service (which may be created for each request). Use the activity only as a way to interact with the merchant, not to process anything important.
+- Ensure the processing itself is carried out _independent of the activity_ - i.e in a service separate from the API service (which may be created for each request), or in a separate thread in the API service. Use the activity only as a way to interact with the merchant, not to process anything important.
 - For any incoming request, ensure that you sync with any ongoing processing and return the final response to the latest service request only!
+- Persist relevant state associated with the [transaction id](transactions), and check if you have saved state from the activity when it is started
 
-If your application does not perform any form of processing but only reacts to user input, the simplest approach is to not do anything as part of being stopped or destroyed, and let your app be restarted if merchant chooses to.
+If your application does not perform any form of processing and doesn't keep state, the simplest approach is to not do anything as part of being stopped or destroyed, and let your app be restarted if merchant chooses to and start over.
 
 ### Manifest flags
 
-All activities that are launched inside the payment flow must set these flags.
-- noHistory=true
-- excludeFromRecents=true
-- resizeableActivity=false
+All activities that are launched inside the payment flow must define these flags inside the `<activity` tag.
+```xml
+android:excludeFromRecents="true"
+android:resizeableActivity="false"
+```
 
 This will ensure the activities leave no trace once they are finished, which is important for the flow. In addition, it stops merchants from accidentally splitting the screen into multiple activities when using the application.
 
-### Launching activities
+### Animations / Transitions
+In order to make AppFlow as smooth as possible, it is recommended that any flow service activities disable enter/exit animations/transitions. Any activity started via the stage models will already have the `Intent.FLAG_ACTIVITY_NO_ANIMATION` flag set, but for exit animations the activities need to call `overridePendingTransaction(0, 0)` after calling `finish()` (or ideally, overriding `finish()` and doing it there).
 
-When you receive a request to your service that subclasses the API base service, you will need to launch an activity in most cases to interact with the merchant or customer. The API provides a useful mechanism to help you do this easily and allow the activity to send a response back without any code in your service to facilitate this.
-
-There is a method called `launchActivity()` in the base API service, which can be called to launch an activity and set up a reactive (RxJava) stream between the activity and the service, allowing for bidirectional communication.
-
-Below is an example what this looks like from the `SplitService` in the `FlowServiceSample`.
-```
-    @Override
-    protected void processRequest(String clientMessageId, SplitRequest splitRequest) {
-        launchActivity(SplitActivity.class, clientMessageId, splitRequest);
-    }
-```
-The activity can then retrieve the request passed in as per below.
-```
-SplitRequest splitRequest = SplitRequest.fromJson(getIntent().getStringExtra(BaseApiService.ACTIVITY_REQUEST_KEY));
-```
-Of course what request model to use is dependent on the service being called, but as the mechanism passes JSON, it can deal with any of the API models.
-
-Once it is time to send back a response from the activity, it can easily do so using `ObservableActivityHelper` as per below.
-
-```
-private void sendResponseAndFinish(FlowResponse response) {
-        try {
-            ObservableActivityHelper<FlowResponse> activityHelper = ObservableActivityHelper.getInstance(getIntent());
-            activityHelper.publishResponse(response);
-        } catch (NoSuchInstanceException e) {
-            // Ignore
-        }
-        finish();
-    }
-```
-
-### Handling time outs and cancellations
-
-If your application does not respond within the time out limit or the merchant decides to skip your application or cancel the transaction, your service will receive a call to the `finish()` method.
-
-At this point, you **must** send an appropriate response and finish any activity that has been launched.
-
-As is the case with launching activities, the API provides a mechanism to easily manage this.
-
-From your service `finish()` implementation, call `finishLaunchedActivity()` as per below.
-```@Override
-    protected void finish(String clientMessageId) {
-        finishLaunchedActivity(clientMessageId);
-        finishWithNoResponse(clientMessageId);
-    }
-```
-
-This will send an event to your activity to finish. It is still up to your activity to handle this. To do this, it needs to register for events in its `onCreate()` method.
-
-```
-    private void registerForActivityEvents() {
-        try {
-            ObservableActivityHelper<?> helper = ObservableActivityHelper.getInstance(getIntent());
-            helper.registerForEvents(getLifecycle()).subscribe(event -> {
-                switch (event) {
-                    case ActivityEvents.FINISH:
-                        finish();
-                        break;
-                }
-            });
-        } catch (NoSuchInstanceException e) {
-            Log.e(getClass().getSimpleName(), "No ObservableActivityHelper found - finishing activity");
-            finish();
-        }
-    }
-```
-This is making use of the [Android lifecycle components](https://developer.android.com/topic/libraries/architecture/lifecycle) and no reference is kept to your activity.
-
-You can also send any custom event to your activity from the service via the same mechanism.
-
-### Reacting to activity lifecycle events
-
-If you used `launchActivity()` to start your activity, you can also easily subscribe to lifecycle events from that activity simply by overriding a method as per below.
-
-```
-@Override
-    protected void onActivityLifecycleEvent(Lifecycle.Event event) {
-        // Handle lifecycle event
-    }
-```
-From here, you can choose to send a response, finish the activity, etc.
 

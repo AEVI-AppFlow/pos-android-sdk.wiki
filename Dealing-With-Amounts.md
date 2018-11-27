@@ -1,0 +1,23 @@
+Dealing with money and all possible currencies can be quite a complex task.
+
+To keep the AppFlow models as simple as possible, money is represented as follows
+
+- Amount value as a `long` representing the _base unit_ for that currency
+- An associated `ISO-4217` three-letter currency code
+
+`ISO-4217` defines currencies via a currency number, code and more importantly in this case, the fraction relationship between the main unit and a sub-unit, if one exists. The sub-unit is what you would know as _cents_, _pence_, and so on. Not all currencies, like the Japanese Yen, have any sub-unit. See [ISO-4217 Definitions](https://www.currency-iso.org/dam/downloads/lists/list_one.xml) for a list of currencies in this format.
+
+Most currencies, such as the US Dollar, British Pound, EURO, etc all have a sub-unit with a fraction of 2, meaning that in the case of US Dollar, 10 dollars equals 1000 cents.
+
+The amount value in AppFlow is defined as _the main unit times the sub-unit fraction_, so in the example above, a client would pass `1000` (10 * 100) for the currency code `USD`.
+
+It is up to each application to manage the currencies correctly, which is fairly easily done with the help of the Java `Currency` class with which you can query for the sub-unit fractions. The snippet below shows how you can find out what the fraction is, and via `BigDecimal` easily represent that for purposes such as retrieving a human readable representation, etc.
+
+```java
+long amountValue = 1000;
+String currencyCode = "USD";
+Currency currency = Currency.getInstance(currencyCode);
+int subUnitFraction = currency.getDefaultFractionDigits(); // This will return 2 for USD
+BigDecimal amount = BigDecimal.valueOf(amountValue).movePointLeft(subUnitFraction);
+String readableAmount = currency.getSymbol() + amount.toString(); // "$10.00
+```

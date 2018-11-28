@@ -99,7 +99,7 @@ A flow service can either add or update customer details. If the initial `Paymen
 
 Either case is done via `PreTransactionModel.addOrUpdateCustomerDetails(Customer customer)`. If adding, the `Customer` parameter is created by your service. If updating, you use the `Customer` model from the request, update it and then pass it in here.
 
-### Paying amounts
+#### Paying amounts
 A flow service can pay off a portion or all of the requested amounts. The most common scenario for this is via loyalty rewards or points. This can be done via `PreTransactionModel.setAmountsPaid(Amounts amountsPaid, String paymentMethod)`. The amounts must not exceed requested amounts and the payment method must be set. See [Payment Methods](payment-methods) for defined options.
 
 This method is recommended when the payment has no relation to any basket items. If however the payment is provided as discounts to certain items in the basket, like offering a free coffee, then the recommended approach is to apply discounts to baskets which is covered in the next section.

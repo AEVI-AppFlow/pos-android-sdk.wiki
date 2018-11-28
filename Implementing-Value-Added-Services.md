@@ -183,16 +183,7 @@ These applications can run asynchronously in the `POST_FLOW` stage, meaning that
 
 In addition, these types of applications would also be suitable for the `POST_GENERIC` stage for the generic flows.
 
-## Augmenting data
-As mentioned above your service will be called at the appropriate point in a flow for the stage(s) your application supports. At each stage it is possible to obtain a stage specific model object that allows you augment the request data and send the appropriate response back to FPS to continue the flow.
-
-You should overload the relevant methods in your `BasePaymentFlowService` implementation to ensure you use the correct `BaseStageModel` for your stage(s). For example to support the pre-transaction stage you should overload the `onPreTransaction(PreTransactionModel model)` method. As you can see this method will supply you with a `PreTransactionModel` object. This object provides all the methods you should need to augment the data at this stage in the flow e.g. `setAdditionalAmount(String identifier, long amount)`, `setAmountsPaid(Amounts amountsPaid, String paymentMethod)`.
-
-Your application can also always add custom data to the flow by making use of methods such as `addRequestData(String key, T... values)`. See the [Javadocs](javadocs) for full descriptions of the stage models and the actions you can take within each stage.
-
-It is important to note that not all actions can be performed at all stages in the flow. For instance it does not make sense for a `setAmountsPaid` method to be used after payment has taken place. Hence, you will not find such a method in the `PostTransactionModel` object.
-
 ## Sending response
 Once your service has completed all its augmentation of the flow it should respond to FPS. Responses can be sent once you have finished augmenting data in the stage model via the `sendResponse()` method. 
 
->NOTE: Even if you DO NOT augment the data in any way then your service should still call the `sendResponse()` method once complete. This will send an empty response to FPS and indicate your application is complete and the flow can move on to the next app/stage.
+>NOTE: Even if you DO NOT augment the data in any way then your service must still call one of the `sendResponse()` / `skip()` / `finish()` methods to tell FPS that your service is done.

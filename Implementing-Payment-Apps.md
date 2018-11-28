@@ -50,7 +50,6 @@ public class PaymentServiceInfoProvider extends BasePaymentFlowServiceInfoProvid
                 .withCustomRequestTypes(<Any custom types you may support>)
                 .withSupportedCurrencies(<list of supported currencies>)
                 .withDefaultCurrency(<default currency>)
-                .withLogicalDeviceId(<terminal id>)
                 .withMerchants(<List of Merchant objects>)
                 .withManualEntrySupport(<whether or not MOTO is supported>)
                 .withSupportsAccessibilityMode(<whether or not you support visually impaired>)
@@ -68,7 +67,6 @@ The following fields are mandatory for payment applications
 * Can pay amounts with associated payment methods (If not set, attempts to pay will be rejected)
 
 In addition, these are optional but recommended where possible
-* Logical device id - this is sometimes referred to as terminal id, but is intended to be an id that is unique to the payment application and device it is installed on.
 * `withSupportedFlowTypes()` - this is optional, but strongly recommended for payment apps. If you do not set this, your service will be called for all possible types whether your app supports it or not. If you do specify supported types explicitly, FPS will make sure your service is only called for types you support.
 
 You then need to expose this provider in the manifest. The main service further down will define how to find this provider.

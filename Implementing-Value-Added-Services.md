@@ -73,7 +73,7 @@ The provider then needs to be exposed in the application manifest.
 ```
 
 ## Augmentation details
-Depending on what function your application is offering and for what stages it will be called, there are different augmentation options. This section will break down all the augmentation options and for what stages and functions they may be useful. The next section will look at specific use cases and advise on how to model your service for that use case. Note that we do not really cover `PRE_FLOW` here as it is for very specific use cases.
+Depending on what function your application is offering and for what stages it will be called, there are different augmentation options. This section will break down all the augmentation options (for payment flows specifically) and for what stages and functions they may be useful. The next section will look at specific use cases and advise on how to model your service for that use case. Note that we do not really cover `PRE_FLOW` here as it is for very specific use cases.
 
 ### Adding additional amounts
 There are various scenarios for which adding additional amounts is relevant, be it for tipping, tax, fees, donations, etc. This can be done in the `PRE_TRANSACTION` and `POST_CARD_READING` stages, where a `PreTransactionModel` is available that contains two methods for doing this;
@@ -87,18 +87,30 @@ In both cases, the amount is identified via a string identifier. See [Additional
 ### Adding a basket
 The client/POS application may have provided a basket in the initial request. To provide sensible separation between what app/service added what items, flow services can add _new_ baskets, but not add more items to the existing baskets (discounts excepted). This can be done in the `PRE_TRANSACTION` and `POST_CARD_READING` stages with the `PreTransactionModel.addNewBasket(Basket basket)` method.
 
-This is the recommended approach to add any form of upsells or extras, as it adds visibility of what specifically has been added, allowing receipts apps to show it clearly on the receipts. Note that the request amounts will be automatically updated to reflect this new basket.
+This is the recommended approach to add any form of "upsells" or extras, as it adds visibility of what specifically has been added, allowing receipts apps to show it clearly on the receipts. Note that the request amounts will be automatically updated to reflect this new basket.
 
 ### Adding/updating customer details
-TBD
+A flow service can either add or update customer details in the `PRE_TRANSACTION` and `POST_CARD_READING` stages. If the initial `Payment` does not contain any customer data, the flow service can create a new `Customer` model and add to the transaction. If however a `Customer` model already exists, a flow service can add
+- Tokens
+- Customer details as additional data
+
+Either case is done via `PreTransactionModel.addOrUpdateCustomerDetails(Customer customer)`. If adding, the `Customer` parameter is created by your service. If updating, you use the `Customer` model from the request, update it and then pass it in here.
+
 ### Paying amounts
-TBD
+A flow service can pay off a portion or all of the requested amounts. The most common scenario for this is via loyalty rewards or points. For `PRE_TRANSACTION` and `POST_CARD_READING` stages this can be done via `PreTransactionModel.setAmountsPaid(Amounts amountsPaid, String paymentMethod)`. The amounts must not exceed requested amounts and the payment method must be set. See [Payment Methods](payment-methods) for defined options.
+
+This method is recommended when the payment has no relation to any basket items. If however the payment is provided as discounts to certain items in the basket, like offering a free coffee, then the recommended approach is to apply discounts to baskets which is covered in the next section.
+
 ### Applying discounts to baskets
-TBD
+If your service provides discounts or rewards based on basket items, then this function will allow your service to apply discounts as items in the same basket. As an example, if the basket contains an item "Latte" with a cost of $3.50, you can via this method add a "free coffee reward" that would look something like "Reward: Free Latte" with a negative amount of $-3.50 to negate the cost of the original item.
+
+See `PreTransactionModel.applyDiscountsToBasket(String basketId, List<BasketItem> basketItems, String paymentMethod)` for more info.
+
 ### Adding request data
-TBD
+Any arbitrary data that may be required or useful for other flow services (or the POS app) can be added via the `PreTransactionModel.addRequestData(String key, T... values)` method.
+
 ### Adding references
-TBD
+When paying amounts, or as part of post-transaction / post-flow, payment references can be added that will go into the relevant `TransactionResponse` for the POS application to read.
 
 ## Value added service use cases
 The following payment stages, as described in the general API intro, are relevant for this type of flow service

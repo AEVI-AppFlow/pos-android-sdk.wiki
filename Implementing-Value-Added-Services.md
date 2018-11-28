@@ -71,6 +71,20 @@ The provider then needs to be exposed in the application manifest.
             </intent-filter>
         </provider>
 ```
+## Relevant flow stages
+The following payment stages, as described in the general API intro, are relevant for value added services
+
+- `SPLIT`
+- `PRE_TRANSACTION`
+- `POST_CARD_READING`
+- `POST_TRANSACTION`
+- `POST_FLOW` (maybe)
+
+In addition, if your application will be defining custom request types, you will need to handle the `GENERIC` stage.
+
+If you are interested in your application being called after another application has handled a generic request, like `tokenisation`, you should support the `POST_GENERIC` stage. Note that you do not (should not) list supported flow types for `POST_GENERIC` applications - they will be called for all types.
+
+The next sections will cover what can be done in what stages, and go over some common use cases.
 
 ## Augmentation details
 Depending on what function your application is offering and for what stages it will be called, there are different augmentation options. This section will break down all the augmentation options (for payment flows specifically) and for what stages and functions they may be useful. The next section will look at specific use cases and advise on how to model your service for that use case.
@@ -115,20 +129,7 @@ Any arbitrary data that may be required or useful for other flow services (or th
 ### Adding references after transaction processing
 The `PostTransactionModel` offers a `addReferences(String key, T... values)` method to provide references back to the POS app for the transaction.
 
-## Value added service use cases
-The following payment stages, as described in the general API intro, are relevant for this type of flow service
-
-- `PRE_FLOW`
-- `SPLIT`
-- `PRE_TRANSACTION`
-- `POST_CARD_READING`
-- `POST_TRANSACTION`
-- `POST_FLOW`
-
-In addition, if your application will be defining custom request types, you will need to handle the `GENERIC` stage.
-
-If you are interested in your application being called after another application has handled a generic request, like `tokenisation`, you should support the `POST_GENERIC` stage. Note that you do not (should not) list supported flow types for `POST_GENERIC` applications - they will be called for all types.
-
+## Specific use cases
 In order to assist common types of applications, the information below covers what stages are typically relevant for these scenarios and what augmentation methods may be useful.
 
 ### Loyalty

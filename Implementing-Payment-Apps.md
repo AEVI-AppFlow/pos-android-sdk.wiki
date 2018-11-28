@@ -18,7 +18,7 @@ Recommended reading, in order;
 - [Implementing Flow Services](implementing-flow-services)
 - [Flow Stages](flow-stages)
 - [Application Guidelines](application-guidelines)
-- [Reference Values](reference-values)
+- [Requests & Data](requests-and-data-introduction)
 
 You may also find these useful, but not mandatory for payment app development.
 - [Flow Configurations](flow-configurations)

@@ -75,7 +75,7 @@ The provider then needs to be exposed in the application manifest.
 ## Augmentation details
 Depending on what function your application is offering and for what stages it will be called, there are different augmentation options. This section will break down all the augmentation options (for payment flows specifically) and for what stages and functions they may be useful. The next section will look at specific use cases and advise on how to model your service for that use case.
 
-### Pre transaction processing augmentations
+### Pre transaction-processing augmentations
 The majority of the relevant augmentations happen before the `TRANSACTION_PROCESSING` stage where a payment service determines the outcome of the transaction. After that point, all flow services can do is add references. This section will cover the augmentation options for the `PRE_TRANSACTION` and `POST_CARD_READING` stages. For both these stages, any augmentations are done via the `PreTransactionModel`. Note that `PRE_FLOW` is not covered here as it's intended for quite specific use cases.
 
 #### Adding additional amounts

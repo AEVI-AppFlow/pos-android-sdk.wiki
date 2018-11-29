@@ -44,6 +44,7 @@ In order to assist with splitting by basket, the API samples contains a `SplitBa
 
 ## Edge cases
 - additional amounts
+- flow services adding basket / additional amounts, meaning the requested amounts _increase_
 ....
 
 ## Handling different outcomes

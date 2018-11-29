@@ -14,7 +14,7 @@ There is no longer any major distinction between what was previously known as fl
 - `subscribeToStatusUpdates()` and `getCurrentRequestStatus()` removed as there was no use case for them
 - `processRequest()` renamed to `initiateRequest()` to follow `initiatePayment()` naming
 
-**Important**, the initiate method return types have also changed from `Single` to `Completable`. Read more at [Handling responses](handling-responses).
+**Important**, the initiate method return types have also changed from `Single` to `Completable`. Read more at [Handling responses](handle-responses).
 
 ## Service / activity changes
 There is no longer any need to define a service per stage, and the previous base services like `BasePreFlowService` etc are all gone.

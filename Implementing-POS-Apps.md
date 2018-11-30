@@ -125,6 +125,8 @@ The second, generally less useful option, is to query programmatically for all t
 
 In order to make a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a flow type and amounts set. Depending on the type of flow being initiated, other parameters may be defined as well. See [Request Types](request-types) for examples for each type.
 
+Please note that the base amount set in `Amounts` should always be *inclusive* of tax (GST, VAT, etc).
+
 ```java
 
 Amounts amounts = new Amounts(1000, "GBP");

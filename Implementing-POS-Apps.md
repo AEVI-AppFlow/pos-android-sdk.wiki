@@ -125,7 +125,7 @@ The second, generally less useful option, is to query programmatically for all t
 
 In order to make a payment, a `Payment` object needs to be built. This is done via using the `PaymentBuilder` class. At a minimum a `Payment` must have a flow type and amounts set. Depending on the type of flow being initiated, other parameters may be defined as well. See [Request Types](request-types) for examples for each type.
 
-Please note that the base amount set in `Amounts` should always be *inclusive* of tax (GST, VAT, etc).
+Please note that the base amount set in `Amounts` should always be **inclusive** of tax (GST, VAT, etc).
 
 ```java
 
@@ -141,6 +141,8 @@ If the flow name is known (in scenarios where there are multiple flows per type)
 `withPaymentFlow(type, name)`.
 
 You can define and provide basket details, so that other applications in the flow can use that information to provide value added services, like applying item based discounts, or print as line items on a receipt.
+
+As per the `Amounts` base amount, note that the basket item amount must be **inclusive** of tax.
 
 ```
 Basket basket = new Basket("myBasket");

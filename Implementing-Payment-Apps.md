@@ -175,6 +175,19 @@ The response here is managed via `GenericStageModel`. In terms of how to create 
 
 # Other considerations
 
+## Amounts
+
+Due to the ability for flow services to pay off amounts, it is possible that the `TransactionRequest` amounts in `TRANSACTION_PROCESSING` stage will have a _base amount value_ of zero. The stage will never be called if the _total_ if zero, but if the base amount is zero and there are additional amounts left to pay (such as tip or fees), then your payment application will still be called and must be able to handle this scenario.
+
+In addition, it is important to understand that there may be additional amounts that are not directly relevant to the host/gateway your payment application communicates with. Take the following `Amounts` breakdown as an example,
+- baseAmount: 1000
+- tip: 200
+- cashback: 200
+- charityDonation: 50
+- = total of 1450
+
+If your host/gateway supports sending tip and cashback separate to the base amount, but not the _charityDonation_ then your payment application must make sure to append that amount (and others like it) to the base amount. Otherwise the individual fields in the host message won't match up with the total.
+
 ## Receipts
 
 Receipts can be printed directly from within your payment application if desired. However, it is recommended instead that the printing of the receipt is handled by a separate and specific receipt printing flow service. This means that the print handling code is not mixed up with your payment application and is instead separated out. This has the benefit of allowing the flow to handle the printing which, in turn provides the flexibility to use any printer on any device.

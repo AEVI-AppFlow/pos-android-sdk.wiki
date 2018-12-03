@@ -10,7 +10,6 @@ See [AdditionalData Howto](additionaldata-howto) for detailed information about 
 - [Request Types](request-types)
 - [Payment Methods](payment-methods)
 - [Card Details](card-details)
-- [Card Authorisation](card-authorisation-methods)
 - [Customer Details](customer-details)
 - [Account Types](account-types)
 - [Additional Amounts](additional-amounts)

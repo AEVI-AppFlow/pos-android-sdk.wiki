@@ -6,6 +6,7 @@ Key | Value type | Format / Example
 ---------- | ---------- | ----------------
 "network" | String | See [CardNetworks](https://github.com/AEVI-AppFlow/api-constants/blob/master/api-constants/src/main/java/com/aevi/sdk/flow/constants/CardNetworks.java)
 "entryMethod" | String | See [CardEntryMethods](https://github.com/AEVI-AppFlow/api-constants/blob/master/api-constants/src/main/java/com/aevi/sdk/flow/constants/CardEntryMethods.java)
+"authorisationMethod" | String | See [CardAuthorisationMethods](https://github.com/AEVI-AppFlow/api-constants/blob/master/api-constants/src/main/java/com/aevi/sdk/flow/constants/CardAuthorisationMethods.java)
 "accountType" | String | See [AccountTypes](https://github.com/AEVI-AppFlow/api-constants/blob/master/api-constants/src/main/java/com/aevi/sdk/flow/constants/AccountTypes.java)
 "aid" | String | "A0000000031010"
 "serviceCode" | String | As per ISO 7813

@@ -25,6 +25,7 @@ reversalRequest.addAdditionalData("transactionId", reversalId);
 String transactionId = reversalRequest.getRequestData().getStringValue("transactionId");
 ...
 Response reversalResponse = new Response(reversalRequest, <outcome>, "Outcome message");
+reversalResponse.addAdditionalData(DATA_KEY_TRANSACTION_ID, transactionId);
 ```
 ## Parse Response
 ```java

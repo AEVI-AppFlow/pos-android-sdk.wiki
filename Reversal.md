@@ -25,7 +25,9 @@ reversalRequest.addAdditionalData("transactionId", reversalId);
 String transactionId = reversalRequest.getRequestData().getStringValue("transactionId");
 ...
 Response reversalResponse = new Response(reversalRequest, <outcome>, "Outcome message");
+// original transaction ID should be returned
 reversalResponse.addAdditionalData("transactionId", transactionId);
+// add other payment app specific transaction reference data  here
 ```
 ## Parse Response
 ```java

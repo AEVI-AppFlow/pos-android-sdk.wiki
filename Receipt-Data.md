@@ -6,4 +6,4 @@ A typical example of the types of data shown on a receipt for a sale flow is sho
 [[https://github.com/Aevi-AppFlow/pos-android-sdk/wiki/images/anatomy-of-a-receipt.png|alt=anatomy-of-a-receipt]]
 </p>
 
-The actual content and data shown on a receipt is ultimately likely to be defined by an acquirer/bank distributing the AEVI enabled device and is likely to vary from one flow type to another. 
+The actual content and data shown on a receipt is ultimately likely to be defined by an acquirer/bank distributing the AEVI enabled device and is likely to vary from one flow type to another. The development of a receipt printing application can therefore be highly complicated. [See this page here for details on some of the considerations for building a receipt printing application](receipt-considerations)

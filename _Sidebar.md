@@ -20,6 +20,7 @@
 * [Status Updates](status-update-flows)
 * [Reference Values](reference-values)
 * [Data By Use Case](use-case-driven-data)
+* [Receipt Data](receipt-data)
 * [Bespoke Data](bespoke-data)
 
 #### Developing POS apps

@@ -1,5 +1,7 @@
 Dealing with money and all possible currencies can be quite a complex task.
 
+## Amount units and currencies
+
 To keep the AppFlow models as simple as possible, money is represented as follows
 
 - Amount value as a `long` representing the _base unit_ for that currency
@@ -21,3 +23,24 @@ int subUnitFraction = currency.getDefaultFractionDigits(); // This will return 2
 BigDecimal amount = BigDecimal.valueOf(amountValue).movePointLeft(subUnitFraction);
 String readableAmount = currency.getSymbol() + amount.toString(); // "$10.00
 ```
+
+## Amounts structure
+The `Amounts` class consists of three main entities
+- A base amount
+- Additional amounts
+- Currency
+
+In addition, it contains the following fields for supporting currency conversions
+- Currency exchange rate
+- Original currency
+
+The `baseAmount` represents the actual value of goods and services. If a basket is set, the `baseAmount` will reflect the basket total value. On top of this base amount, there may be _additional amounts_ for scenarios such as
+- tipping
+- cashback
+- fees
+- charity donations
+- etc
+
+See [Additional Amounts](additional-amounts) for a list of defined identifiers.
+
+The _total amount_ (`Amounts.getTotalAmount()`) will reflect the base amount + all additional amounts.

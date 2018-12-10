@@ -147,8 +147,14 @@ public class PaymentService extends BasePaymentFlowService {
 # Implementation
 
 ## Transaction processing
+Transaction processing is the most important stage of a flow where the payment application determines the outcome of the flow / transaction.
 
 ### Handle the request
+The request comes in the form of a `TransactionRequest` object and can be fetched via `TransactionProcessingModel.getTransactionRequest()`. There are two different ids defined in this class - please see [Transactions](transactions) for more information about what the ids are how they can be used.
+
+You can determine what type of transaction it is from `TransactionRequest.getFlowType()`. This will map to one of the types defined in [Request Types](request-types) for where the request class if of type `Payment`.
+
+The amounts relevant for the transaction are available via the `TransactionRequest.getAmounts()` method. Note that it is very important to understand the way AppFlow represents amounts and what the structure of it means for a payment application. See (amounts)(#amounts) for details.
 
 ### Building the transaction processing response
 

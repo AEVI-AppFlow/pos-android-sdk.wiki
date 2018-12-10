@@ -215,7 +215,7 @@ It is important to understand that there may be additional amounts that are not 
 
 If your host/gateway supports sending tip and cashback separate to the base amount, but not the _charityDonation_ then your payment application must make sure to append that amount (and others like it) to the base amount. Otherwise the individual fields in the host message won't match up with the total.
 
-You can easily do this via the `Amounts.getTotalExcludingAmounts(String... identifiers)`. See [Dealing with amounts](dealing-with-amounts) for code samples.
+You can easily construct a base like this via the `Amounts.getTotalExcludingAmounts(String... identifiers)`. See [Dealing with amounts](dealing-with-amounts) for code samples.
 
 ## Receipts
 

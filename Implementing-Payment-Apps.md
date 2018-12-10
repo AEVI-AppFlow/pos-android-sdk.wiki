@@ -23,7 +23,7 @@ Recommended reading, in order;
 You may also find these useful, but not mandatory for payment app development.
 - [Flow Configurations](flow-configurations)
 
-## Components
+# Components
 
 There are two relevant components for implementing a payment application of any kind.
 
@@ -144,14 +144,25 @@ public class PaymentService extends BasePaymentFlowService {
     </service>
 
 ```
+# Implementation
 
-## Transaction Processing Response
+## Transaction processing
 
-When your payment app has finished processing the payment (approve or decline) you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either `approve()` (with amounts if relevant) or `decline()` on the builder. The response is then sent back via calling `TransactionProcessingModel.sendResponse()`. This method will generate the response from the builder and send it back to FPS.
+### Handle the request
+
+### Building the transaction processing response
+
+When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder.
+
+**Important** - the amounts structure is very important 
+
+The response is then sent back via calling `TransactionProcessingModel.sendResponse()`. This method will generate the response from the builder and send it back to FPS.
 
 In addition, it is recommended that any other relevant information the payment application may have about a transaction is added to the transaction references via the `withReference()` method. See [TransactionResponse References](transactionresponse-references) for details.
 
-## Payment Card Reading Response
+## Payment card reading
+### Handling the request
+### Setting the response
 
 If this stage is supported, the expectation is that a `Card` object is created and passed back on successful card reading. The card reading can have three outcomes, reflected by these three methods in `CardReadingModel`
 
@@ -169,9 +180,9 @@ All the various fields in `Card` are optional, but for this to be useful for any
 
 It should also be noted that it is expected that the payment application keeps track of what happened in this stage and acts accordingly in the processing stage later.
 
-## Generic Response
+## Generic scenarios
 
-The response here is managed via `GenericStageModel`. In terms of how to create a response for any given type, please see the [Request Types](request-types).
+The response here is managed via `GenericStageModel`. In terms of how to parse the request and create a response for any given type, please see the [Request Types](request-types) page which details all the supported types.
 
 # Other considerations
 

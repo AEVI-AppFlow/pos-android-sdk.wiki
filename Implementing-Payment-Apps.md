@@ -168,11 +168,13 @@ In addition, depending on the use cases for your payment application, the follow
 
 When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder.
 
-**Important** - the amounts structure is very important 
+**Important** - the amounts structure in the response is very important. If the transaction was approved with the full amounts charged, you should use the _request_ amounts (from `TransactionRequest`) to pass in via the `approve(Amounts processedAmounts, String... paymentMethod)` method in the builder. The reasons for this is to ensure integrity of the amounts structure. If the payment application response amounts use a different structure for the processed amounts (for example, sets the total approved as base and ignores the additional amounts), it will be difficult for other AppFlow applications to match additional amounts (such as a donation) and see whether they were processed correctly. It also creates issues for split flows (split bill).
+
+If your payment application (host/gateway) supports _partial auth_ and such a scenario occurs, then you can of course not use the request amounts as they were. In this case, it is recommended that you first "fill up" the base amount with the amounts authorised, and then split any remaining amounts uniformly (as a fraction) of the requested additional amounts.
+
+In addition, it is recommended that any other relevant information the payment application may have about a transaction is added to the transaction references via the `withReference()` method. See [TransactionResponse References](transactionresponse-references) for details. You may also set any custom and bespoke references your payment application and/or host/gateway may have defined.
 
 The response is then sent back via calling `TransactionProcessingModel.sendResponse()`. This method will generate the response from the builder and send it back to FPS.
-
-In addition, it is recommended that any other relevant information the payment application may have about a transaction is added to the transaction references via the `withReference()` method. See [TransactionResponse References](transactionresponse-references) for details.
 
 ## Payment card reading
 ### Handling the request

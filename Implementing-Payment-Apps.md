@@ -154,7 +154,15 @@ The request comes in the form of a `TransactionRequest` object and can be fetche
 
 You can determine what type of transaction it is from `TransactionRequest.getFlowType()`. This will map to one of the types defined in [Request Types](request-types) for where the request class if of type `Payment`.
 
-The amounts relevant for the transaction are available via the `TransactionRequest.getAmounts()` method. Note that it is very important to understand the way AppFlow represents amounts and what the structure of it means for a payment application. See [amounts](#amounts) for details.
+The amounts relevant for the transaction are available via the `TransactionRequest.getAmounts()` method. Note that it is very important to understand the way AppFlow represents amounts and what the structure of it means for a payment application. See [parsing amounts](#amounts) for details.
+
+It is possible that `TransactionRequest.getCard()` contains some form of card data either if a card was read in the payment card reading stage _or_ the POS app provided a [card token](handling-card-tokens) to use for payment. You can check if the `Card` object contains any data via the `Card.isEmpty()` method, or check if a token is set via the `Card.getCardToken()` method.
+
+In addition, depending on the use cases for your payment application, the following information may also be available;
+- Basket data (via `getBasket()`)
+- Customer data (via `getCustomer()`)
+- Custom/bespoke data (via `getAdditionalData()`)
+
 
 ### Building the transaction processing response
 
@@ -192,7 +200,7 @@ The response here is managed via `GenericStageModel`. In terms of how to parse t
 
 # Other considerations
 
-## Amounts
+## Parsing amounts
 
 Due to the ability for flow services to pay off amounts, it is possible that the `TransactionRequest` amounts in `TRANSACTION_PROCESSING` stage will have a _base amount value_ of zero. The stage will never be called if the _total_ if zero, but if the base amount is zero and there are additional amounts left to pay (such as tip or fees), then your payment application will still be called and must be able to handle this scenario.
 
@@ -204,6 +212,8 @@ In addition, it is important to understand that there may be additional amounts 
 - = total of 1450
 
 If your host/gateway supports sending tip and cashback separate to the base amount, but not the _charityDonation_ then your payment application must make sure to append that amount (and others like it) to the base amount. Otherwise the individual fields in the host message won't match up with the total.
+
+You can easily do this via the `Amounts.getTotalExcludingAmounts(String... identifiers)`. See [Dealing with amounts](dealing-with-amounts) for code samples.
 
 ## Receipts
 

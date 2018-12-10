@@ -202,9 +202,11 @@ The response here is managed via `GenericStageModel`. In terms of how to parse t
 
 ## Parsing amounts
 
+### Zero base amount value
 Due to the ability for flow services to pay off amounts, it is possible that the `TransactionRequest` amounts in `TRANSACTION_PROCESSING` stage will have a _base amount value_ of zero. The stage will never be called if the _total_ if zero, but if the base amount is zero and there are additional amounts left to pay (such as tip or fees), then your payment application will still be called and must be able to handle this scenario.
 
-In addition, it is important to understand that there may be additional amounts that are not directly relevant to the host/gateway your payment application communicates with. Take the following `Amounts` breakdown as an example,
+### Amounts structure
+It is important to understand that there may be additional amounts that are not directly relevant to the host/gateway your payment application communicates with. Take the following `Amounts` breakdown as an example,
 - baseAmount: 1000
 - tip: 200
 - cashback: 200

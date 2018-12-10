@@ -166,7 +166,9 @@ In addition, depending on the use cases for your payment application, the follow
 
 ### Building the transaction processing response
 
-When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder. If a specific response code is supported via a defined protocol, such as _ISO-8583, this should be set via the `withResponseCode()` method. In addition, free text information about the outcome can be provided via the `withOutcomeMessage()` method.
+When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`.
+
+At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder. If a specific response code is supported via a defined protocol, such as _ISO-8583, this should be set via the `withResponseCode()` method. In addition, free text information about the outcome can be provided via the `withOutcomeMessage()` method.
 
 **Important** - the amounts structure in the response is very important. If the transaction was approved with the full amounts charged, you should use the _request_ amounts (from `TransactionRequest`) to pass in via the `approve(Amounts processedAmounts, String... paymentMethod)` method in the builder. The reasons for this is to ensure integrity of the amounts structure. If the payment application response amounts use a different structure for the processed amounts (for example, sets the total approved as base and ignores the additional amounts), it will be difficult for other AppFlow applications to match additional amounts (such as a donation) and see whether they were processed correctly. It also creates issues for split flows (split bill).
 

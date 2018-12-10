@@ -154,7 +154,7 @@ The request comes in the form of a `TransactionRequest` object and can be fetche
 
 You can determine what type of transaction it is from `TransactionRequest.getFlowType()`. This will map to one of the types defined in [Request Types](request-types) for where the request class if of type `Payment`.
 
-The amounts relevant for the transaction are available via the `TransactionRequest.getAmounts()` method. Note that it is very important to understand the way AppFlow represents amounts and what the structure of it means for a payment application. See [parsing amounts](#amounts) for details.
+The amounts relevant for the transaction are available via the `TransactionRequest.getAmounts()` method. Note that it is very important to understand the way AppFlow represents amounts and what the structure of it means for a payment application. See [parsing amounts](#parsing-amounts) for details.
 
 It is possible that `TransactionRequest.getCard()` contains some form of card data either if a card was read in the payment card reading stage _or_ the POS app provided a [card token](handling-card-tokens) to use for payment. You can check if the `Card` object contains any data via the `Card.isEmpty()` method, or check if a token is set via the `Card.getCardToken()` method.
 

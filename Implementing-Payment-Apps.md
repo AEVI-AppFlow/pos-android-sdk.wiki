@@ -166,11 +166,16 @@ In addition, depending on the use cases for your payment application, the follow
 
 ### Building the transaction processing response
 
-When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder.
+When your payment app has finished processing the payment and determined the outcome, you should construct an appropriate `TransactionResponse` object using the `TransactionResponseBuilder` retrieved via `TransactionProcessingModel.getTransactionResponseBuilder()`. At a minimum, the outcome must be set via calling either one of the approve methods or the decline method on the builder. If a specific response code is supported via a defined protocol, such as _ISO-8583, this should be set via the `withResponseCode()` method. In addition, free text information about the outcome can be provided via the `withOutcomeMessage()` method.
 
 **Important** - the amounts structure in the response is very important. If the transaction was approved with the full amounts charged, you should use the _request_ amounts (from `TransactionRequest`) to pass in via the `approve(Amounts processedAmounts, String... paymentMethod)` method in the builder. The reasons for this is to ensure integrity of the amounts structure. If the payment application response amounts use a different structure for the processed amounts (for example, sets the total approved as base and ignores the additional amounts), it will be difficult for other AppFlow applications to match additional amounts (such as a donation) and see whether they were processed correctly. It also creates issues for split flows (split bill).
 
 If your payment application (host/gateway) supports _partial auth_ and such a scenario occurs, then you can of course not use the request amounts as they were. In this case, it is recommended that you first "fill up" the base amount with the amounts authorised, and then split any remaining amounts uniformly (as a fraction) of the requested additional amounts.
+
+If the payment method used for the transaction was a payment card (and it was read in this stage and not in payment card reading stage), it is strongly recommended that the following fields at a minimum are populated in the `Card` model;
+- Card network / scheme
+- Card entry method
+- Card token
 
 In addition, it is recommended that any other relevant information the payment application may have about a transaction is added to the transaction references via the `withReference()` method. See [TransactionResponse References](transactionresponse-references) for details. You may also set any custom and bespoke references your payment application and/or host/gateway may have defined.
 
@@ -192,7 +197,6 @@ If this stage is supported, the expectation is that a `Card` object is created a
 All these methods above will also send the response straight back to FPS, so there is no need to call any further methods in the model to finalise.
 
 All the various fields in `Card` are optional, but for this to be useful for any purpose, we recommend the following fields at a minimum are populated;
-
 - Card network / scheme
 - Card entry method
 - Card token

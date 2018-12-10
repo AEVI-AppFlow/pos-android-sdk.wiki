@@ -177,9 +177,12 @@ In addition, it is recommended that any other relevant information the payment a
 The response is then sent back via calling `TransactionProcessingModel.sendResponse()`. This method will generate the response from the builder and send it back to FPS.
 
 ## Payment card reading
-### Handling the request
-### Setting the response
+Only applicable if your payment application supports a separate card reading step.
 
+### Handling the request
+Most of the information provided in the request section for transaction processing applies here as well.
+
+### Setting the response
 If this stage is supported, the expectation is that a `Card` object is created and passed back on successful card reading. The card reading can have three outcomes, reflected by these three methods in `CardReadingModel`
 
 * `approveWithCard(Card)` - If a card was read successfully

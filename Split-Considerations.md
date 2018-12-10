@@ -61,7 +61,15 @@ A split application needs to be able to deal with all these outcomes, which is w
 ### Handling declined transactions
 Split apps must display information for the previous split transaction (if any) outcome including any decline reason. This is to help merchants identify what happened to the last transaction, which is particularly important for declined transactions.
 
+Any additional amounts added by flow services as part of a declined transaction are contained and will not be added to the total requested amounts. Hence, if a follow-up transaction is made for the same customer, the additional amounts will need to be added again.
+
 ### Handling partially fulfilled transactions
+
+A partially fulfilled transaction is the result of two possible scenarios;
+- The payment app host/gateway performed a _partial auth_, only authorising a portion of the requested amounts
+- A value added flow service (such as loyalty) paid off a portion of the amounts and the host then declined during transaction processing
+
+In these circumstances, a split flow can not be allowed to continue until the customer has paid his share in full, either via a new flow or via a payment method offered via the split app (such as paying in cash).
 
 ## Providing merchant controls
 Split apps must allow the merchant to cancel the transaction via its UI. This is done via calling `SplitModel.setCancelTransaction(true)`. Split apps are the only apps allowed to do this.

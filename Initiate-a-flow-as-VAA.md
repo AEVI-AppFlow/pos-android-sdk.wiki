@@ -6,5 +6,5 @@ The advice and rules outlined in [Implementing POS Apps](implementing-pos-apps) 
 - Only the following fields may be set: `Customer`, `cardToken`, `additionalData` and the mandatory `flowType` / `flowName`
 - The `Amounts` _must_ be set to 0 (`new Amounts(0, "XXX")`)
 
-TODO further details
+Contact AEVI for more details for this use case.
 

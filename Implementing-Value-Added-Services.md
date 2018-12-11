@@ -93,11 +93,11 @@ Depending on what function your application is offering and for what stages it w
 The majority of the relevant augmentations happen before the `TRANSACTION_PROCESSING` stage where a payment service determines the outcome of the transaction. After that point, all flow services can do is add references. This section will cover the augmentation options for the `PRE_TRANSACTION` and `POST_CARD_READING` stages. For both these stages, any augmentations are done via the `PreTransactionModel`. Note that `PRE_FLOW` is not covered here as it's intended for quite specific use cases.
 
 #### Adding additional amounts
-There are various scenarios for which adding additional amounts is relevant, be it for tipping, tax, fees, donations, etc. The `PreTransactionModel` contains two methods for doing this;
+There are various scenarios for which adding additional amounts is relevant, be it for tipping, fees, donations, etc. The `PreTransactionModel` contains two methods for doing this;
 - `setAdditionalAmount(String identifier, long amount)`
 - `setAdditionalAmountAsBaseFraction(String identifier, float fraction)`
 
-The first method allows you to specify the amount value in its sub-unit form, whereas the second method allows you to add an amount as a _fraction_ of the request _base amount value_. This is useful for a variety of cases where the amount is a percentage of the base amount, such as tax, fees, tipping, etc.
+The first method allows you to specify the amount value in its sub-unit form, whereas the second method allows you to add an amount as a _fraction_ of the request _base amount value_. This is useful for a variety of cases where the amount is a percentage of the base amount, such as fees, tipping, etc.
 
 In both cases, the amount is identified via a string identifier. See [Additional Amounts](additional-amounts) for details.
 

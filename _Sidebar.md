@@ -31,7 +31,7 @@
 
 #### Developing Value Added Apps
 * [Implementing Flow Services](implementing-flow-services)
-* [Value Added Specifics](implementing-value-added-services)
+* [Value Added Details](implementing-value-added-services)
 * [Split App Guidelines](split-considerations)
 * [Receipt App Guidelines](receipt-considerations)
 * [Initiate A Flow](initiate-a-flow-as-vaa)

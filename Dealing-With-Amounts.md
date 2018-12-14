@@ -1,4 +1,4 @@
-Dealing with money and all possible currencies can be quite a complex task.
+Dealing with money and all possible currencies can be quite a complex task. This page is intended to help you work with amounts in AppFlow in a simple and standardised way.
 
 ## Amount units and currencies
 

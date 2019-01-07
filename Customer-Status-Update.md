@@ -10,8 +10,8 @@ Data key | Value | Description |
 
 ## Initialise request
 ```java
-Request basketUpdateRequest = new Request("customerStatusUpdate");
-basketUpdateRequest.addAdditionalData("customerUpdate", myCustomer);
+Request customerUpdateRequest = new Request("customerStatusUpdate");
+customerUpdateRequest.addAdditionalData("customerUpdate", myCustomer);
 ```
 
 ## Create and parse response

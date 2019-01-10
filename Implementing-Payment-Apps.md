@@ -34,7 +34,7 @@ There are two relevant components for implementing a payment application of any 
 
 In order to let the system and other applications know what your payment application supports, you need to implement and register a subclass of `BasePaymentFlowServiceInfoProvider`. This is a base class that will require you to implement the `getPaymentFlowServiceInfo()` method. This method is called by the system upon app installation or when your app notifies FPS that the info has changed.
 
-The `PaymentFlowServiceInfo` is constructed using a builder as outlined in the sample code.
+The [`PaymentFlowServiceInfo`](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/java/com/aevi/sdk/pos/flow/paymentservicesample/PaymentServiceInfoProvider.java#L29) is constructed using a builder as outlined in the sample code.
 
 ```java
 
@@ -69,7 +69,7 @@ The following fields are mandatory for payment applications
 In addition, these are optional but recommended where possible
 * `withSupportedFlowTypes()` - this is optional, but strongly recommended for payment apps. If you do not set this, your service will be called for all possible types whether your app supports it or not. If you do specify supported types explicitly, FPS will make sure your service is only called for types you support.
 
-You then need to expose this provider in the manifest. The main service further down will define how to find this provider.
+You then need to expose this provider in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/AndroidManifest.xml). The main service further down will define how to find this provider.
 
 > Expose the provider in the manifest
 
@@ -105,7 +105,7 @@ If the card has been read in the payment card reading step, card reading should 
 Non-payment requests, like reversals and tokenisation, are processed in the `GENERIC` stage. Whereas it is optional for the payment application to support this stage, in practice it will be required in most cases to support the various common types of requests.
 
 Below is an example of how to implement a service that exposes the three stages.
-
+> [PaymentService](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/java/com/aevi/sdk/pos/flow/paymentservicesample/service/PaymentService.java#L29)
 ```java
 
 public class PaymentService extends BasePaymentFlowService {
@@ -129,7 +129,7 @@ public class PaymentService extends BasePaymentFlowService {
 
 ```
 
-> And to expose this in the manifest
+> And to expose this in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/AndroidManifest.xml#L18)
 
 ```xml
 

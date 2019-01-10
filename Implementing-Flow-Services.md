@@ -38,7 +38,7 @@ An example of such a method is,
 protected void onPreFlow(PreFlowModel model) {}
 ```
 
-Here is an example of an implementation of this from the [`Payment Service Sample`](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/java/com/aevi/sdk/pos/flow/paymentservicesample/service/PaymentService.java). It illustrates how some stages can be delegated to activities, and others to be handled from the service context itself.
+Here is an example of an implementation of this from the [`Payment Service Sample`](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/java/com/aevi/sdk/pos/flow/paymentservicesample/service/PaymentService.java#L29). It illustrates how some stages can be delegated to activities, and others to be handled from the service context itself.
 
 ```
 public class PaymentService extends BasePaymentFlowService {
@@ -68,7 +68,7 @@ public class PaymentService extends BasePaymentFlowService {
 }
 ```
 
-This is defined in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/AndroidManifest.xml) as follow,
+This is defined in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/AndroidManifest.xml#L18) as follow,
 
 ```xml
         <service
@@ -86,7 +86,7 @@ This is defined in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sd
 ### Using ActivityProxyService
 `ActivityProxyService` is a service defined in the API that can be used to proxy through any request to an activity. This is useful if all your requests handling requires user interaction, as you can avoid setting up pure boilerplate services just to start activities.
 
-The service is defined in the [manifest](https://github.com/AEVI-AppFlow/pos-android-sdk/blob/master/PaymentServiceSample/src/main/AndroidManifest.xml) as follows, where you choose which stages you want to handle via the intent actions. The example below is set up for `PRE_FLOW` only.
+The service is defined in the manifest as follows, where you choose which stages you want to handle via the intent actions. The example below is set up for `PRE_FLOW` only.
 
 ```xml
         <service

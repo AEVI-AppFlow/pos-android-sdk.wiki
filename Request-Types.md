@@ -13,7 +13,7 @@ Click relevant links below for detailed information on how to initiate that part
 - [Refund](refund)
 - [PreAuthorisation & Completion](preauthorisation-and-completion)
 - [Tokenisation](tokenisation)
-- [Reversal](reversal)
+- [Reversal / Void](reversal)
 - [Batch Close / Settlement](batch-close)
 - [Receipts](receipts)
 

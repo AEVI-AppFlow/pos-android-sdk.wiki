@@ -73,4 +73,4 @@ The service(s) should be registered in your manifest as normal and should includ
 
 **Note** - A client will only be notified of responses that it itself initiated and flow services will only be notified of responses for _payment_ flows in which it was called.
 
-See [Handling Responses](handling-responses) for more information on how to parse the response data and see [Handling Errors](handling-errors) for details how to map the error codes.
+See [Handling Responses](Handling-Responses) for more information on how to parse the response data and see [Handling Errors](handling-errors) for details how to map the error codes.

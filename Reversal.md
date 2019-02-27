@@ -23,12 +23,11 @@ reversalRequest.addAdditionalData(previousResponse.getReferences()); // ensure y
 ## Create Response
 
 ```java
-String transactionId = reversalRequest.getRequestData().getStringValue("transactionId");
+AdditionalData references = ...; // create new references for reversal transaction
 ...
 Response reversalResponse = new Response(reversalRequest, <outcome>, "Outcome message");
-// original transaction ID should be returned
-reversalResponse.addAdditionalData("transactionId", transactionId);
-// add other payment app specific transaction reference data  here
+// Add payment app specific transaction reference data  here
+reversalResponse.addAdditionalData(references);
 ```
 ## Parse Response
 ```java

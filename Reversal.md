@@ -24,9 +24,8 @@ Request request = new Request("reversal", previousResponse.getReferences()); // 
 ```java
 AdditionalData references = ...; // create new references for reversal transaction
 ...
-Response reversalResponse = new Response(reversalRequest, <outcome>, "Outcome message");
 // Add payment app specific transaction reference data  here
-reversalResponse.addAdditionalData(references);
+Response reversalResponse = new Response(reversalRequest, <outcome>, "Outcome message", references);
 ```
 ## Parse Response
 ```java

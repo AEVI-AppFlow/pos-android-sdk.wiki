@@ -38,7 +38,7 @@ Amounts amounts = new Amounts(1000, "USD"); // $10.00
 PaymentBuilder paymentBuilder = new PaymentBuilder()
         .withPaymentFlow("preAuthCompletion", flowName)
         .withAmounts(amounts)
-        .addAdditionalData("transactionId", preAuthResponse.getId()); // So that the payment app can link this back to the previous pre-auth transaction
+        .addAdditionalData(preAuthResponse.getReferences()); // Ensure you return all references from the original response so that the payment app can link this back to the previous pre-auth transaction
 
 // If there is a basket
 paymentBuilder.withBasket(basket);

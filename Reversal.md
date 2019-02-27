@@ -16,8 +16,7 @@ If you require additional data for your use case / scenario, please contact AEVI
 ## Create Request
 ```java
 TransactionResponse previousResponse = getPreviousResponse(); // Extract the relevant transaction from the previous PaymentResponse
-Request reversalRequest = new Request("reversal");
-reversalRequest.addAdditionalData(previousResponse.getReferences()); // ensure you send all references so the PA can match up to the correct transaction
+Request request = new Request("reversal", previousResponse.getReferences()); // ensure you send all references so the PA can match up to the correct transaction
 ```
 
 ## Create Response

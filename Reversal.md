@@ -1,11 +1,11 @@
 Request that a previously initiated transaction is reversed. Commonly referred to as reversal or void.
 
-A transaction is reversed via specifying the id of the transaction, which assumes you have access to the `TransactionResponse` for that transaction from the `PaymentResponse`. Even if the payment app malfunctioned and did not produce a response, FPS will have created a default declined response with the id that was received by the payment app.
+A transaction is reversed by returning the previous references of a transaction, which assumes you have access to the `TransactionResponse` for that transaction from the `PaymentResponse`. 
 
 ```java
 TransactionResponse responseToReverse = paymentResponse.getTransactions().get(desiredTxnIndex).getPaymentAppResponse();
 if (responseToReverse != null) {
-    String reversalId = responseToReverse.getId();
+    AdditionalData references = responseToReverse.getReferences();
 }
 
 ```
@@ -15,8 +15,9 @@ If you require additional data for your use case / scenario, please contact AEVI
 
 ## Create Request
 ```java
+TransactionResponse previousResponse = getPreviousResponse(); // Extract the relevant transaction from the previous PaymentResponse
 Request reversalRequest = new Request("reversal");
-reversalRequest.addAdditionalData("transactionId", reversalId);
+reversalRequest.addAdditionalData(previousResponse.getReferences()); // ensure you send all references so the PA can match up to the correct transaction
 ```
 
 ## Create Response

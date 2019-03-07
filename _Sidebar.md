@@ -25,7 +25,7 @@
 
 #### Developing POS apps
 * [Implementing POS apps](implementing-pos-apps)
-* [Handling Responses](handle-responses)
+* [Handling Responses](handling-responses)
 * [Handling Errors](handling-errors)
 * [Subscribe To Events](events-subscription)
 

@@ -11,5 +11,11 @@ Note that these components require Android API level 21+ (v5.0, Lollipop and abo
 
 | Bundle | FPS | Config Provider | API + Samples |
 | ------- | --- | -------------- | ------- |
-| [v6](downloads/AppFlow-Developer-Bundle-v6.zip)      | 2.0.0 | 1.0.0       | 2.0.0 |
+| [v6](downloads/AppFlow-Developer-Bundle-v6.zip)      | 2.0.0 | 2.0.0       | 2.0.0 |
+| [v7](downloads/AppFlow-Developer-Bundle-v7.zip)      | 2.0.0 | 2.0.0       | 2.0.1 |
+
+## Release notes
+
+### v7
+Updated samples to ensure the data being sent for `reversal` matched the documentation
 

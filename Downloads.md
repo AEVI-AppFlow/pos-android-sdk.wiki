@@ -13,9 +13,15 @@ Note that these components require Android API level 21+ (v5.0, Lollipop and abo
 | ------- | --- | -------------- | ------- |
 | [v6](downloads/AppFlow-Developer-Bundle-v6.zip)      | 2.0.0 | 2.0.0       | 2.0.0 |
 | [v7](downloads/AppFlow-Developer-Bundle-v7.zip)      | 2.0.0 | 2.0.0       | 2.0.1 |
+| [v8](downloads/AppFlow-Developer-Bundle-v8.zip)      | 2.0.0 | 2.0.0       | 2.0.2 |
 
 ## Release notes
 
+### v8
+- Bug fixes in the Payment Initiation Sample
+- No API changes
+
 ### v7
-Updated samples to ensure the data being sent for `reversal` matched the documentation
+- Samples updated for reversals
+- No API changes
 

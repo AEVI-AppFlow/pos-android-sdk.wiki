@@ -9,6 +9,13 @@ paymentBuilder.addAdditionalData("taxInfo", taxInfo);
 TaxInfo taxInfo = payment.getAdditionalData().getValue("taxInfo", TaxInfo.class);
 ```
 
+## Per basket
+```java
+basket.addAdditionalData("taxInfo", taxInfo);
+
+TaxInfo taxInfo = basket.getAdditionalBasketData().getValue("taxInfo", TaxInfo.class);
+```
+
 ## Per basket item
 ```java
 basketItemBuilder.withItemData("taxInfo", taxInfo);

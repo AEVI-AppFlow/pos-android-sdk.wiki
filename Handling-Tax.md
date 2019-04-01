@@ -2,12 +2,16 @@ Tax is applied to goods and services around the world and requires special atten
 
 Tax information is represented via the `TaxInfo` model, that consists of a tax amount and tax rates. Both the amount and tax rates are optional. This model can be associated at different levels of a payment - either for the whole payment/transaction, or per basket item as appropriate.
 
-## Apply to a Payment
+## Payment
 ```java
 paymentBuilder.addAdditionalData("taxInfo", taxInfo);
+
+TaxInfo taxInfo = payment.getAdditionalData().getValue("taxInfo", TaxInfo.class);
 ```
 
-## Apply per basket item
+## Per basket item
 ```java
 basketItemBuilder.withItemData("taxInfo", taxInfo);
+
+TaxInfo taxInfo = baskteItem.getItemData().getValue("taxInfo", TaxInfo.class);
 ```
